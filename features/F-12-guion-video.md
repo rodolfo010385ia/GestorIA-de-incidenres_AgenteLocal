@@ -1,0 +1,42 @@
+# F-12 · Guion del video y evidencias
+
+| Campo | Valor |
+| --- | --- |
+| Tipo | Feature |
+| Turno | T16 |
+| Agente | Gemini/Carbon/medio |
+| Dónde corre | Cualquier lugar |
+| Depende de | F-11 |
+| Skills | `skills/evidencia-rubrica` |
+| Rúbrica y requisitos | Las 5 secciones del video (5 a 8 minutos) |
+| Estado | pendiente |
+
+## Objetivo
+
+Escribir el guion del video en el orden de la rúbrica y la lista de evidencias que deben verse en pantalla.
+
+## Archivos
+
+Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orquestador.
+
+- `docs/GUION_VIDEO.md`
+- `docs/EVIDENCIAS.md`
+
+## Tareas
+
+- [ ] Guion por sección con tiempos (1, 1.5, 2, 1.5 y 1.5 minutos), lo que se dice y lo que se ve, siguiendo SDD > Demo.
+- [ ] Lista de evidencias con casillas: perfil de la Mac, model card, comando de conversión, tamaños, HARDWARE_PLAN, diagrama, demo en una toma, `lsof`, Wi-Fi apagado, auditoría, tabla de pruebas, caso fallido, componentes locales, matriz, antes y después, SBOM, paquete verificado, SOVEREIGNTY, aprendizajes y limitación.
+- [ ] Lista de preparación antes de grabar (notificaciones, pestañas, datos reales fuera de pantalla).
+
+## Criterios de aceptación
+
+- [ ] Leer el guion en voz alta dura entre 5 y 8 minutos.
+- [ ] Cada punto de "Excelente" de la rúbrica aparece en el guion o en la lista de evidencias.
+- [ ] `make check` en verde.
+- [ ] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
+
+## Referencias
+
+- `docs/SDD.md`
+- `docs/ARCHITECTURE.md` > Contratos
+- `docs/maqueta/index.html`

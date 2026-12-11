@@ -1,0 +1,8 @@
+# Copia este archivo a .env y ajusta. No subas .env.
+OVMS_URL=http://127.0.0.1:8000/v3
+MODELO=qwen3-4b
+MODELO_COMPARACION=qwen3-1.7b
+DB_RUTA=estado.db
+AUDITORIA_RUTA=logs/audit.jsonl
+TABLERO_PUERTO=8501
+REVISOR=operador

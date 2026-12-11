@@ -1,0 +1,23 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Secretos
+.env
+*.key
+*.pem
+
+# Modelos y datos de ejecución (no se suben)
+modelos/
+estado.db
+estado.db-*
+logs/
+salidas/
+dist/
+
+# Medición local
+bench/resultados/

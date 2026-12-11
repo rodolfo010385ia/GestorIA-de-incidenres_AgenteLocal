@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestor IA de Incidentes</title>
+<meta name="claude:search" content="Maqueta interactiva del Gestor IA de Incidentes, un tablero de triage atendido por un agente de IA local, con aspecto de sala de control espacial: vista de noche en azul con estrellas y vista de día clara, órbita en el encabezado y métricas en cian como telemetría. A la izquierda muestra el modelo, el motor, la máquina y el uso de CPU, RAM, GPU y NPU. Muestra la lista de incidentes con su estado, el detalle con diagnóstico, confianza y herramientas usadas, una bandeja de intervención humana con Aprobar, Corregir y Rechazar, y un log de auditoría en JSON. Se puede simular el agente por pasos, por intervalos o en piloto automático con datos sintéticos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#060a14;--card:#0d1527;--ink:#e6edf7;--mut:#8b9bb8;--line:#22304d;--acc:#ff7a3d;--accs:#2e1a10;--dark:#5fd4ff;--on:#04111c;--hov:#14203a;--pre:#08101f;--ok:#6ee7b7}
+:root[data-modo=dia]{color-scheme:light;--bg:#eef3fa;--card:#ffffff;--ink:#0b1526;--mut:#51607a;--line:#cdd7e6;--acc:#d9531a;--accs:#ffe6d9;--dark:#0a6fa8;--on:#ffffff;--hov:#e4ecf7;--pre:#f3f7fc;--ok:#0a7a4a}
+:root[data-modo=dia] body{background-image:radial-gradient(1px 1px at 23px 41px,#0a6fa822,transparent 60%),radial-gradient(1px 1px at 151px 113px,#0a6fa818,transparent 60%),radial-gradient(900px 500px at 85% -10%,#cfe3f7,transparent 70%);background-size:320px 300px,320px 300px,100% 100%}
+:root[data-modo=dia] .bar i,:root[data-modo=dia] button.hot{box-shadow:none}
+.modo{position:absolute;top:0;right:0;z-index:2;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.modo button{border:0;border-radius:0;background:transparent;color:var(--mut);width:44px;padding:0;display:grid;place-items:center}
+.modo button:hover{color:var(--ink)}
+.top>div:first-child{padding-right:104px}
+.modo button[aria-pressed=true]{background:var(--dark);color:var(--on)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:radial-gradient(1px 1px at 23px 41px,#ffffff70,transparent 60%),radial-gradient(1px 1px at 151px 113px,#ffffff50,transparent 60%),radial-gradient(1.5px 1.5px at 260px 22px,#bfe9ff80,transparent 60%),radial-gradient(1px 1px at 87px 230px,#ffffff40,transparent 60%),radial-gradient(1px 1px at 302px 190px,#ffffff60,transparent 60%),radial-gradient(1.5px 1.5px at 199px 276px,#ffffff45,transparent 60%),radial-gradient(900px 500px at 85% -10%,#12305a55,transparent 70%);background-size:320px 300px,320px 300px,320px 300px,320px 300px,320px 300px,320px 300px,100% 100%;background-attachment:fixed;color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:20px max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Space Grotesk",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif}
+header{position:relative;overflow:hidden}
+.orbit{color:var(--dark);position:absolute;inset:-40px -10% auto auto;width:min(760px,90vw);height:260px;pointer-events:none;opacity:.55}
+header .wrap{position:relative}
+h2{font-size:20px;margin:0 0 10px;font-weight:700}
+.sub{color:var(--mut);margin:6px 0 0;font-size:15px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+select,input,textarea{font:16px "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input[type=number]{width:76px}
+input[type=range]{padding:0;accent-color:var(--acc);border:0;background:none;min-height:44px}
+button{font:500 15px "IBM Plex Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--dark);background:var(--dark);color:var(--on);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button.hot{background:var(--dark);border-color:var(--dark);color:var(--on);box-shadow:0 0 14px #5fd4ff55}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:18px}
+.kpi{background:var(--card);padding:12px 14px}
+.kpi b{display:block;font:500 28px/1.1 "IBM Plex Mono",monospace;color:var(--dark)}
+.kpi span{font-size:13px;color:var(--mut)}
+.kpi.alert{background:var(--accs)}.kpi.alert b{color:var(--acc)}
+.meter{height:8px;border-radius:4px;background:var(--line);margin-top:16px;overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:12px;padding:16px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.filters button{min-height:36px;padding:0 12px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--hov)}
+tbody tr.sel{box-shadow:inset 3px 0 0 var(--acc);background:var(--hov)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.s-Nuevo{color:var(--mut)}
+.s-Analizando{border-color:var(--acc);color:var(--acc);animation:pulse 1s infinite}
+.s-Revisado{background:var(--dark);color:var(--on);border-color:var(--dark)}
+.s-Requiere{background:var(--acc);color:#fff;border-color:var(--acc)}
+.s-Atendido{background:var(--line);color:var(--ink);border-color:var(--line)}
+.s-Rechazado{border-style:dashed}
+@keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.s-Analizando{animation:none}}
+.sev-Alta{font-weight:700;color:var(--acc)}
+.conf{display:flex;align-items:center;gap:6px}
+.conf i{display:block;height:6px;border-radius:3px;background:var(--dark);width:46px;position:relative;overflow:hidden;background:var(--line)}
+.conf i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--dark)}
+.conf.low i::after{background:var(--acc)}
+.det h3{margin:2px 0 4px;font-size:22px;line-height:1.15}
+.det .meta{color:var(--mut);font-size:14px;margin-bottom:10px}
+pre{background:var(--pre);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.45 "IBM Plex Mono",ui-monospace,monospace;overflow-x:auto;margin:6px 0 12px;white-space:pre}
+.lbl{font-size:13px;color:var(--mut);margin-top:12px}
+.steps{list-style:none;padding:0;margin:6px 0}
+.steps li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.steps li span{color:var(--mut)}
+.why{background:var(--accs);border-left:3px solid var(--acc);padding:8px 10px;border-radius:6px;font-size:14px;margin-top:10px}
+.inbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
+.card.urg{border-color:var(--acc);border-width:2px}
+.card p{margin:0;font-size:14px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px}
+.card textarea{width:100%;min-height:80px;resize:vertical}
+.empty{color:var(--mut);font-size:15px;padding:10px 0}
+.loghead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.note{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.layout{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:16px;max-width:1500px;margin:0 auto;padding:0 max(4vw,16px)}
+.layout .band{padding-left:0;padding-right:0}.layout .wrap{max-width:none}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}}
+aside{display:grid;gap:12px;align-content:start;padding-bottom:20px}
+@media(min-width:1101px){aside{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+.box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--dark);border-radius:10px;padding:12px 14px}
+.box.live{border-left-color:var(--acc)}
+.box h4{margin:0 0 8px;font-size:14px;font-weight:700}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px}
+.kv span{color:var(--mut)}.kv b{font-weight:500;text-align:right;overflow-wrap:anywhere}
+.row2 b,#ult b{font-family:"IBM Plex Mono",monospace;color:var(--dark);font-weight:500}
+.ok{color:var(--ok)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--dark);box-shadow:0 0 8px #5fd4ff88;transition:width .6s}
+.bar.hot i{background:var(--acc);box-shadow:0 0 8px #ff7a3d88}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.row2{display:flex;justify-content:space-between;font-size:14px}
+.row2 span{color:var(--mut)}
+td .lg{min-height:36px;padding:0 10px;font-size:13px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:16px;width:min(760px,calc(100vw - 32px))}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlghead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>try{if(localStorage.getItem("gestor-modo")==="dia")document.documentElement.dataset.modo="dia"}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <svg class="orbit" viewBox="0 0 760 260" aria-hidden="true"><ellipse cx="420" cy="150" rx="330" ry="78" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1" transform="rotate(-8 420 150)"/><ellipse cx="420" cy="150" rx="230" ry="50" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 6" transform="rotate(-8 420 150)"/><circle cx="742" cy="100" r="4" fill="currentColor"/><circle cx="420" cy="150" r="22" fill="var(--hov)" stroke="currentColor" stroke-opacity=".5"/><circle cx="412" cy="143" r="6" fill="currentColor" fill-opacity=".25"/></svg>
+ <div class="wrap">
+  <div class="modo" role="group" aria-label="Visualización"><button id="vNoche" aria-pressed="true" aria-label="Vista de noche" title="Vista de noche"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/><circle cx="17" cy="5" r="1" fill="currentColor"/><circle cx="20.5" cy="8.5" r=".7" fill="currentColor"/></svg></button><button id="vDia" aria-pressed="false" aria-label="Vista de día" title="Vista de día"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div>
+  <div class="top">
+   <div>
+    <h1>Gestor IA de Incidentes</h1>
+    <p class="sub">Triage de incidentes con un agente local. Datos y métricas sintéticos de ejemplo: ninguna app ni persona es real.</p>
+   </div>
+   <div class="ctl">
+    <label for="modo">Modo del agente
+     <select id="modo"><option value="pasos">Por pasos</option><option value="intervalos">Por intervalos</option><option value="auto">Piloto automático</option></select>
+    </label>
+    <label for="cadaN" class="iv">Cada (s)<input id="cadaN" type="number" min="2" max="60" value="5"></label>
+    <label for="loteK" class="iv">Incidentes por intervalo<input id="loteK" type="number" min="1" max="5" value="1"></label>
+    <label for="umbral">Umbral de confianza: <b id="umbralV">0.70</b><input id="umbral" type="range" min="0.5" max="0.95" step="0.05" value="0.7"></label>
+    <button id="btnGo" class="hot">Siguiente</button>
+    <button id="btnPausa" class="ghost">Pausa</button>
+    <button id="btnNuevo" class="ghost">Agregar incidente</button>
+   </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="meter" id="meter"></div>
+  <div class="legend" id="legend"></div>
+ </div>
+</header>
+
+<div class="layout">
+<aside id="side" aria-label="Dónde corre el modelo">
+ <div class="box"><h4>¿Dónde corre el modelo?</h4><div class="kv">
+  <span>Motor</span><b>OpenVINO Model Server 2026.5 (contenedor Docker)</b>
+  <span>Modelo</span><b class="mono">qwen3-4b-int4</b>
+  <span>Dispositivo</span><b>CPU</b>
+  <span>Endpoint</span><b class="ok mono">127.0.0.1:8000/v3</b>
+  <span>Tiempo de carga</span><b>9.8 s</b>
+  <span>RAM del modelo</span><b>3.4 GB</b></div></div>
+ <div class="box"><h4>Lo que ve OpenVINO</h4><div class="kv">
+  <span>CPU</span><b>Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz</b>
+  <span>Dispositivos</span><b class="mono">['CPU']</b></div></div>
+ <div class="box"><h4>La máquina</h4><div class="kv">
+  <span>Equipo</span><b>MacBook Pro 16" 2019</b>
+  <span>Núcleos</span><b>8 núcleos, 16 hilos</b>
+  <span>RAM</span><b>32 GB DDR4</b>
+  <span>GPU</span><b>AMD Radeon Pro 5500M 8 GB e Intel UHD 630</b>
+  <span>NPU</span><b>No tiene</b>
+  <span>Docker</span><b>16 GB asignados</b></div></div>
+ <div class="box live"><h4>Ahora mismo</h4>
+  <div class="row2"><span>CPU</span><b id="mCpu">0 %</b></div><div class="bar" id="bCpu"><i></i></div>
+  <div class="row2"><span>RAM del sistema</span><b id="mRam">0 / 32 GB</b></div><div class="bar" id="bRam"><i></i></div>
+  <div class="kv"><span>Contenedor OVMS</span><b id="mOvms">0 GB</b>
+  <span>Agente y tablero</span><b id="mApp">0 MB</b>
+  <span>GPU</span><b>0 %, OpenVINO no la usa en macOS</b>
+  <span>NPU</span><b>No disponible</b></div></div>
+ <div class="box"><h4>Última respuesta <span class="mono" id="uFolio" style="font-weight:400"></span></h4><div class="kv" id="ult"></div>
+  <p class="note" style="margin:8px 0 0">Cada respuesta se agrega a evidencias/rendimiento_agente.csv</p></div>
+</aside>
+<div>
+<main class="band" style="padding-top:0">
+ <div class="wrap main">
+  <section class="panel">
+   <h2>Incidentes</h2>
+   <div class="filters" id="filters"></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>Folio</th><th>App</th><th>Sev.</th><th>Estado</th><th>Diagnóstico</th><th>Conf.</th><th>Log</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <section class="panel det" id="det"></section>
+ </div>
+</main>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Bandeja de intervención humana</h2>
+  <p class="note" style="margin:-4px 0 12px">El agente solo diagnostica y propone. Cerrar un incidente siempre lo decide una persona.</p>
+  <div class="inbox" id="inbox"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0;padding-bottom:40px">
+ <div class="wrap panel">
+  <div class="loghead"><h2 style="margin:0">Log de auditoría (audit.jsonl)</h2><button id="btnCopy" class="ghost">Copiar log</button></div>
+  <pre id="log" style="max-height:260px;overflow:auto"></pre>
+  <p class="note" id="copyNote"></p>
+ </div>
+</section>
+</div>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dlghead"><h2 id="dlgT" style="margin:0">Log del incidente</h2><div style="display:flex;gap:8px"><button id="dlgCopy" class="ghost">Copiar</button><button id="dlgClose">Cerrar</button></div></div>
+<div class="lbl">Log original (datos sensibles redactados)</div><pre id="dlgRaw"></pre>
+<div class="lbl">Eventos del agente en audit.jsonl</div><pre id="dlgEv" style="max-height:300px;overflow:auto"></pre><p class="note" id="dlgNote"></p></dialog>
+
+<script>
+{
+const BASE=[
+ {f:"INC-101",app:"Portal RH",sev:"Alta",t:"Error 502 al iniciar sesión",log:"2026-12-11 08:41:07 nginx: upstream timed out (110) host=10.0.x.x\nauth-svc: TLS handshake failed: certificate has expired\nusuario=r***@empresa-demo.mx intentos=4",d:"El certificado TLS del servicio de autenticación venció a las 00:00.",c:.62,tools:["leer_incidente","revisar_logs","buscar_kb","consultar_historial","proponer_accion"],a:"Renovar el certificado y reiniciar el servicio de autenticación.",blk:true,lat:11.8,tok:612},
+ {f:"INC-102",app:"Facturación",sev:"Media",t:"Timeout al timbrar CFDI",log:"pac-client: ReadTimeout after 30000 ms\nHikariPool-1: Connection is not available, request timed out after 30001ms\nactivas=20 en_espera=37",d:"El pool de conexiones a la base de datos se agota en horas pico.",c:.91,tools:["leer_incidente","revisar_logs","buscar_kb","proponer_accion"],a:"Subir el pool de 20 a 40 conexiones y vigilar una hora.",lat:9.4,tok:488},
+ {f:"INC-103",app:"Intranet",sev:"Baja",t:"No veo el módulo de vacaciones",log:"GET /vacaciones 403 user=m***@empresa-demo.mx\nroles=[empleado, consulta]",d:"Al usuario le falta el rol de vacaciones después de su cambio de área.",c:.88,tools:["leer_incidente","consultar_historial","proponer_accion"],a:"Pedir al administrador el alta del rol de vacaciones.",lat:6.1,tok:301},
+ {f:"INC-104",app:"CRM Ventas",sev:"Media",t:"La exportación a Excel sale vacía",log:"export-job: rows=0 filtro_fecha=2026-12-11T00:00:00Z..2026-12-11T05:59:59Z\nTZ servidor=UTC TZ usuario=America/Mexico_City",d:"El filtro de fecha usa UTC y deja fuera el día en curso en hora de México.",c:.84,tools:["leer_incidente","revisar_logs","buscar_kb","proponer_accion"],a:"Documentar el filtro manual y abrir un bug al equipo del CRM.",lat:8.7,tok:455},
+ {f:"INC-105",app:"Portal Proveedores",sev:"Alta",t:"Un proveedor ve facturas de otro",log:"cache HIT key=/facturas?page=1 vary=none\nsesion=prov-0381 vio datos de prov-0127",d:"La caché comparte la vista de facturas entre sesiones distintas.",c:.71,tools:["leer_incidente","revisar_logs","buscar_kb","consultar_historial","proponer_accion"],a:"Desactivar la caché de esa vista y avisar a seguridad.",lat:12.6,tok:640},
+ {f:"INC-106",app:"Nómina",sev:"Alta",t:"Recibos con fecha de pago incorrecta",log:"cron cierre_quincena started 02:00:01\ncron cierre_quincena started 02:00:03 (pid distinto)\nrecibos_generados=2 x 412",d:"El proceso de cierre corrió dos veces y generó recibos duplicados.",c:.58,tools:["leer_incidente","revisar_logs","consultar_historial","proponer_accion"],a:"Anular el segundo lote y volver a emitir los recibos.",blk:true,lat:10.9,tok:577},
+ {f:"INC-107",app:"App de viajes",sev:"Baja",t:"El botón de reembolso no responde en iPhone",log:"TypeError: structuredClone is not defined\nUA=Safari 15.4 iOS",d:"El código usa una función que Safari 15 no tiene.",c:.79,tools:["leer_incidente","revisar_logs","buscar_kb","proponer_accion"],a:"Agregar una alternativa para navegadores viejos y avisar al equipo móvil.",lat:8.2,tok:410},
+ {f:"INC-108",app:"Mesa de ayuda",sev:"Media",t:"No llegan los correos de notificación",log:"smtp-relay: 452 4.5.3 daily quota exceeded (5000)\nenviados_hoy=5000 en_cola=231",d:"Se excedió la cuota diaria del relay de correo.",c:.86,tools:["leer_incidente","revisar_logs","buscar_kb","proponer_accion"],a:"Reenviar la cola después de medianoche y pedir más cuota.",lat:7.9,tok:398},
+ {f:"INC-109",app:"Inventario",sev:"Media",t:"Existencias duplicadas tras sincronizar",log:"sync-worker: retry 1/3 msg=SKU-55821\nsync-worker: retry 2/3 msg=SKU-55821\nstock SKU-55821 +40 +40",d:"Los reintentos de la cola no son idempotentes y suman dos veces.",c:.66,tools:["leer_incidente","revisar_logs","consultar_historial","proponer_accion"],a:"Corregir las existencias afectadas y marcar el bug.",lat:10.2,tok:533},
+ {f:"INC-110",app:"Portal RH",sev:"Baja",t:"La foto de perfil no se actualiza",log:"GET /avatar/8841.jpg 200 cache=HIT age=79211",d:"La caché interna guarda la foto 24 horas.",c:.93,tools:["leer_incidente","buscar_kb","proponer_accion"],a:"Explicar la espera de 24 horas o limpiar esa entrada de caché.",lat:5.6,tok:266},
+ {f:"INC-111",app:"Facturación",sev:"Alta",t:"Token de API visible en el log",log:"DEBUG http: Authorization: Bearer [REDACTADO]\nlog_level=DEBUG entorno=produccion",d:"El log quedó en modo debug en producción y escribe credenciales.",c:.89,tools:["leer_incidente","revisar_logs","buscar_kb","proponer_accion"],a:"Rotar el token y bajar el nivel de log a INFO.",blk:true,lat:9.8,tok:502},
+ {f:"INC-112",app:"Intranet",sev:"Media",t:"La búsqueda devuelve documentos viejos",log:"indexer: last_full_reindex=2026-12-02\nindexer: queue_backlog=1873",d:"El índice de búsqueda no se reindexa desde el 2 de diciembre.",c:.82,tools:["leer_incidente","revisar_logs","proponer_accion"],a:"Lanzar la reindexación fuera de horario.",lat:7.3,tok:371},
+ {f:"INC-113",app:"CRM Ventas",sev:"Baja",t:"Usuario bloqueado tras 3 intentos",log:"auth: lockout user=j***@empresa-demo.mx ip=192.168.x.x intentos=3",d:"Bloqueo normal por política de contraseñas.",c:.95,tools:["leer_incidente","buscar_kb","proponer_accion"],a:"Enviar al usuario el enlace estándar de desbloqueo.",lat:5.1,tok:240},
+ {f:"INC-114",app:"Portal Proveedores",sev:"Media",t:"Falla la carga de XML mayores a 2 MB",log:"proxy: 413 Request Entity Too Large size=2.4MB limit=2MB",d:"El proxy limita las cargas a 2 MB.",c:.77,tools:["leer_incidente","revisar_logs","buscar_kb","proponer_accion"],a:"Subir el límite del proxy a 10 MB para esa ruta.",lat:7.7,tok:389}
+];
+const ST=["Nuevo","Analizando","Revisado","Requiere humano","Atendido","Rechazado"];
+const COL={"Nuevo":"var(--line)","Revisado":"var(--dark)","Requiere humano":"var(--acc)","Atendido":"var(--mut)","Rechazado":"transparent","Analizando":"var(--accs)"};
+const START={"INC-101":"Requiere humano","INC-102":"Atendido","INC-103":"Atendido","INC-104":"Revisado","INC-105":"Requiere humano","INC-110":"Atendido"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const hhmm=()=>new Date().toLocaleTimeString("es-MX",{hour12:false});
+let running=false,umbral=.7,filtro="Todos",sel="INC-101",busy=false,paused=false,timer=null,seq=115,logs=[],editing=null;
+const route=i=>{const m=[];if(i.c<umbral)m.push("confianza "+i.c.toFixed(2)+" menor al umbral "+umbral.toFixed(2));if(i.sev==="Alta")m.push("severidad alta");if(i.blk)m.push("la acción toca producción y la política bloqueada pide aprobación");return m};
+const met=(i,k)=>{const r=n=>((Math.sin((k+1)*12.9898+n*78.233)*43758.5453)%1+1)%1;i.calls=i.tools.length;i.ttft=+(1.1+r(1)*.9).toFixed(1);i.vel=+(8.4+r(2)*2.6).toFixed(1);i.gen=Math.round((i.lat-i.ttft)*i.vel);i.cpuP=Math.round(78+r(3)*17);i.cpuA=Math.round(52+r(4)*18);i.ramP=+(19.6+r(5)*1.4).toFixed(1);return i};
+let inc=BASE.map((b,k)=>{const i=met({...b,st:START[b.f]||"Nuevo",done:START[b.f]?b.tools.length:0,why:[]},k);if(START[b.f])i.why=route(i);return i});
+let last=inc.find(i=>i.f==="INC-110");
+const addLog=o=>{logs.push({f:o.folio,l:JSON.stringify({ts:hhmm(),...o})});if(logs.length>400)logs.shift()};
+inc.filter(i=>i.st!=="Nuevo").forEach(i=>{i.tools.forEach(t=>addLog({folio:i.f,evento:"herramienta",nombre:t}));addLog({folio:i.f,evento:"diagnostico",confianza:i.c,ruta:i.why.length?"humano":"revisado",latencia_s:i.lat,ttft_s:i.ttft,tokens:i.gen,tok_s:i.vel,cpu_pico:i.cpuP,ram_pico_gb:i.ramP});if(i.st==="Atendido")addLog({folio:i.f,evento:"decision_humana",decision:"aprobar",por:"supervisor"})});
+
+function render(){
+ const cnt=Object.fromEntries(ST.map(s=>[s,inc.filter(i=>i.st===s).length]));
+ const proc=inc.filter(i=>!["Nuevo","Analizando"].includes(i.st));
+ const lat=proc.length?(proc.reduce((a,i)=>a+i.lat,0)/proc.length).toFixed(1):"0";
+ const esc_=proc.length?Math.round(100*proc.filter(i=>i.why.length).length/proc.length):0;
+ $("kpis").innerHTML=[["Nuevos",cnt["Nuevo"]+cnt["Analizando"]],["Revisados",cnt["Revisado"]],["Requieren humano",cnt["Requiere humano"],1],["Atendidos",cnt["Atendido"]],["Rechazados",cnt["Rechazado"]],["Latencia promedio",lat+" s"],["Escalados",esc_+" %"]].map(([l,v,a])=>`<div class="kpi${a&&v?" alert":""}"><b>${v}</b><span>${l}</span></div>`).join("");
+ $("meter").innerHTML=ST.filter(s=>cnt[s]).map(s=>`<i title="${s}" style="width:${100*cnt[s]/inc.length}%;background:${COL[s]};${s==="Rechazado"?"outline:1px dashed var(--mut);outline-offset:-1px":""}"></i>`).join("");
+ $("legend").innerHTML=ST.filter(s=>cnt[s]).map(s=>`<span><i style="background:${COL[s]};border:1px solid var(--line)"></i>${s} ${cnt[s]}</span>`).join("");
+ $("filters").innerHTML=["Todos",...ST.filter(s=>s!=="Analizando")].map(s=>`<button class="${s===filtro?"":"ghost"}" data-f="${s}">${s}</button>`).join("");
+ const list=inc.filter(i=>filtro==="Todos"||i.st===filtro||(filtro==="Nuevo"&&i.st==="Analizando"));
+ $("rows").innerHTML=list.map(i=>{const low=i.done&&i.c<umbral;const shown=i.st==="Nuevo"||i.st==="Analizando";return `<tr data-f="${i.f}" class="${i.f===sel?"sel":""}" tabindex="0"><td class="mono">${i.f}</td><td>${esc(i.app)}</td><td class="sev-${i.sev}">${i.sev}</td><td><span class="chip s-${i.st.split(" ")[0]}">${i.st}</span></td><td>${shown?'<span class="note">'+esc(i.t)+'</span>':esc(i.d)}</td><td>${shown?"":`<span class="conf${low?" low":""}"><i style="--w:${i.c*100}%"></i>${i.c.toFixed(2)}</span>`}</td><td><button class="ghost lg" data-log="${i.f}" aria-label="Ver log de ${i.f}">Ver log</button></td></tr>`}).join("")||`<tr><td colspan="7" class="empty">No hay incidentes en este estado.</td></tr>`;
+ renderDet();renderInbox();
+ $("log").textContent=logs.slice(-60).map(x=>x.l).join("\n");renderUlt();$("log").scrollTop=1e9;
+ const m=$("modo").value;document.querySelectorAll(".iv").forEach(e=>e.style.display=m==="intervalos"?"":"none");
+ const q=inc.some(i=>i.st==="Nuevo");
+ $("btnGo").textContent=m==="pasos"?"Siguiente":(timer||running?"En marcha":"Iniciar");
+ $("btnGo").disabled=busy||!q||!!timer||running;
+ $("btnPausa").disabled=!timer&&!running;
+}
+function renderDet(){
+ const i=inc.find(x=>x.f===sel);if(!i){$("det").innerHTML='<p class="empty">Elige un incidente.</p>';return}
+ const steps=i.tools.slice(0,i.done).map((t,k)=>`<li><b class="mono">${t}</b><span>${(i.lat/i.tools.length*(.6+.15*k)).toFixed(1)} s</span></li>`).join("");
+ const pend=i.st==="Nuevo";
+ $("det").innerHTML=`<span class="chip s-${i.st.split(" ")[0]}">${i.st}</span><h3>${esc(i.t)}</h3><div class="meta"><span class="mono">${i.f}</span> · ${esc(i.app)} · severidad <span class="sev-${i.sev}">${i.sev}</span></div>
+ <div class="lbl">Texto del incidente y log (datos sensibles redactados)</div><pre>${esc(i.log)}</pre>
+ ${pend?'<p class="empty">El agente aún no revisa este incidente.</p>':`
+ <div class="lbl">Herramientas que usó el agente, en orden</div><ul class="steps">${steps||'<li><span>Empezando…</span></li>'}</ul>
+ ${i.st==="Analizando"?"":`<div class="lbl">Diagnóstico</div><p style="margin:4px 0">${esc(i.d)}</p>
+ <div class="conf ${i.c<umbral?"low":""}" style="margin:6px 0"><i style="--w:${i.c*100}%;width:120px"></i>confianza ${i.c.toFixed(2)}</div>
+ <div class="lbl">Acción propuesta</div><p style="margin:4px 0">${esc(i.a)}</p>
+ <p class="note">${i.lat.toFixed(1)} s · ${i.gen} tokens · ${i.vel} tokens/s · CPU</p>
+ ${i.why.length?`<div class="why"><b>Pasa a revisión humana:</b> ${esc(i.why.join("; "))}.</div>`:""}
+ ${i.dec?`<div class="lbl">Decisión humana</div><p style="margin:4px 0">${esc(i.dec)}</p>`:""}`}`}<p style="margin:12px 0 0"><button class="ghost" data-log="${i.f}">Ver log del incidente</button></p>`;
+}
+function renderInbox(){
+ const L=inc.filter(i=>i.st==="Requiere humano"||i.st==="Revisado").sort((a,b)=>(b.st==="Requiere humano")-(a.st==="Requiere humano"));
+ $("inbox").innerHTML=L.length?L.map(i=>`<div class="card${i.st==="Requiere humano"?" urg":""}"><div><span class="chip s-${i.st.split(" ")[0]}">${i.st==="Requiere humano"?"Requiere intervención":"Listo para confirmar"}</span> <span class="mono">${i.f}</span> · ${esc(i.app)}</div>
+ <p><b>${esc(i.d)}</b></p><p>Propuesta: ${esc(i.a)}</p>${i.why.length?`<p class="note">Motivo: ${esc(i.why.join("; "))}.</p>`:`<p class="note">Confianza ${i.c.toFixed(2)}, sin reglas de escalamiento.</p>`}
+ ${editing===i.f?`<label for="ed-${i.f}">Diagnóstico corregido<textarea id="ed-${i.f}">${esc(i.d)}</textarea></label><div class="acts"><button data-a="guardar" data-i="${i.f}">Guardar y aprobar</button><button class="ghost" data-a="cancelar" data-i="${i.f}">Cancelar</button></div>`:
+ `<div class="acts"><button data-a="aprobar" data-i="${i.f}">Aprobar</button><button class="ghost" data-a="corregir" data-i="${i.f}">Corregir</button><button class="ghost" data-a="rechazar" data-i="${i.f}">Rechazar</button><button class="ghost" data-log="${i.f}">Ver log</button></div>`}</div>`).join(""):'<p class="empty">No hay casos esperando a una persona.</p>';
+}
+const wait=ms=>new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion:reduce)").matches?Math.min(ms,120):ms));
+async function procesar(){
+ const i=inc.find(x=>x.st==="Nuevo");if(!i||busy)return false;
+ busy=true;i.st="Analizando";i.done=0;sel=i.f;render();
+ for(const t of i.tools){await wait(450);i.done++;addLog({folio:i.f,evento:"herramienta",nombre:t});render()}
+ await wait(350);i.why=route(i);i.st=i.why.length?"Requiere humano":"Revisado";
+ addLog({folio:i.f,evento:"diagnostico",confianza:i.c,ruta:i.why.length?"humano":"revisado",latencia_s:i.lat,ttft_s:i.ttft,tokens:i.gen,tok_s:i.vel,cpu_pico:i.cpuP,ram_pico_gb:i.ramP});last=i;
+ busy=false;render();return true;
+}
+function stop(){clearInterval(timer);timer=null;paused=true;render()}
+async function go(){
+ const m=$("modo").value;paused=false;
+ if(m==="pasos"){await procesar();return}
+ if(m==="auto"){running=true;render();while(!paused&&await procesar()){await wait(400)}running=false;render();return}
+ const n=Math.max(2,+$("cadaN").value||5),k=Math.max(1,+$("loteK").value||1);
+ const tick=async()=>{for(let j=0;j<k&&!paused;j++){if(!await procesar()){if(!inc.some(x=>x.st==="Nuevo")){stop();paused=false;render()}break}}};
+ timer=setInterval(()=>{if(!busy)tick()},n*1000);render();tick();
+}
+function decide(f,a){
+ const i=inc.find(x=>x.f===f);if(!i)return;
+ if(a==="corregir"){editing=f;render();return}
+ if(a==="cancelar"){editing=null;render();return}
+ if(a==="guardar"){const v=($("ed-"+f)?.value||"").trim();if(v)i.d=v;editing=null;i.st="Atendido";i.dec="Aprobado con diagnóstico corregido.";addLog({folio:f,evento:"decision_humana",decision:"corregir",por:"supervisor"})}
+ if(a==="aprobar"){i.st="Atendido";i.dec="Aprobado tal como lo propuso el agente.";addLog({folio:f,evento:"decision_humana",decision:"aprobar",por:"supervisor"})}
+ if(a==="rechazar"){i.st="Rechazado";i.dec="Rechazado: pasa a un técnico de soporte.";addLog({folio:f,evento:"decision_humana",decision:"rechazar",por:"supervisor"})}
+ sel=f;render();
+}
+$("rows").addEventListener("click",e=>{if(e.target.closest("[data-log]"))return;const r=e.target.closest("tr[data-f]");if(r){sel=r.dataset.f;render()}});
+$("rows").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-f]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sel=r.dataset.f;render()}});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b){filtro=b.dataset.f;render()}});
+$("inbox").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b)decide(b.dataset.i,b.dataset.a)});
+$("btnGo").addEventListener("click",go);
+$("btnPausa").addEventListener("click",stop);
+$("modo").addEventListener("change",()=>{clearInterval(timer);timer=null;paused=true;render()});
+$("umbral").addEventListener("input",e=>{umbral=+e.target.value;$("umbralV").textContent=umbral.toFixed(2);render()});
+$("btnNuevo").addEventListener("click",()=>{const b=BASE[Math.floor(Math.random()*BASE.length)];const c=Math.min(.97,Math.max(.5,+(b.c+(Math.random()*.2-.1)).toFixed(2)));inc.push({...b,f:"INC-"+(seq++),c,st:"Nuevo",done:0,why:[]});addLog({folio:"INC-"+(seq-1),evento:"incidente_recibido",app:b.app});render()});
+$("btnCopy").addEventListener("click",()=>{navigator.clipboard.writeText(logs.map(x=>x.l).join("\n")).then(()=>$("copyNote").textContent="Log copiado.").catch(()=>$("copyNote").textContent="No se pudo copiar; selecciona el texto del recuadro.")});
+function renderUlt(){const i=last;$("uFolio").textContent=i?i.f:"";$("ult").innerHTML=i?[["Tiempo total",i.lat.toFixed(1)+" s"],["Llamadas al modelo",i.calls],["Tokens generados",i.gen],["Primer token (TTFT)",i.ttft+" s"],["Velocidad",i.vel+" tokens/s"],["CPU pico / promedio",i.cpuP+" % / "+i.cpuA+" %"],["RAM pico",i.ramP+" / 32 GB"]].map(([a,b])=>`<span>${a}</span><b>${esc(b)}</b>`).join(""):'<span>Sin respuestas todavía</span><b></b>'}
+let cpu=9,ram=19.1;
+function live(){const tc=busy?72+Math.random()*20:5+Math.random()*9,tr=busy?20.2+Math.random()*.6:19.1+Math.random()*.2;cpu+=(tc-cpu)*.5;ram+=(tr-ram)*.5;
+ $("mCpu").textContent=Math.round(cpu)+" %";$("bCpu").firstElementChild.style.width=cpu+"%";$("bCpu").classList.toggle("hot",cpu>70);
+ $("mRam").textContent=ram.toFixed(1)+" / 32 GB";$("bRam").firstElementChild.style.width=(100*ram/32)+"%";
+ $("mOvms").textContent=(busy?4.1+Math.random()*.3:3.8).toFixed(1)+" GB";$("mApp").textContent=Math.round(busy?212+Math.random()*20:184)+" MB"}
+setInterval(live,1000);
+let dlgF=null;
+function openLog(f){const i=inc.find(x=>x.f===f);if(!i)return;dlgF=f;$("dlgT").textContent="Log de "+f+" · "+i.app;$("dlgRaw").textContent=i.log;const ev=logs.filter(x=>x.f===f).map(x=>x.l);$("dlgEv").textContent=ev.length?ev.join("\n"):"Sin eventos: el agente todavía no revisa este incidente.";$("dlgNote").textContent="";const d=$("dlg");if(d.showModal)d.showModal();else d.setAttribute("open","")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-log]");if(b){e.preventDefault();openLog(b.dataset.log)}});
+$("dlgClose").addEventListener("click",()=>{const d=$("dlg");d.close?d.close():d.removeAttribute("open")});
+$("dlgCopy").addEventListener("click",()=>{const t=$("dlgRaw").textContent+"\n\n"+$("dlgEv").textContent;navigator.clipboard.writeText(t).then(()=>$("dlgNote").textContent="Log copiado.").catch(()=>$("dlgNote").textContent="No se pudo copiar; selecciona el texto.")});
+function vista(m,save){const r=document.documentElement;if(m==="dia")r.dataset.modo="dia";else delete r.dataset.modo;$("vDia").setAttribute("aria-pressed",m==="dia");$("vNoche").setAttribute("aria-pressed",m!=="dia");if(save)try{localStorage.setItem("gestor-modo",m)}catch(e){}}
+$("vDia").addEventListener("click",()=>vista("dia",1));$("vNoche").addEventListener("click",()=>vista("noche",1));
+vista(document.documentElement.dataset.modo==="dia"?"dia":"noche");
+render();live();
+}
+</script>
+</body>
+</html>
