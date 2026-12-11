@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T12 |
 | Agente | Gemini/Hidrogen/alto |
+| Alterno | Claude/Sonnet/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Tu Mac |
 | Depende de | F-08 |
 | Skills | `skills/streamlit-tablero` |

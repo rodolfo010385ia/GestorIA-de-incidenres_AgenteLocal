@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T15 |
 | Agente | Gemini/Neon/medio |
+| Alterno | OpenAI/Tierra/medio (si el principal se queda sin capacidad) |
 | Dónde corre | Tu Mac |
 | Depende de | Compuerta C |
 | Skills | `skills/sbom-empaquetado` |

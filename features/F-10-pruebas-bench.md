@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T13 |
 | Agente | OpenAI/Sol/alto |
+| Alterno | Gemini/Hidrogen/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Tu Mac con el modelo |
 | Depende de | F-09 |
 | Skills | `skills/evidencia-rubrica`, `skills/seguridad-local` |

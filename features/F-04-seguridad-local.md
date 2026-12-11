@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T05 |
 | Agente | Claude/Opus/alto |
+| Alterno | OpenAI/Astra/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | F-00 |
 | Skills | `skills/seguridad-local` |

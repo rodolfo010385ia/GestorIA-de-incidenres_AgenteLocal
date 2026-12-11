@@ -8,7 +8,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | --- | --- |
 | Turno | T01 |
 | Feature | F-00 Esqueleto y entorno |
-| Agente | OpenAI/Tierra/medio |
+| Agente | OpenAI/Tierra/medio (alterno: Gemini/Carbon/medio) |
 | Estado | listo para iniciar |
 | Rama | main |
 | Último tag | ninguno |
@@ -30,6 +30,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | D-07 | 2026-12-11 | Mitigación medida: redacción de secretos antes del modelo | Antes y después sobre los mismos casos (INC-111 como ejemplo) |
 | D-08 | 2026-12-11 | Un solo worktree y una rama `main`, por turnos; tag por cada compuerta | Minimiza conflictos entre agentes de proveedores distintos |
 | D-09 | 2026-12-11 | Umbral de confianza 0.70 para revisión humana | Ver SDD, reglas de revisión humana |
+| D-10 | 2026-12-11 | Cada turno tiene un agente alterno de otro proveedor (ver `docs/PLAN.md`) | Seguir trabajando si un plan se queda sin capacidad |
 
 ## Estado de features
 

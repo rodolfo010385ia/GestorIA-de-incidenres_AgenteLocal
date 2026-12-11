@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T08 |
 | Agente | OpenAI/Astra/alto |
+| Alterno | Claude/Opus/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | Compuerta A, F-03 |
 | Skills | `skills/herramienta-segura`, `skills/ovms-modelo` |

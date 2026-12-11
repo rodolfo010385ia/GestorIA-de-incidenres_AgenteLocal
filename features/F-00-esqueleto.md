@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T01 |
 | Agente | OpenAI/Tierra/medio |
+| Alterno | Gemini/Carbon/medio (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | ninguna |
 | Skills | `skills/orquestador-turno` |

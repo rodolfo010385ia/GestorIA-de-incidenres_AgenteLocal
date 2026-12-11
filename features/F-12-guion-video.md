@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T16 |
 | Agente | Gemini/Carbon/medio |
+| Alterno | Claude/Haiku/medio (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | F-11 |
 | Skills | `skills/evidencia-rubrica` |

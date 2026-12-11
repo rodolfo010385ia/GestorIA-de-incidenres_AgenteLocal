@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T06 |
 | Agente | Claude/Sonnet/medio |
+| Alterno | OpenAI/Sol/medio (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | F-02, F-04 |
 | Skills | `skills/herramienta-segura` |

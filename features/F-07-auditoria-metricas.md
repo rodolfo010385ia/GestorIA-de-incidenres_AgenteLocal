@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T09 |
 | Agente | Gemini/Hidrogen/medio |
+| Alterno | OpenAI/Sol/medio (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | F-06 |
 | Skills | `skills/evidencia-rubrica` |

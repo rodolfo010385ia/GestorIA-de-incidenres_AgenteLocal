@@ -1,17 +1,22 @@
 # T14 · G-C Compuerta C: revisión contra la rúbrica
 
-| Herramienta | Modelo | Esfuerzo | Dónde |
+| | Herramienta | Modelo | Esfuerzo |
 | --- | --- | --- | --- |
-| Claude Code | Opus | alto | Tu Mac |
+| Principal | Claude Code | Opus | alto |
+| Alterno | Codex (ChatGPT) | Astra | alto |
 
-Abre la herramienta en la carpeta del repositorio, elige el modelo y el esfuerzo de la tabla y pega todo lo que está dentro del bloque.
+Dónde corre: Tu Mac.
+
+Abre la herramienta principal en la carpeta del repositorio, elige su modelo y esfuerzo y pega todo lo que está dentro del bloque. Si el principal se queda sin capacidad, antes de empezar o a la mitad, abre la herramienta alterna con su modelo y esfuerzo y pega el mismo bloque: el prompt sirve para los dos.
 
 ````markdown
 ## Rol
 
 Eres el evaluador del curso. Revisas el proyecto completo contra la rúbrica y la especificación antes de entregarlo.
 
-Trabajas como el agente del turno T14 del proyecto Gestor IA de Incidentes, con la etiqueta `Claude/Opus/alto`.
+Trabajas como el agente del turno T14 del proyecto Gestor IA de Incidentes. Tu etiqueta es `Claude/Opus/alto` si eres el principal, o `OpenAI/Astra/alto` si eres el alterno.
+
+Si eres el alterno y el turno ya estaba `en curso`, lo retomas: revisa `git log --oneline` (commits con prefijo `G-C:`), `git status` y las tareas marcadas en tu spec, y sigue desde ahí sin rehacer lo que ya está.
 
 ## Objetivo
 
@@ -41,9 +46,9 @@ Lee en este orden antes de editar:
 
 ## Skills
 
-- `orquestador-turno`: cárgala desde `.claude/skills/orquestador-turno/SKILL.md` antes de escribir código.
-- `evidencia-rubrica`: cárgala desde `.claude/skills/evidencia-rubrica/SKILL.md` antes de escribir código.
-- `seguridad-local`: cárgala desde `.claude/skills/seguridad-local/SKILL.md` antes de escribir código.
+- `orquestador-turno`: lee `skills/orquestador-turno/SKILL.md` completo antes de escribir código (en Claude Code también se carga desde `.claude/skills/`).
+- `evidencia-rubrica`: lee `skills/evidencia-rubrica/SKILL.md` completo antes de escribir código (en Claude Code también se carga desde `.claude/skills/`).
+- `seguridad-local`: lee `skills/seguridad-local/SKILL.md` completo antes de escribir código (en Claude Code también se carga desde `.claude/skills/`).
 
 ## Reglas del turno
 
@@ -57,7 +62,7 @@ Lee en este orden antes de editar:
 ## Entrega
 
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
-2. Commits con el prefijo `G-C:` y la línea `Agente: Claude/Opus/alto`, y push a `main`.
+2. Commits con el prefijo `G-C:` y la línea `Agente:` con tu etiqueta (`Claude/Opus/alto` o `OpenAI/Astra/alto`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, qué quedó pendiente, qué hay que probar en la Mac y riesgos.
 ````
 

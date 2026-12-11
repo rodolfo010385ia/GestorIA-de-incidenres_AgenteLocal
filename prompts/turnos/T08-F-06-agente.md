@@ -1,17 +1,22 @@
 # T08 · F-06 Núcleo del agente
 
-| Herramienta | Modelo | Esfuerzo | Dónde |
+| | Herramienta | Modelo | Esfuerzo |
 | --- | --- | --- | --- |
-| Codex (ChatGPT) | Astra | alto | Cualquier lugar |
+| Principal | Codex (ChatGPT) | Astra | alto |
+| Alterno | Claude Code | Opus | alto |
 
-Abre la herramienta en la carpeta del repositorio, elige el modelo y el esfuerzo de la tabla y pega todo lo que está dentro del bloque.
+Dónde corre: Cualquier lugar.
+
+Abre la herramienta principal en la carpeta del repositorio, elige su modelo y esfuerzo y pega todo lo que está dentro del bloque. Si el principal se queda sin capacidad, antes de empezar o a la mitad, abre la herramienta alterna con su modelo y esfuerzo y pega el mismo bloque: el prompt sirve para los dos.
 
 ````markdown
 ## Rol
 
 Eres un ingeniero de agentes de IA senior. Diseñas bucles de tool calling robustos para modelos pequeños locales, con validación del resultado y escalamiento a humanos.
 
-Trabajas como el agente del turno T08 del proyecto Gestor IA de Incidentes, con la etiqueta `OpenAI/Astra/alto`.
+Trabajas como el agente del turno T08 del proyecto Gestor IA de Incidentes. Tu etiqueta es `OpenAI/Astra/alto` si eres el principal, o `Claude/Opus/alto` si eres el alterno.
+
+Si eres el alterno y el turno ya estaba `en curso`, lo retomas: revisa `git log --oneline` (commits con prefijo `F-06:`), `git status` y las tareas marcadas en tu spec, y sigue desde ahí sin rehacer lo que ya está.
 
 ## Objetivo
 
@@ -42,8 +47,8 @@ Lee en este orden antes de editar:
 
 ## Skills
 
-- `herramienta-segura`: lee `skills/herramienta-segura/SKILL.md` completo antes de escribir código.
-- `ovms-modelo`: lee `skills/ovms-modelo/SKILL.md` completo antes de escribir código.
+- `herramienta-segura`: lee `skills/herramienta-segura/SKILL.md` completo antes de escribir código (en Claude Code también se carga desde `.claude/skills/`).
+- `ovms-modelo`: lee `skills/ovms-modelo/SKILL.md` completo antes de escribir código (en Claude Code también se carga desde `.claude/skills/`).
 
 ## Reglas del turno
 
@@ -57,7 +62,7 @@ Lee en este orden antes de editar:
 ## Entrega
 
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
-2. Commits con el prefijo `F-06:` y la línea `Agente: OpenAI/Astra/alto`, y push a `main`.
+2. Commits con el prefijo `F-06:` y la línea `Agente:` con tu etiqueta (`OpenAI/Astra/alto` o `Claude/Opus/alto`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, qué quedó pendiente, qué hay que probar en la Mac y riesgos.
 ````
 

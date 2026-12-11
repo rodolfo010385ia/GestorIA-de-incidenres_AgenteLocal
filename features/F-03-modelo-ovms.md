@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T04 |
 | Agente | OpenAI/Sol/alto |
+| Alterno | Claude/Sonnet/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Tu Mac con Docker |
 | Depende de | F-00 |
 | Skills | `skills/ovms-modelo` |

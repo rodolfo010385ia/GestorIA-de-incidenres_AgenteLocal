@@ -20,8 +20,8 @@ Formato de etiqueta: `Proveedor/Modelo/esfuerzo`, por ejemplo `OpenAI/Sol/alto`.
 
 ## Roles
 
-- **Orquestador (Claude/Sonnet/medio):** prepara cada turno, revisa el resultado, integra, corre `make check`, actualiza `MEMORY.md`, resuelve "Pendientes para el orquestador" y da el siguiente turno. Es el único que cambia contratos, decisiones y `requirements.txt`. Usa la skill `orquestador-turno`.
-- **Compuertas (Claude/Opus/alto):** tres revisiones profundas en puntos de riesgo (A, B y C). Revisan contratos, seguridad, localidad y avance contra la rúbrica, y ponen un tag.
+- **Orquestador (Claude/Sonnet/medio; alterno OpenAI/Sol/medio):** prepara cada turno, revisa el resultado, integra, corre `make check`, actualiza `MEMORY.md`, resuelve "Pendientes para el orquestador" y da el siguiente turno. Es el único que cambia contratos, decisiones y `requirements.txt`. Usa la skill `orquestador-turno`.
+- **Compuertas (Claude/Opus/alto; alterno en la tabla de asignación):** tres revisiones profundas en puntos de riesgo (A, B y C). Revisan contratos, seguridad, localidad y avance contra la rúbrica, y ponen un tag.
 - **Mantenimiento ligero (Claude/Haiku/bajo):** mover el puntero de turno, ordenar la bitácora o corregir texto cuando no hace falta revisar código.
 - **Implementadores:** un agente por feature, según la tabla de abajo.
 
@@ -29,24 +29,24 @@ Formato de etiqueta: `Proveedor/Modelo/esfuerzo`, por ejemplo `OpenAI/Sol/alto`.
 
 Criterio: el modelo más capaz va donde un error cuesta más (seguridad, núcleo del agente, integración); los ligeros van a datos, documentos y tareas mecánicas. Cada proveedor recibe trabajo de su punto fuerte: Claude en seguridad, contratos y revisión; OpenAI en lógica de agente, scripts y pruebas; Gemini en volumen de datos, interfaz visual y documentos largos.
 
-| Turno | Feature | Agente | Dónde corre | Por qué ese agente |
-| --- | --- | --- | --- | --- |
-| T01 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | Cualquier lugar | Andamiaje con contratos ya escritos; no necesita el modelo más fuerte |
-| T02 | F-01 Datos sintéticos | Gemini/Neon/medio | Cualquier lugar | Mucho texto coherente (50 apps, 14 logs, runbooks); contexto largo |
-| T03 | F-02 Estado en SQLite | Claude/Sonnet/alto | Cualquier lugar | Transiciones y concurrencia (WAL) donde un error se arrastra a todo |
-| T04 | F-03 Modelo y OVMS | OpenAI/Sol/alto | **Tu Mac con Docker** | Scripts de shell y Docker; requiere ejecutar en tu máquina |
-| T05 | F-04 Seguridad local | Claude/Opus/alto | Cualquier lugar | Redacción, guardia de red y políticas: lo que más pesa en la sección 5 |
-| T06 | F-05 Herramientas del agente | Claude/Sonnet/medio | Cualquier lugar | Contratos claros y pruebas de rutas; sigue el estilo de F-04 |
-| T07 | **Compuerta A** | Claude/Opus/alto | Cualquier lugar | Revisar base, seguridad y herramientas antes del núcleo |
-| T08 | F-06 Núcleo del agente | OpenAI/Astra/alto | Cualquier lugar (pruebas con dobles) y tu Mac para la prueba real | Bucle de herramientas, reintento de JSON y reglas humanas |
-| T09 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | Tu Mac para `docker stats` | Módulos acotados con salida estructurada |
-| T10 | **Compuerta B** | Claude/Opus/alto | Tu Mac | Primera corrida real de INC-101 de punta a punta |
-| T11 | F-08 Modos de ejecución | OpenAI/Sol/medio | Cualquier lugar | Lógica de cola, intervalos y pausa |
-| T12 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | Tu Mac | Fidelidad visual con la maqueta; el navegador de Antigravity ayuda a comparar |
-| T13 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | **Tu Mac con el modelo** | Tabla de pruebas, reproducibilidad, 1.7B contra 4B, antes y después |
-| T14 | **Compuerta C** | Claude/Opus/alto | Tu Mac | Verificar todo contra la rúbrica antes de empaquetar |
-| T15 | F-11 Entrega y soberanía | Gemini/Neon/medio | Tu Mac | SBOM, paquete, README, SOVEREIGNTY y RISKS |
-| T16 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | Cualquier lugar | Documento a partir de lo ya construido |
+| Turno | Feature | Agente | Alterno | Dónde corre | Por qué ese agente |
+| --- | --- | --- | --- | --- | --- |
+| T01 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | Gemini/Carbon/medio | Cualquier lugar | Andamiaje con contratos ya escritos; no necesita el modelo más fuerte |
+| T02 | F-01 Datos sintéticos | Gemini/Neon/medio | OpenAI/Tierra/medio | Cualquier lugar | Mucho texto coherente (50 apps, 14 logs, runbooks); contexto largo |
+| T03 | F-02 Estado en SQLite | Claude/Sonnet/alto | OpenAI/Sol/alto | Cualquier lugar | Transiciones y concurrencia (WAL) donde un error se arrastra a todo |
+| T04 | F-03 Modelo y OVMS | OpenAI/Sol/alto | Claude/Sonnet/alto | **Tu Mac con Docker** | Scripts de shell y Docker; requiere ejecutar en tu máquina |
+| T05 | F-04 Seguridad local | Claude/Opus/alto | OpenAI/Astra/alto | Cualquier lugar | Redacción, guardia de red y políticas: lo que más pesa en la sección 5 |
+| T06 | F-05 Herramientas del agente | Claude/Sonnet/medio | OpenAI/Sol/medio | Cualquier lugar | Contratos claros y pruebas de rutas; sigue el estilo de F-04 |
+| T07 | **Compuerta A** | Claude/Opus/alto | OpenAI/Astra/alto | Cualquier lugar | Revisar base, seguridad y herramientas antes del núcleo |
+| T08 | F-06 Núcleo del agente | OpenAI/Astra/alto | Claude/Opus/alto | Cualquier lugar (pruebas con dobles) y tu Mac para la prueba real | Bucle de herramientas, reintento de JSON y reglas humanas |
+| T09 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | OpenAI/Sol/medio | Tu Mac para `docker stats` | Módulos acotados con salida estructurada |
+| T10 | **Compuerta B** | Claude/Opus/alto | Gemini/Hidrogen/alto | Tu Mac | Primera corrida real de INC-101 de punta a punta |
+| T11 | F-08 Modos de ejecución | OpenAI/Sol/medio | Claude/Sonnet/medio | Cualquier lugar | Lógica de cola, intervalos y pausa |
+| T12 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | Claude/Sonnet/alto | Tu Mac | Fidelidad visual con la maqueta; el navegador de Antigravity ayuda a comparar |
+| T13 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | Gemini/Hidrogen/alto | **Tu Mac con el modelo** | Tabla de pruebas, reproducibilidad, 1.7B contra 4B, antes y después |
+| T14 | **Compuerta C** | Claude/Opus/alto | OpenAI/Astra/alto | Tu Mac | Verificar todo contra la rúbrica antes de empaquetar |
+| T15 | F-11 Entrega y soberanía | Gemini/Neon/medio | OpenAI/Tierra/medio | Tu Mac | SBOM, paquete, README, SOVEREIGNTY y RISKS |
+| T16 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | Claude/Haiku/medio | Cualquier lugar | Documento a partir de lo ya construido |
 
 Entre cada turno hay un paso de integración del orquestador (Claude/Sonnet/medio), corto.
 
@@ -58,11 +58,17 @@ Entre cada turno hay un paso de integración del orquestador (Claude/Sonnet/medi
 | OpenAI | 5 (F-00, F-03, F-06, F-08, F-10) | 3 | |
 | Gemini | 5 (F-01, F-07, F-09, F-11, F-12) | 1 | |
 
-Claude carga la orquestación, así que recibe menos features. Si un plan se queda sin cupo:
+Claude carga la orquestación, así que recibe menos features.
 
-- Sin cupo de Claude: el orquestador pasa a OpenAI/Sol/medio y las compuertas a OpenAI/Astra/alto. Los implementadores siguen igual.
-- Sin cupo de OpenAI: F-06 pasa a Claude/Opus/alto; F-03, F-08 y F-10 a Gemini/Hidrogen con el mismo esfuerzo; F-00 a Gemini/Carbon/medio.
-- Sin cupo de Gemini: F-01 y F-11 pasan a OpenAI/Tierra/medio; F-09 a Claude/Sonnet/alto; F-07 a OpenAI/Sol/medio; F-12 a Claude/Haiku/medio.
+## Si un modelo se queda sin capacidad
+
+Cada turno tiene un **alterno de otro proveedor** con capacidad parecida (columna Alterno), para que una sola suscripción agotada no detenga el trabajo. El prompt de `prompts/turnos/` es el mismo para los dos.
+
+1. **Antes de empezar:** abre la herramienta del alterno con su modelo y esfuerzo y pega el prompt del turno.
+2. **A la mitad del turno:** pide al agente principal, si todavía responde, que haga commit y push de lo que lleva y anote en `MEMORY.md` > Notas para el siguiente turno qué falta. Si ya no responde, no pasa nada: el alterno revisa `git log`, `git status` y las casillas de la spec, y retoma.
+3. El alterno firma sus commits con su propia etiqueta en la línea `Agente:`, y la bitácora de `MEMORY.md` lo registra.
+4. **Orquestador:** si Claude no tiene capacidad, integra Codex con Sol en esfuerzo medio usando `prompts/INTEGRAR.md`.
+5. **Compuertas:** el alterno nunca es del mismo proveedor que escribió lo que se revisa. Por eso la compuerta B, que revisa el núcleo hecho con OpenAI, tiene como alterno a Gemini.
 
 Anota cualquier cambio en `MEMORY.md` > Decisiones.
 

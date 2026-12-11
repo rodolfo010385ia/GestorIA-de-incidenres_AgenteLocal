@@ -5,6 +5,7 @@
 | Tipo | Compuerta |
 | Turno | T07 |
 | Agente | Claude/Opus/alto |
+| Alterno | OpenAI/Astra/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | F-00 a F-05 |
 | Skills | `skills/orquestador-turno`, `skills/seguridad-local`, `skills/evidencia-rubrica` |

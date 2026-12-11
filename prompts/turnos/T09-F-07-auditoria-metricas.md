@@ -1,17 +1,22 @@
 # T09 · F-07 Auditoría y métricas
 
-| Herramienta | Modelo | Esfuerzo | Dónde |
+| | Herramienta | Modelo | Esfuerzo |
 | --- | --- | --- | --- |
-| Antigravity | Hidrogen | medio | Cualquier lugar |
+| Principal | Antigravity | Hidrogen | medio |
+| Alterno | Codex (ChatGPT) | Sol | medio |
 
-Abre la herramienta en la carpeta del repositorio, elige el modelo y el esfuerzo de la tabla y pega todo lo que está dentro del bloque.
+Dónde corre: Cualquier lugar.
+
+Abre la herramienta principal en la carpeta del repositorio, elige su modelo y esfuerzo y pega todo lo que está dentro del bloque. Si el principal se queda sin capacidad, antes de empezar o a la mitad, abre la herramienta alterna con su modelo y esfuerzo y pega el mismo bloque: el prompt sirve para los dos.
 
 ````markdown
 ## Rol
 
 Eres un ingeniero de observabilidad: logs estructurados en JSON, métricas de sistema y de latencia de inferencia.
 
-Trabajas como el agente del turno T09 del proyecto Gestor IA de Incidentes, con la etiqueta `Gemini/Hidrogen/medio`.
+Trabajas como el agente del turno T09 del proyecto Gestor IA de Incidentes. Tu etiqueta es `Gemini/Hidrogen/medio` si eres el principal, o `OpenAI/Sol/medio` si eres el alterno.
+
+Si eres el alterno y el turno ya estaba `en curso`, lo retomas: revisa `git log --oneline` (commits con prefijo `F-07:`), `git status` y las tareas marcadas en tu spec, y sigue desde ahí sin rehacer lo que ya está.
 
 ## Objetivo
 
@@ -42,7 +47,7 @@ Lee en este orden antes de editar:
 
 ## Skills
 
-- `evidencia-rubrica`: lee `skills/evidencia-rubrica/SKILL.md` completo antes de escribir código.
+- `evidencia-rubrica`: lee `skills/evidencia-rubrica/SKILL.md` completo antes de escribir código (en Claude Code también se carga desde `.claude/skills/`).
 
 ## Reglas del turno
 
@@ -56,7 +61,7 @@ Lee en este orden antes de editar:
 ## Entrega
 
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
-2. Commits con el prefijo `F-07:` y la línea `Agente: Gemini/Hidrogen/medio`, y push a `main`.
+2. Commits con el prefijo `F-07:` y la línea `Agente:` con tu etiqueta (`Gemini/Hidrogen/medio` o `OpenAI/Sol/medio`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, qué quedó pendiente, qué hay que probar en la Mac y riesgos.
 ````
 

@@ -5,6 +5,7 @@
 | Tipo | Compuerta |
 | Turno | T14 |
 | Agente | Claude/Opus/alto |
+| Alterno | OpenAI/Astra/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Tu Mac |
 | Depende de | F-10 |
 | Skills | `skills/orquestador-turno`, `skills/evidencia-rubrica`, `skills/seguridad-local` |

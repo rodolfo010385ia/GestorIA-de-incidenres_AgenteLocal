@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T02 |
 | Agente | Gemini/Neon/medio |
+| Alterno | OpenAI/Tierra/medio (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | F-00 |
 | Skills | `skills/evidencia-rubrica` |

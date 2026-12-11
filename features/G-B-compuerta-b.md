@@ -5,6 +5,7 @@
 | Tipo | Compuerta |
 | Turno | T10 |
 | Agente | Claude/Opus/alto |
+| Alterno | Gemini/Hidrogen/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Tu Mac |
 | Depende de | F-06, F-07 |
 | Skills | `skills/orquestador-turno`, `skills/ovms-modelo`, `skills/evidencia-rubrica` |

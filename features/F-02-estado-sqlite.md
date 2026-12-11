@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T03 |
 | Agente | Claude/Sonnet/alto |
+| Alterno | OpenAI/Sol/alto (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | F-00, F-01 |
 | Skills | `skills/sqlite-estado` |

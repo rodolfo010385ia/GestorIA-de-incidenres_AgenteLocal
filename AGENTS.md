@@ -27,6 +27,7 @@ Todos trabajamos en el **mismo worktree y la misma rama (`main`), por turnos**. 
 5. **Pruebas primero en verde.** Al terminar, `make check` (ruff + pytest) debe pasar completo, no solo tus pruebas.
 6. **Commits pequeños** con el formato de abajo. Un turno puede tener varios commits.
 7. **Cierra el turno** con la lista de cierre de abajo. Un turno sin cierre no cuenta como terminado.
+8. **Si eres el alterno** (el principal se quedó sin capacidad), usa tu propia etiqueta en `Agente:`. Si el turno ya estaba `en curso`, retómalo desde `git log`, `git status` y las casillas de la spec; no rehagas lo que ya está. Por eso todos hacen commits pequeños y frecuentes.
 
 ## Reglas del producto (no negociables)
 

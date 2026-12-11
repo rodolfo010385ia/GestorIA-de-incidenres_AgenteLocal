@@ -5,6 +5,7 @@
 | Tipo | Feature |
 | Turno | T11 |
 | Agente | OpenAI/Sol/medio |
+| Alterno | Claude/Sonnet/medio (si el principal se queda sin capacidad) |
 | Dónde corre | Cualquier lugar |
 | Depende de | Compuerta B |
 | Skills | `skills/sqlite-estado` |
