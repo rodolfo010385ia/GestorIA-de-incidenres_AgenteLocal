@@ -1,4 +1,6 @@
-# Texto para iniciar un turno
+# Texto genérico para iniciar un turno
+
+Cada turno ya tiene su prompt ROC (Rol, Objetivo, Contexto) con sus skills en `prompts/turnos/`. Usa ese. Este texto genérico queda solo como respaldo, por ejemplo si agregas una feature nueva que aún no tiene prompt.
 
 Pégalo en la herramienta del agente asignado (Claude Code, Codex o Antigravity), abierta en la carpeta del repositorio. Cambia `F-XX` por la feature del turno. El modelo y el esfuerzo están en `docs/PLAN.md`.
 

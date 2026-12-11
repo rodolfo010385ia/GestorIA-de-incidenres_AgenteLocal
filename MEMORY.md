@@ -66,6 +66,8 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
 ## Notas para el siguiente turno
 
+- Prompt del siguiente turno: `prompts/turnos/T01-F-00-esqueleto.md`.
+
 - F-00: crea el esqueleto con stubs que respeten exactamente los contratos de `docs/ARCHITECTURE.md`. Los stubs lanzan `NotImplementedError` y sus pruebas se marcan `xfail` hasta que llegue su feature.
 
 ## Por verificar en la Mac

@@ -24,7 +24,7 @@ Proyecto de la Unidad 5 (Agentic AI) del programa Intel AI for Future Workforce.
 El desarrollo se hace con varios agentes (Claude, ChatGPT/Codex y Gemini/Antigravity) **por turnos, en el mismo worktree y la rama `main`**. Un orquestador integra cada turno y abre el siguiente. Ver [`docs/PLAN.md`](docs/PLAN.md).
 
 1. Revisa `MEMORY.md` > Turno actual.
-2. Abre la herramienta del agente asignado en esta carpeta y pega [`prompts/TURNO.md`](prompts/TURNO.md) con el número de feature.
+2. Abre la herramienta del agente asignado en esta carpeta y pega el prompt de ese turno, que está en [`prompts/turnos/`](prompts/turnos/) (formato ROC: Rol, Objetivo, Contexto, con sus skills).
 3. Al terminar, pega [`prompts/INTEGRAR.md`](prompts/INTEGRAR.md) en Claude Code para integrar y abrir el siguiente turno.
 
 ## Requisitos (previstos)

@@ -27,7 +27,7 @@ El proyecto se construye con varios agentes en un solo worktree y una sola rama 
 5. Marca la feature como `integrada` en `MEMORY.md` y en su spec. Agrega la fila de bitácora del orquestador.
 6. Abre el siguiente turno según `docs/PLAN.md`: "Turno actual" con feature, agente y `listo para iniciar`. Escribe en "Notas para el siguiente turno" lo que el próximo agente debe saber (máximo 5 viñetas).
 7. Commit `ORQ: integra F-0X y abre F-0Y` (con la línea `Agente:` del orquestador) y `git push`.
-8. Responde al dueño del repositorio con: resultado, qué agente y modelo sigue, con qué esfuerzo, y el texto de `prompts/TURNO.md` ya llenado.
+8. Responde al dueño del repositorio con: resultado, qué agente y modelo sigue, con qué esfuerzo, y el nombre del archivo de `prompts/turnos/` que hay que pegar.
 
 ## Si es una compuerta
 
