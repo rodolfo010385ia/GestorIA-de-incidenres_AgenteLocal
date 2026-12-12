@@ -10,7 +10,7 @@
 | Depende de | F-08 |
 | Skills | `skills/streamlit-tablero` |
 | Rúbrica y requisitos | Sección 3 (demo) y 4 (métricas en pantalla); RF-06 a RF-16, RNF-13 |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 

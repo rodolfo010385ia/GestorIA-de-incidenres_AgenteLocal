@@ -16,7 +16,7 @@ ovms:
 	scripts/iniciar_ovms.sh $(MODELO)
 
 tablero:
-	@echo "pendiente de F-09"
+	scripts/iniciar_tablero.sh
 
 bench:
 	@echo "pendiente de F-10"

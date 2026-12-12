@@ -322,3 +322,21 @@ def test_sin_recursos_externos_y_accesibilidad_css() -> None:
     assert "--server.address 127.0.0.1" in script
     assert "--server.port 8501" in script
     assert "--browser.gatherUsageStats false" in script
+
+
+def test_texto_del_modelo_no_se_interpreta_como_markdown() -> None:
+    """Una imagen en un log o en el dictamen no debe hacer que el navegador pida su URL."""
+    malo = "causa\n\n![x](http://localhost:9/marca.png) `a` <img src=x>"
+    seguro = tablero._plano(malo)
+    assert "![" not in seguro and "](" not in seguro and "`" not in seguro
+    assert "<img" not in seguro and "\n" not in seguro
+
+
+def test_el_lote_siguiente_espera_el_intervalo(monkeypatch: pytest.MonkeyPatch) -> None:
+    reloj = [100.0]
+    monkeypatch.setattr(tablero.time, "monotonic", lambda: reloj[0])
+    ctrl = tablero.ControladorModos()
+    ctrl.inicio_lote = 100.0
+    assert not ctrl.toca_lote(5)
+    reloj[0] = 105.0
+    assert ctrl.toca_lote(5)

@@ -14,6 +14,7 @@ import sqlite3
 import sys
 import tempfile
 import threading
+import time
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -145,8 +146,22 @@ def _inyectar_estilos(tema: str) -> None:
 # --------------------------------------------------------------------------- datos y salida
 
 
+_SIGNOS_MARKDOWN = str.maketrans({c: f"&#{ord(c)};" for c in "\\`*_[]!$~"})
+
+
 def _esc(texto: Any) -> str:
-    return html.escape(str(texto), quote=True)
+    """Deja el texto como literal en HTML y en Markdown.
+
+    Sin esto, una imagen Markdown escrita en un log, un ticket o una respuesta del modelo haría
+    que el navegador pida su URL. Los saltos de línea se unen para que no cierre el bloque HTML.
+    """
+    unido = " ".join(str(texto).split())
+    return html.escape(unido, quote=True).translate(_SIGNOS_MARKDOWN)
+
+
+def _plano(texto: str) -> str:
+    """Texto libre redactado y sin formato, para mostrarlo con `st.markdown` o similares."""
+    return _esc(redactar(texto)[0])
 
 
 def _crear_cliente(politicas: Politicas) -> llm.ClienteLLM:
@@ -414,6 +429,7 @@ class ControladorModos:
         self.modo_activo: Modo | None = None
         self.intervalo_activo: bool = False
         self.pausando: bool = False
+        self.inicio_lote: float = 0.0
         self.mensaje: str = ""
         self.ultimo_error: str | None = None
         self.ultimos_procesados: list[str] = []
@@ -421,6 +437,11 @@ class ControladorModos:
     def esta_corriendo(self) -> bool:
         with self.lock:
             return self.hilo is not None and self.hilo.is_alive()
+
+    def toca_lote(self, intervalo_s: int) -> bool:
+        """Indica si ya pasaron `intervalo_s` desde que empezó el lote anterior (RF-07)."""
+        with self.lock:
+            return time.monotonic() - self.inicio_lote >= intervalo_s
 
     def estado_vista(self) -> dict[str, Any]:
         with self.lock:
@@ -451,6 +472,7 @@ class ControladorModos:
             self.detener = threading.Event()
             detener_actual = self.detener
             self.modo_activo = modo
+            self.inicio_lote = time.monotonic()
             self.pausando = False
             self.ultimo_error = None
             if mantener_intervalo is not None:
@@ -491,7 +513,8 @@ class ControladorModos:
                 if modo == "piloto" or not procesados:
                     self.intervalo_activo = False
                 if self.pausando or detener.is_set():
-                    self.mensaje = "Ejecución pausada tras concluir el incidente en curso."
+                    trabajo = "lote" if modo == "intervalos" else "incidente"
+                    self.mensaje = f"Ejecución pausada tras concluir el {trabajo} en curso."
                 elif procesados:
                     self.mensaje = f"Completado ({modo}): {', '.join(procesados)}"
                 else:
@@ -514,7 +537,8 @@ class ControladorModos:
             corriendo = self.hilo is not None and self.hilo.is_alive()
             if corriendo:
                 self.pausando = True
-                self.mensaje = "Pausando: terminará el incidente en curso..."
+                trabajo = "lote" if self.modo_activo == "intervalos" else "incidente"
+                self.mensaje = f"Pausando: terminará el {trabajo} en curso..."
             else:
                 self.pausando = False
                 self.mensaje = "Ejecución pausada."
@@ -849,7 +873,7 @@ def _render_controles(
 
     if estado_ctrl["mensaje"]:
         if estado_ctrl["ultimo_error"]:
-            st.error(estado_ctrl["mensaje"])
+            st.error(_plano(estado_ctrl["mensaje"]))
         elif estado_ctrl["pausando"]:
             st.warning(estado_ctrl["mensaje"])
         elif estado_ctrl["corriendo"] or estado_ctrl["intervalo_activo"]:
@@ -970,7 +994,7 @@ def _chip_html(estado: Estado) -> str:
 
 @st.dialog("Log del incidente", width="large")
 def _dialogo_log(con: sqlite3.Connection, incidente: Incidente, app_nombre: str) -> None:
-    st.markdown(f"**{incidente.id} · {app_nombre}**")
+    st.markdown(f"**{_esc(incidente.id)} · {_plano(app_nombre)}**")
     st.markdown("**Log original (datos sensibles redactados)**")
     st.code(_log_redactado(con, incidente.id), language="text")
 
@@ -979,10 +1003,8 @@ def _dialogo_log(con: sqlite3.Connection, incidente: Incidente, app_nombre: str)
     if pasos:
         for p in pasos:
             marca = "" if p.permitido else " · BLOQUEADA"
-            st.markdown(
-                f"- `{p.n}. {p.herramienta}` ({p.duracion_ms} ms{marca}) — "
-                f"`{json.dumps(p.argumentos, ensure_ascii=False)}`"
-            )
+            st.markdown(f"**{p.n}. {_plano(p.herramienta)}** ({p.duracion_ms} ms{marca})")
+            st.code(json.dumps(p.argumentos, ensure_ascii=False), language="json")
     else:
         st.caption("El agente todavía no ejecuta herramientas sobre este incidente.")
 
@@ -1049,11 +1071,11 @@ def _render_tabla_y_detalle(con: sqlite3.Connection, politicas: Politicas) -> No
                     app_nombre = app_obj.nombre if app_obj else inc.app_reportada
                     if par is not None:
                         d_item, _ = par
-                        resumen_txt = d_item.causa
+                        resumen_txt = redactar(d_item.causa)[0]
                         conf_txt = f"{d_item.confianza:.2f}"
                         app_nombre = d_item.app or app_nombre
                     else:
-                        resumen_txt = inc.titulo
+                        resumen_txt = redactar(inc.titulo)[0]
                         conf_txt = "—"
 
                     es_sel = inc.id == sel_actual
@@ -1116,7 +1138,7 @@ def _render_tabla_y_detalle(con: sqlite3.Connection, politicas: Politicas) -> No
             f"{_esc(inc.severidad_reportada)}</span></p>",
             unsafe_allow_html=True,
         )
-        st.write(redactar(inc.descripcion)[0])
+        st.markdown(_plano(inc.descripcion))
         st.caption("Log del incidente (datos sensibles redactados)")
         with st.container(height=240):
             st.code(_log_redactado(con, inc.id), language="text")
@@ -1129,7 +1151,7 @@ def _render_tabla_y_detalle(con: sqlite3.Connection, politicas: Politicas) -> No
             if pasos:
                 for p in pasos:
                     st.markdown(
-                        f"- `{p.herramienta}` — {p.duracion_ms} ms"
+                        f"- {_plano(p.herramienta)} — {p.duracion_ms} ms"
                         + ("" if p.permitido else " (rechazada)")
                     )
             else:
@@ -1141,7 +1163,7 @@ def _render_tabla_y_detalle(con: sqlite3.Connection, politicas: Politicas) -> No
                 baja_conf = d_det.confianza < politicas.umbral_confianza
                 pct = max(0, min(100, round(d_det.confianza * 100)))
                 st.markdown("**Diagnóstico**")
-                st.write(redactar(d_det.causa)[0])
+                st.markdown(_plano(d_det.causa))
                 if d_det.linea_log is not None:
                     st.caption(f"Evidencia citada: línea {d_det.linea_log} del log")
                 st.markdown(
@@ -1153,7 +1175,7 @@ def _render_tabla_y_detalle(con: sqlite3.Connection, politicas: Politicas) -> No
                 )
                 st.markdown("**Acción propuesta**")
                 for idx, accion in enumerate(d_det.acciones, start=1):
-                    st.markdown(f"{idx}. {redactar(accion)[0]}")
+                    st.markdown(f"{idx}. {_plano(accion)}")
 
                 ej = _ultima_ejecucion(con, inc.id)
                 if ej and ej.get("latencia_ms") is not None:
@@ -1344,10 +1366,12 @@ def _montar_disparador_intervalos(
 ) -> None:
     """Programa el siguiente lote en modo intervalos sin apilar llamadas."""
 
-    @st.fragment(run_every=max(2, int(politicas.intervalo_s)))
+    @st.fragment(run_every=1)
     def _tick_intervalo() -> None:
         estado = ctrl.estado_vista()
         if not estado["intervalo_activo"] or estado["corriendo"]:
+            return
+        if not ctrl.toca_lote(politicas.intervalo_s):
             return
         db_ruta = cargar_config()["DB_RUTA"]
         con = db.conectar(db_ruta)
