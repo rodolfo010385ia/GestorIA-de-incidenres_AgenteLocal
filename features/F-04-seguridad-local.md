@@ -10,7 +10,7 @@
 | Depende de | F-00 |
 | Skills | `skills/seguridad-local` |
 | Rúbrica y requisitos | Sección 4 (localidad) y 5 (mitigación, políticas); RNF-01 a RNF-04, RNF-09, RNF-10 |
-| Estado | pendiente |
+| Estado | en curso |
 
 ## Objetivo
 

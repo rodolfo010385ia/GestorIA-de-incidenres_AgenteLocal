@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T05 |
 | Feature | F-04 Seguridad local |
 | Agente | Claude/Opus/alto (alterno: OpenAI/Astra/alto) |
-| Estado | listo para iniciar |
+| Estado | en curso |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -40,7 +40,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-01 Datos sintéticos | Gemini/Neon/medio | integrada |
 | F-02 Estado en SQLite | Claude/Sonnet/alto | integrada |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | integrada |
-| F-04 Seguridad local | Claude/Opus/alto | pendiente |
+| F-04 Seguridad local | Claude/Opus/alto | en curso |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | pendiente |
 | Compuerta A | Claude/Opus/alto | pendiente |
 | F-06 Núcleo del agente | OpenAI/Astra/alto | pendiente |
