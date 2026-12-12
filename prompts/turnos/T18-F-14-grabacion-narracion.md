@@ -75,8 +75,23 @@ Lee en este orden antes de editar:
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
 2. Commits con el prefijo `F-14:` y la línea `Agente:` con tu etiqueta (`OpenAI/Sol/alto` o `Claude/Sonnet/alto`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, cómo se corre en orden (verificar, reiniciar, ensayo, grabar, montar), qué hay que probar en la Mac, qué permisos de macOS hay que dar y riesgos.
+4. Como paso final, termina tu respuesta con el prompt para el orquestador, ya llenado (cambia solo lo que está entre `< >`), para que el dueño del repositorio lo copie tal cual:
+
+```text
+Pégalo en Claude Code con Sonnet y esfuerzo medio (alterno: Codex (ChatGPT) con Sol y esfuerzo medio), en la carpeta del repositorio.
+
+Eres el orquestador del proyecto Gestor IA de Incidentes. Acaba de cerrar su turno la feature F-14 (turno T18, Script de grabación y narración), hecha por <tu etiqueta>.
+
+Resumen del agente: <qué quedó hecho, qué quedó pendiente y qué hay que probar en la Mac, en 3 líneas o menos>.
+
+1. Lee AGENTS.md, MEMORY.md, docs/PLAN.md y la skill skills/orquestador-turno.
+2. Sigue la sección "Si eres el orquestador (integración)" de esa skill: revisa el diff del turno T18 contra features/F-14-grabacion-narracion.md y los contratos, busca secretos y salidas a la red, corre make check y resuelve los pendientes.
+3. Si todo está bien, marca F-14 como integrada; es el último turno, así que deja MEMORY.md con el proyecto listo para ensayar, grabar y entregar, haz commit y push.
+4. Si algo no está bien y no es menor, revierte con git revert y reabre F-14 con notas claras.
+5. Al final dame: resultado de la integración, el siguiente turno (feature, herramienta, modelo, esfuerzo y alterno) y qué archivo de prompts/turnos/ hay que pegar.
+```
 ````
 
 ## Después del turno
 
-Abre Claude Code con Sonnet en esfuerzo medio y pega `prompts/INTEGRAR.md` cambiando `F-XX` por `F-14`. Luego ensaya con `python video/grabar.py ensayo` hasta que los desfases cuadren y graba la toma final.
+El agente te entrega al final el prompt del orquestador ya llenado. Cópialo y pégalo en Claude Code con Sonnet en esfuerzo medio (alterno: Codex con Sol en esfuerzo medio); `prompts/INTEGRAR.md` queda como respaldo. Luego ensaya con `python video/grabar.py ensayo` hasta que los desfases cuadren y graba la toma final.
