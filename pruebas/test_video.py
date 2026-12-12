@@ -181,6 +181,23 @@ def test_ensayo_no_cambia_wifi(red: list[str]) -> None:
     assert red == ["on"]
 
 
+def test_terminal_configura_pip_con_uri_local(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    invocaciones = []
+
+    def osascript(*args: str) -> str:
+        invocaciones.append(args)
+        return "1,/dev/ttys001,1,/dev/ttys002,2,/dev/ttys003"
+
+    monkeypatch.setattr(grabar, "osascript", osascript)
+    ruedas = tmp_path / "ruedas de demo"
+    grabar.Terminal(tmp_path, ruedas, tmp_path, "unix:///tmp/docker.sock")
+    assert "PIP_NO_INDEX=1" in invocaciones[0][1]
+    assert f"PIP_FIND_LINKS={ruedas.as_uri()}" in invocaciones[0][1]
+
+
 @pytest.mark.parametrize(
     ("url", "esperado"),
     [

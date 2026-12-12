@@ -64,7 +64,7 @@ class Pista:
     inicio: Decimal
 
 
-def informacion(ruta: Path, tipo: str) -> Decimal:
+def informacion(ruta: Path, tipo: str, *, medir_archivo: bool = False) -> Decimal:
     if not ruta.is_file():
         raise FileNotFoundError(f"Falta el archivo local {ruta}")
     salida = subprocess.run(
@@ -89,7 +89,9 @@ def informacion(ruta: Path, tipo: str) -> Decimal:
     for pista in datos["streams"]:
         if pista["codec_type"] == tipo:
             duracion = pista.get("duration", "N/A")
-            return segundos(datos["format"]["duration"] if duracion == "N/A" else duracion)
+            if medir_archivo or duracion == "N/A":
+                return segundos(datos["format"]["duration"])
+            return segundos(duracion)
     raise ValueError(f"{ruta.name} no contiene una pista de {tipo}.")
 
 
@@ -184,7 +186,7 @@ def montar(video: Path, tiempos: Path, narracion: Path, inicio_toma: Decimal) ->
     with tempfile.TemporaryDirectory(prefix="montaje-", dir=SALIDA) as temporal:
         provisional = Path(temporal) / final.name
         subprocess.run(comando_ffmpeg(video, pistas, duracion, provisional), check=True)
-        total = informacion(provisional, "video")
+        total = informacion(provisional, "video", medir_archivo=True)
         if not 300 <= total <= 480:
             raise ValueError(f"ffprobe midió {total:.2f} s. Se requieren de 300 a 480 s.")
         # Publica el archivo completo sin pisar el resultado de un montaje concurrente.

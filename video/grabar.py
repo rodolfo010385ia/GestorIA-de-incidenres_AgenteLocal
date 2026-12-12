@@ -20,11 +20,14 @@ from collections.abc import Callable, Iterator
 from contextlib import ExitStack, closing, contextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 from urllib.parse import urlsplit
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
+
+if TYPE_CHECKING:
+    from playwright.sync_api import BrowserContext, Locator, Page
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "video/salida"
@@ -104,6 +107,7 @@ def ejecutar_tiempos(
     reloj: Callable[[], float] = time.monotonic,
     dormir: Callable[[float], None] = time.sleep,
     preparar: Callable[[str], None] = lambda _: None,
+    cuenta_regresiva: Callable[[], None] | None = None,
 ) -> None:
     """Ejecuta el contexto previo sin pausas y conserva el desfase que se acumula."""
     pares = list(zip(IDS, acciones, strict=True))
@@ -112,9 +116,12 @@ def ejecutar_tiempos(
             preparar(clave)
             actuar(clave, accion)
     base = next(a.segundo for a in acciones if a.escena == desde)
-    for segundos in range(5, 0, -1):
-        print(f"{segundos}…", flush=True)
-        dormir(1)
+    if cuenta_regresiva is None:
+        for segundos in range(5, 0, -1):
+            print(f"{segundos}…", flush=True)
+            dormir(1)
+    else:
+        cuenta_regresiva()
     cero = reloj()
     campos = (
         "modo",
@@ -297,25 +304,55 @@ on run argv
     tell application "Terminal"
         activate
         set primera to do script (item 1 of argv)
-        set izquierda to id of front window
         set tty1 to tty of primera
+        set izquierda to 0
+        repeat with ventana in windows
+            repeat with ficha in tabs of ventana
+                if tty of ficha is tty1 then set izquierda to id of ventana
+            end repeat
+        end repeat
+        if izquierda is 0 then error "No se encontró la pestaña 1"
+        set index of window id izquierda to 1
+        set frontmost of window id izquierda to true
     end tell
-    tell application "System Events" to keystroke "t" using command down
+    tell application "System Events"
+        tell process "Terminal"
+            set frontmost to true
+            delay 0.3
+            keystroke "t" using {command down}
+        end tell
+    end tell
     tell application "Terminal"
         repeat 30 times
             if (count tabs of window id izquierda) is 2 then exit repeat
             delay 0.1
         end repeat
-        if (count tabs of window id izquierda) is not 2 then error "No se abrió la pestaña 2"
-        set segunda to selected tab of window id izquierda
+        if (count tabs of window id izquierda) is 2 then
+            set segunda to tab 2 of window id izquierda
+            do script (item 1 of argv) in segunda
+        else
+            set segunda to do script (item 1 of argv)
+        end if
         set tty2 to tty of segunda
-        if tty1 is tty2 then error "La pestaña 2 no obtuvo su terminal"
-        do script (item 1 of argv) in segunda
+        if tty1 is tty2 then error "La segunda terminal no obtuvo su dispositivo"
         set tercera to do script (item 2 of argv)
-        set derecha to id of front window
+        set tty3 to tty of tercera
+        set medio to 0
+        set derecha to 0
+        repeat with ventana in windows
+            repeat with ficha in tabs of ventana
+                if tty of ficha is tty2 then set medio to id of ventana
+                if tty of ficha is tty3 then set derecha to id of ventana
+            end repeat
+        end repeat
+        if medio is 0 or derecha is 0 or derecha is medio or derecha is izquierda then
+            error "No se encontraron las terminales de la demo"
+        end if
         set bounds of window id derecha to {1290, 610, 1920, 1035}
+        if medio is not izquierda then set bounds of window id medio to {0, 45, 1280, 1035}
         set bounds of window id izquierda to {0, 45, 1280, 1035}
-        return (izquierda as text) & "," & tty1 & "," & tty2 & "," & derecha & "," & tty of tercera
+        set primeras to (izquierda as text) & "," & tty1 & "," & medio & "," & tty2
+        return primeras & "," & derecha & "," & tty3
     end tell
 end run
 """
@@ -328,6 +365,7 @@ on run argv
     tell application "Terminal"
         activate
         set index of window id ventana to 1
+        set frontmost of window id ventana to true
         repeat with ficha in tabs of window id ventana
             if tty of ficha is dispositivo then
                 set selected tab of window id ventana to ficha
@@ -349,15 +387,17 @@ class Terminal:
     def __init__(self, carpeta: Path, ruedas: Path, marcas: Path, docker: str) -> None:
         entorno = (
             f"export REPO={shlex.quote(str(RAIZ))} DOCKER_HOST={shlex.quote(docker)} "
-            f"PIP_NO_INDEX=1 PIP_FIND_LINKS={shlex.quote(str(ruedas))} "
+            f"PIP_NO_INDEX=1 PIP_FIND_LINKS={shlex.quote(ruedas.as_uri())} "
             "PIP_CONFIG_FILE=/dev/null PIP_DISABLE_PIP_VERSION_CHECK=1 "
             "PIP_EXTRA_INDEX_URL= PIP_INDEX_URL=; unset DOCKER_CONTEXT; "
             "unset DB_RUTA AUDITORIA_RUTA OVMS_URL MODELO"
         )
         inicio = f"cd {shlex.quote(str(carpeta))} && {entorno}"
         datos = osascript(ABRIR_TERMINALES, inicio, entorno).split(",")
-        izquierda, uno, dos, derecha, tres = datos
-        self.pestanas = {1: (izquierda, uno), 2: (izquierda, dos), 3: (derecha, tres)}
+        izquierda, uno, medio, dos, derecha, tres = datos
+        if medio != izquierda:
+            print("Terminal abrió la segunda pestaña como una ventana independiente.", flush=True)
+        self.pestanas = {1: (izquierda, uno), 2: (medio, dos), 3: (derecha, tres)}
         self.marcas = marcas
         self.jobs: dict[int, Path] = {}
         self.secuencia = 0
@@ -374,6 +414,11 @@ class Terminal:
         self.jobs[pestana] = marca
         self.mostrar(pestana, f"{{ {orden}; }}; printf '%s\\n' $? > {shlex.quote(str(marca))}")
         return marca
+
+    def cuenta_regresiva(self) -> None:
+        print("Cuenta regresiva de 5 segundos en la pestaña 1.", flush=True)
+        orden = "for s in 5 4 3 2 1; do printf '%s…\\n' \"$s\"; sleep 1; done"
+        self.esperar(self.lanzar(1, orden), 12)
 
     @staticmethod
     def esperar(marca: Path, limite: float = 150) -> None:
@@ -408,7 +453,7 @@ def url_local(url: str) -> bool:
     ) and destino.netloc == "127.0.0.1:8501"
 
 
-def abrir_navegador(pila: ExitStack):
+def abrir_navegador(pila: ExitStack) -> BrowserContext:
     from playwright.sync_api import sync_playwright
 
     chromium = pila.enter_context(sync_playwright()).chromium
@@ -436,7 +481,7 @@ def abrir_navegador(pila: ExitStack):
     return contexto
 
 
-def abrir_documento(contexto, ruta: Path):
+def abrir_documento(contexto: BrowserContext, ruta: Path) -> Page:
     from markdown_it import MarkdownIt
 
     motor = MarkdownIt("commonmark", {"html": False}).enable("table")
@@ -543,13 +588,11 @@ def reiniciar() -> None:
 
 
 def permisos_terminal() -> bool:
-    return (
-        osascript(
-            'tell application "Terminal" to get name\n'
-            'tell application "System Events" to get UI elements enabled'
-        )
-        == "true"
+    ventanas = osascript(
+        'tell application "Terminal" to get name\n'
+        'tell application "System Events" to tell process "Terminal" to count windows'
     )
+    return ventanas.isdecimal()
 
 
 def chromium_instalado() -> bool:
@@ -668,9 +711,10 @@ def verificar(args: argparse.Namespace, wifi: Wifi, *, grabacion: bool) -> bool:
             "Inicia la captura y confirma antes de la cuenta regresiva.",
         ),
         (
-            "Automatización y Accesibilidad de Terminal, y permiso Wi-Fi",
-            lambda: permisos_terminal() and (not grabacion or permiso_red()),
-            "Revisa Privacidad y seguridad y prueba networksetup sin contraseña.",
+            "Automatización y Accesibilidad de Terminal",
+            permisos_terminal,
+            "Permite a Terminal controlar System Events en Automatización "
+            "y activa Terminal en Accesibilidad.",
         ),
         (
             "Wi-Fi encendido",
@@ -689,14 +733,23 @@ def verificar(args: argparse.Namespace, wifi: Wifi, *, grabacion: bool) -> bool:
             "Prepara la carpeta y las ruedas como indica video/README.md.",
         ),
     ]
-    if not grabacion:
+    if grabacion:
+        requisitos.insert(
+            11,
+            (
+                "Permiso Wi-Fi para cambiar el estado sin diálogo",
+                permiso_red,
+                "Prueba networksetup antes de grabar. Consulta video/README.md.",
+            ),
+        )
+    else:
         requisitos.pop(9)
     resultados = [comprobar(*fila) for fila in requisitos]
     return all(resultados)
 
 
 class Toma:
-    def __init__(self, term: Terminal, contexto, wifi: Wifi, carpeta: Path) -> None:
+    def __init__(self, term: Terminal, contexto: BrowserContext, wifi: Wifi, carpeta: Path) -> None:
         self.term = term
         self.wifi = wifi
         self.proyecto = carpeta / PROYECTO
@@ -706,7 +759,7 @@ class Toma:
         self.instalacion: Path | None = None
         self.ovms: Path | None = None
 
-    def _destacar(self, pagina, *localizadores) -> None:
+    def _destacar(self, pagina: Page, *localizadores: Locator) -> None:
         pagina.bring_to_front()
         for localizador in localizadores:
             localizador.scroll_into_view_if_needed()
@@ -717,14 +770,14 @@ class Toma:
                 }"""
             )
 
-    def _texto(self, texto: str):
+    def _texto(self, texto: str) -> Locator:
         return self.tablero.get_by_text(texto, exact=True).first
 
     def _resultado(self) -> None:
         self.tablero.bring_to_front()
         self._texto("Evidencia citada: línea 62 del log").wait_for(timeout=210_000)
 
-    def _revision(self):
+    def _revision(self) -> Locator:
         return self.tablero.locator(".st-key-aprobar_INC-101").get_by_role("button", name="Aprobar")
 
     def _actuar_terminal(self, clave: str, accion: Accion) -> str:
@@ -823,7 +876,7 @@ class Toma:
             self.tablero.bring_to_front()
             if clave == "repetir":
                 self.tablero.goto(TABLERO)
-            self.tablero.get_by_text("Por pasos", exact=True).first.wait_for()
+            # El tablero expone «Siguiente» únicamente en el modo por pasos.
             self.tablero.get_by_role("button", name="Siguiente", exact=True).click()
         elif clave in {"herramientas", "detalle"}:
             self._destacar(self.tablero, self._texto("Detalle del incidente"))
@@ -867,7 +920,7 @@ class Toma:
             self._destacar(
                 self.tablero,
                 self._texto("Evidencia citada: línea 62 del log"),
-                self._texto("Requiere intervención"),
+                self._texto("(Requiere intervención)"),
             )
             return (
                 "fin de la espera del modelo sin Wi-Fi"
@@ -923,6 +976,7 @@ def demo(args: argparse.Namespace) -> None:
                 ensayo=ensayo,
                 desde=args.desde,
                 preparar=toma.preparar,
+                cuenta_regresiva=terminal.cuenta_regresiva,
             )
     print(f"Toma terminada. Revisa {registro}.")
 
@@ -947,10 +1001,15 @@ def main(argv: list[str] | None = None) -> int:
         SALIDA.mkdir(parents=True, exist_ok=True)
         if args.comando == "verificar":
             return 0 if verificar(args, Wifi(False), grabacion=True) else 1
-        if args.comando == "reiniciar":
-            reiniciar()
-        else:
-            demo(args)
+        with (SALIDA / "toma.lock").open("ab") as candado:
+            try:
+                fcntl.flock(candado, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as error:
+                raise RuntimeError("Ya hay una toma o un reinicio de demo en curso.") from error
+            if args.comando == "reiniciar":
+                reiniciar()
+            else:
+                demo(args)
     except KeyboardInterrupt:
         print("Toma interrumpida.", file=sys.stderr)
         return 130
