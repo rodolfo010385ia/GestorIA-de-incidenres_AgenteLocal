@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T09 |
 | Feature | F-07 Auditoría y métricas |
 | Agente | Gemini/Hidrogen/medio (alterno: OpenAI/Sol/medio) |
-| Estado | listo para iniciar |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | compuerta-a |
 
@@ -44,7 +44,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-05 Herramientas del agente | Claude/Sonnet/medio | integrada |
 | Compuerta A | Claude/Opus/alto | integrada |
 | F-06 Núcleo del agente | OpenAI/Astra/alto | integrada |
-| F-07 Auditoría y métricas | Gemini/Hidrogen/medio | pendiente |
+| F-07 Auditoría y métricas | Gemini/Hidrogen/medio | en revisión |
 | Compuerta B | Claude/Opus/alto | pendiente |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | pendiente |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | pendiente |
@@ -77,6 +77,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T07 | 2026-12-12 | Compuerta A | Claude/Opus/alto | Pasó: 12 hallazgos (ver "Hallazgos de la Compuerta A"), 4 de seguridad corregidos y 2 aceptados como límite; ninguno de seguridad abierto. `make datos` y `make check` en un clon limpio; 29 pruebas nuevas (405 en total, en verde); medición de redacción sigue en 821 → 0; prueba OVMS en vivo pasa. Tag `compuerta-a`; abre T08 (F-06) | ver git log |
 | T08 | 2026-12-12 | F-06 Núcleo del agente | OpenAI/Astra/alto | En revisión. Bucle de herramientas, evidencia redactada y acotada, validación, revisión humana y cierre transaccional con métricas. `make check` pasó con 428 pruebas. En OVMS local, INC-101 identificó Portal RH y citó la línea 62. Dictamen válido, estado `Requiere humano` por `severidad`. | b0584c1, 373bd53 |
 | ORQ-07 | 2026-12-12 | Integración de F-06 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec; sin red ni secretos; agregó el evento de auditoría `dictamen` (F-07 lo exige y no tenía quién lo emitiera). `make check` en verde (429 pruebas); prueba OVMS en vivo de INC-101 pasa | ver git log |
+| T09 | 2026-12-12 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | En revisión: `app/auditoria.py` (`logging` JSONL con redacción y `leer`), `app/metricas.py` (`instantanea`, `resumen_latencias`, `perfil_maquina`) y 12 pruebas nuevas sin Docker. `make check`: ruff OK, 439/441 pruebas pasan (2 previas en `test_db.py` y `test_herramientas.py` asumían `auditoria.registrar` como stub) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -99,13 +100,19 @@ Estados: `corregido` (con commit y pruebas), `aceptado` (límite conocido, con s
 
 ## Pendientes para el orquestador
 
-- Ninguno abierto. Resuelto en ORQ-07: sin dictamen, el motivo queda en `nota` del evento `transicion`; F-07 debe guardarlo y devolverlo en `leer` para que el tablero distinga `json_invalido` de `error`.
+- Para Compuerta B (G-B): actualizar 2 pruebas previas que asumían `auditoria.registrar` como stub (`NotImplementedError`):
+  1. `pruebas/test_db.py::test_la_auditoria_pendiente_no_rompe_la_transicion`: ya no debe esperar `NotImplementedError` de `auditoria.registrar("x")`.
+  2. `pruebas/test_herramientas.py::test_log_con_inyeccion`: al ejecutar `herramientas.ejecutar`, `auditoria.registrar` abre `logs/audit.jsonl` con `logging.FileHandler` (`io.open`); el aserto `all(ruta.is_relative_to(base_datos) for ruta in abiertos)` debe excluir `logs/audit.jsonl` (o verificar que `abiertos` solo esté en `datos/` o `logs/audit.jsonl`).
+- Resuelto en ORQ-07: sin dictamen, el motivo queda en `nota` del evento `transicion`; F-07 debe guardarlo y devolverlo en `leer` para que el tablero distinga `json_invalido` de `error`.
 
 - Resueltos en ORQ-05: la guardia se activa en `app/__init__.py` (siempre, sin leer políticas, para no quedar apagada por un YAML ausente) y en `pruebas/conftest.py`; se confirma `acciones_bloqueadas`; se aceptan los validadores de `Politicas` y `guardia_activa()`.
 - Resueltos en ORQ-04: `make ovms` ejecuta `scripts/iniciar_ovms.sh $(MODELO)`; `httpx2==2.18.1` queda fijado en `requirements.txt` (`app/llm.py` lo importa directo; antes solo llegaba como dependencia de `openai`).
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- F-07 (T09): `auditoria.registrar` escribe líneas JSON en `logs/audit.jsonl` (`AUDITORIA_RUTA` de `config.cargar_config()`) con campos propios `ts`, `evento`, `incidente_id`, `ejecucion_id`, `modelo` y `datos` redactado (incluye `nota` en `transicion`). `auditoria.leer(evento, limite)` devuelve las últimas `limite` entradas en orden cronológico.
+- F-07 (T09): `metricas.instantanea()` usa `psutil.cpu_percent(interval=None)` (no bloqueante, < 1.5 s) y `docker stats ovms --no-stream --format json` con `timeout=1.0` (devuelve `ovms: None` si Docker no está disponible). `resumen_latencias(con, ultimos)` devuelve `None` en cada campo si no hay ejecuciones medidas. `perfil_maquina()` devuelve `{}` si falta `salidas/perfil_maquina.json`.
 
 - F-07 (T09): `registrar` ya se llama con `transicion` (desde, hacia, actor, `nota`), `herramienta`, `dictamen` (desde `app/agente.py`) y `salida_bloqueada`. Los respaldos `try` pueden quedarse: no edites `db.py`, `herramientas.py` ni `agente.py`.
 - F-07: pon `incidente_id`, `ejecucion_id` y `modelo` como campos propios de la línea y el resto en `datos`, redactado. `salida_bloqueada` se dispara desde la guardia: `registrar` no debe abrir conexiones.
