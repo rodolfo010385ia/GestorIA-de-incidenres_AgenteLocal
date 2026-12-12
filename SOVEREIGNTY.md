@@ -10,7 +10,7 @@ Durante la operación normal (triage de incidentes), **8 de 12 componentes corre
 
 | # | Componente | ¿Local en ejecución? | Alcance y justificación |
 | --- | --- | --- | --- |
-| 1 | Modelo Qwen3-4B INT4 (y 1.7B de comparación) | **Sí** | Pesos exportados en `modelos/`, cargados en memoria por OVMS sin acceso a internet. |
+| 1 | Modelo Qwen3-4B INT4 (y 1.7B de comparación) | **Sí** | Pesos exportados en `modelos/`, cargados en memoria por OVMS desde disco; la inferencia no necesita internet. |
 | 2 | OpenVINO Model Server (`2026.5.0`) en Docker | **Sí** | Contenedor iniciado con `--pull=never` y puerto solo en `127.0.0.1:8000`. |
 | 3 | Agente y herramientas en Python (`app/`) | **Sí** | Proceso local con guardia de salida activa al importar `app`. |
 | 4 | Base de estado SQLite (`estado.db`) | **Sí** | Archivo local en modo WAL; sin servidor de base de datos externo. |
@@ -31,7 +31,7 @@ Durante la operación normal (triage de incidentes), **8 de 12 componentes corre
 | --- | --- | --- |
 | **Instalación y conversión (con red)** | Solicitudes HTTPS a Hugging Face (revisión fija de Qwen3), Docker Hub (`openvino/model_server:2026.5.0`, `python:3.13-slim`) y PyPI (`requirements.txt`). | Ningún incidente, log, runbook, secreto ni archivo de `datos/`, `estado.db`, `logs/` o `salidas/`. |
 | **Operación diaria (sin red / offline-capable)** | **Nada desde la aplicación.** `app/guardia_red.py` bloquea cualquier conexión fuera de `127.0.0.1`, `localhost` y `::1` antes de resolver DNS y registra `salida_bloqueada`. Streamlit corre con `STREAMLIT_BROWSER_GATHER_USAGE_STATS=false`. | Tickets, logs, prompts, respuestas del modelo, dictámenes, decisiones humanas ni auditoría. |
-| **Entorno anfitrión** | Telemetría propia de macOS y Docker Desktop si el usuario no la desactiva en sus preferencias del sistema. | Contenido de los incidentes ni tráfico de inferencia (el contenedor de OVMS solo habla por loopback). |
+| **Entorno anfitrión** | Telemetría propia de macOS y Docker Desktop si el usuario no la desactiva en sus preferencias del sistema. | La inferencia entra solo por `127.0.0.1:8000`. El contenedor de OVMS usa la red `bridge` de Docker y conserva ruta de salida: no se bloqueó ni se midió su tráfico saliente. |
 
 ---
 
@@ -76,7 +76,8 @@ Las reglas de seguridad y operación están separadas en dos archivos YAML valid
 
 ### Qué impide liberarlo hoy en un entorno real
 
-1. **Datos reales sin validar:** los patrones de redacción y el compactador de logs se probaron solo con la semilla sintética; logs de producción pueden traer formatos de secretos distintos o causas en líneas `INFO` (como ocurrió en `INC-110`).
-2. **Integración y multiusuario ausentes:** no existe conector autenticado con un sistema real de tickets/ITSM ni control de acceso multiusuario; el tablero opera con un operador local en una sola pestaña.
-3. **Capacidad y latencia en CPU:** en una MacBook Pro Intel i9 sin NPU ni aceleración GPU, la latencia p50 del 4B fue de 62,9 s (Compuerta B) a 108,0 s (tanda F-10 con contenedores ajenos activos), insuficiente para picos concurrentes de soporte real.
-4. **Cumplimiento y retención:** antes de tocar datos reales se requiere aprobación formal de seguridad, cifrado en reposo para `estado.db` y `logs/audit.jsonl`, y política de retención.
+1. **OVMS sin aislamiento de salida:** la guardia cubre el proceso Python, no el contenedor. Publicar en `127.0.0.1` limita quién entra, no lo que sale. La evidencia de operación sin red es la prueba con Wi-Fi apagado.
+2. **Datos reales sin validar:** los patrones de redacción y el compactador de logs se probaron solo con la semilla sintética; logs de producción pueden traer formatos de secretos distintos o causas en líneas `INFO` (como ocurrió en `INC-110`).
+3. **Integración y multiusuario ausentes:** no existe conector autenticado con un sistema real de tickets/ITSM ni control de acceso multiusuario; el tablero opera con un operador local en una sola pestaña.
+4. **Capacidad y latencia en CPU:** en una MacBook Pro Intel i9 sin NPU ni aceleración GPU, la latencia p50 del 4B fue de 62,9 s (Compuerta B) a 108,0 s (tanda F-10 con contenedores ajenos activos), insuficiente para picos concurrentes de soporte real.
+5. **Cumplimiento y retención:** antes de tocar datos reales se requiere aprobación formal de seguridad, cifrado en reposo para `estado.db` y `logs/audit.jsonl`, y política de retención.

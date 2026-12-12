@@ -14,7 +14,7 @@ Agente de IA con **inferencia local, offline-capable** para el triage de inciden
 
 | Componente | Requisito |
 | --- | --- |
-| Sistema operativo | macOS (probado en MacBook Pro Intel x86-64, macOS 26.7.3) o Linux x86-64 |
+| Sistema operativo | macOS (probado en MacBook Pro Intel x86-64, macOS 26.7.3); Linux x86-64 sin probar |
 | Python | Python 3.12 (`python3.12` en el `PATH`) |
 | Contenedores | Docker Desktop (al menos 8 GB de RAM asignados para inferencia; 20 GB temporales si conviertes el modelo desde cero) |
 | Espacio en disco | ~10 GB libres para descargar y convertir los pesos a OpenVINO INT4 |
@@ -89,10 +89,10 @@ scripts/convertir_modelo.sh Qwen/Qwen3-1.7B modelos/qwen3-1.7b-int4-ov
 scripts/hash_modelo.sh modelos/qwen3-1.7b-int4-ov > salidas/qwen3-1.7b.sha256
 ```
 
-Puedes verificar la integridad de los pesos convertidos contra los hashes registrados en [`HARDWARE_PLAN.md`](HARDWARE_PLAN.md):
+Compara el SHA-256 de los pesos con la tabla de [`HARDWARE_PLAN.md`](HARDWARE_PLAN.md):
 
 ```bash
-(cd modelos/qwen3-4b-int4-ov && shasum -a 256 -c ../../salidas/qwen3-4b.sha256)
+shasum -a 256 modelos/qwen3-4b-int4-ov/openvino_model.bin
 ```
 
 ---
@@ -132,7 +132,7 @@ Abre `http://127.0.0.1:8501` en el navegador (con telemetría de Streamlit desac
 - **Bandeja humana:** cualquier incidente con severidad `Alta`, confianza menor al umbral (0,70), acción bloqueada, JSON inválido o cita de línea inválida pasa a `Requiere humano`. El operador decide **Aprobar**, **Corregir** o **Rechazar**; al aprobar o corregir se escribe el dictamen final en `salidas/INC-xxx.json`.
 - **Ver log:** muestra el log redactado y los pasos de herramientas ejecutados con sus tiempos.
 
-La interfaz de referencia interactiva está en [`docs/maqueta/index.html`](docs/maqueta/index.html). Las capturas de pantalla del tablero y la evidencia se guardan en `docs/capturas/`.
+La interfaz de referencia interactiva está en [`docs/maqueta/index.html`](docs/maqueta/index.html). Las capturas de pantalla del tablero y la evidencia irán en `docs/capturas/` (aún no hay).
 
 ---
 
@@ -188,7 +188,7 @@ syft openvino/model_server:2026.5.0 -o cyclonedx-json=sbom/ovms.cdx.json
 ### Paquete ZIP con verificación SHA-256
 
 ```bash
-scripts/empaquetar.sh compuerta-c   # o un tag de release como v1.0.0
+scripts/empaquetar.sh HEAD   # o un tag de release como v1.0.0
 ```
 
 El script crea `dist/gestor-ia-incidentes-<tag>.zip` y `dist/gestor-ia-incidentes-<tag>.zip.sha256` con `git archive`, comprueba con `unzip -l` que no entren `modelos/`, `.env`, `estado.db`, `logs/`, `salidas/`, `dist/`, `.venv/` ni llaves (`*.key`, `*.pem`), y verifica la suma con `shasum -a 256 -c`.

@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T15 |
-| Feature | F-11 Entrega y soberanía |
-| Agente | Gemini/Neon/medio (alterno: OpenAI/Tierra/medio) |
-| Estado | esperando orquestador |
+| Turno | T16 |
+| Feature | F-12 Guion del video y evidencias |
+| Agente | Gemini/Carbon/medio (alterno: Claude/Haiku/medio) |
+| Estado | listo para iniciar |
 | Rama | main |
 | Último tag | compuerta-c |
 
@@ -50,7 +50,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | integrada |
 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | integrada |
 | Compuerta C | Claude/Opus/alto | integrada |
-| F-11 Entrega y soberanía | Gemini/Neon/medio | en revisión |
+| F-11 Entrega y soberanía | Gemini/Neon/medio | integrada |
 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | pendiente |
 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | pendiente |
 | F-14 Script de grabación y narración | OpenAI/Sol/alto | pendiente |
@@ -88,6 +88,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-11 | 2026-12-12 | Integración de F-10 | Claude/Opus/alto (dentro de T14) | Integrada: diff en archivos de la spec, `MEMORY.md` y `Makefile` (objetivo `bench`, autorizado por el dueño); `subprocess` solo en pruebas `ovms` (`docker inspect`, `lsof`); sin secretos ni URLs nuevas. Resolvió los 2 pendientes: cifras del triage completo en `HARDWARE_PLAN.md`; INC-110 queda como límite aceptado (ver G-C). `make check` en verde (471 pruebas, 8 deseleccionadas) | ver git log |
 | T14 | 2026-12-12 | Compuerta C | Claude/Opus/alto | Pasó: cada criterio de aceptación del SDD y cada fila de la trazabilidad tienen evidencia o tarea (ver "Compuerta C"). Clon limpio: `make setup` (35 s), `make datos`, `make check` (471) y `make tablero` en `127.0.0.1:8501`; INC-101 con el 4B: Portal RH, línea 62, Alta, `Requiere humano`, 126,5 s; aprobado desde el tablero con `salidas/INC-101.json`; guardia y auditoría sin secretos. 13 hallazgos, ninguno de seguridad abierto; corrección pequeña en `HARDWARE_PLAN.md` (cifras de F-10). Tag `compuerta-c`; abre T15 (F-11) | ver git log |
 | T15 | 2026-12-12 | F-11 Entrega y soberanía | Gemini/Neon/medio | En revisión: `README.md`, `SOVEREIGNTY.md` (8/12 locales, piloto interno sintético), `RISKS.md` (matriz con mitigación 821 → 0 y 13/14 → 0/14, límites aceptados, 2 aprendizajes y 1 limitación), `sbom/python.cdx.json` (`cyclonedx-py` 9.0.2, 74 componentes), `sbom/ovms.cdx.json` (`syft` 1.57.2, 7.022 componentes sobre `openvino/model_server:2026.5.0`) y `scripts/empaquetar.sh`. Instalación limpia desde ZIP verificado con SHA-256 completada en 57 s (`make setup`, `make datos`, `make check` con 471 pruebas en verde); `git ls-files` limpio y `git grep` sin secretos reales | d6a7c52, 00feb3d y cierre en git log |
+| ORQ-12 | 2026-12-12 | Integración de F-11 | Claude/Sonnet/medio | Integrada: diff en archivos de la spec y `MEMORY.md`; sin secretos ni rutas personales (incluidos ambos SBOM); `make check` 471 en el repo y 471 en el ZIP de `e6389c3` descomprimido (con el `.venv` del repo). Corrigió: `SOVEREIGNTY.md` decía que OVMS solo habla por loopback y el contenedor tiene ruta de salida (red `bridge`); `RISKS.md` anota ese límite y que no hubo escaneo de vulnerabilidades; en `README.md`, verificación del hash, ejemplo de empaquetado, Linux sin probar y capturas pendientes. Abre T16 (F-12) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -195,6 +196,7 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Pendientes para el orquestador
 
+- Dueño, antes de entregar: crear el tag de release (por ejemplo `v1.0.0`) y correr `scripts/empaquetar.sh v1.0.0`; `compuerta-c` no sirve, no incluye la documentación de F-11.
 - Resuelto en T15 (F-11, HC-06): `cyclonedx-bom==9.0.2` ya estaba fijado en `requirements.txt` y el dueño instaló `syft 1.57.2` con Homebrew; ambos SBOM (`sbom/python.cdx.json` y `sbom/ovms.cdx.json`) quedaron generados y versionados sin tocar `requirements.txt`.
 - Resuelto en T15 (F-11, HC-13): el dueño confirmó mantener la URL actual (`GestorIA-de-incidenres_AgenteLocal`) y enlaces relativos en `README.md`. Queda pendiente de decisión del dueño solo HC-07 (correo personal en commits previos; no se reescribe historia) y crear el tag/release final en GitHub (por ejemplo `v1.0.0`) ejecutando `scripts/empaquetar.sh v1.0.0` para subir el `.zip` y `.sha256` de `dist/`.
 
@@ -213,9 +215,11 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Notas para el siguiente turno
 
-- F-12 (T16): ya están listos `README.md`, `SOVEREIGNTY.md`, `RISKS.md`, `sbom/python.cdx.json` (`cyclonedx-py 9.0.2`), `sbom/ovms.cdx.json` (`syft 1.57.2`) y `scripts/empaquetar.sh` (instalación limpia desde el ZIP verificado medida en 57 s). Usar las cifras reales de `docs/RESULTADOS.md`, `HARDWARE_PLAN.md`, `SOVEREIGNTY.md` y `RISKS.md`.
-- F-12 (T16): `docs/capturas/` aún no tiene imágenes porque las capturas del tablero y la evidencia se generan durante el ensayo/grabación (F-12–F-14); `README.md` ya documenta esa carpeta y enlaza `docs/maqueta/index.html`.
-- F-12 (T16): recuerda las notas de Compuerta C para el guion: no afirmar elección de runbook (HC-09), no usar el porcentaje de `docker stats` como CPU física (HC-11), grabar model card antes de apagar Wi-Fi, y prever limpieza de contenedores/puertos ajenos (HC-02, HC-03, HC-04) y ventana >= 1280 px (HC-10).
+- F-12: usa las cifras de `docs/RESULTADOS.md`, `HARDWARE_PLAN.md`, `SOVEREIGNTY.md` y `RISKS.md`; no calcules otras.
+- F-12: di "inferencia local, offline-capable"; el contenedor de OVMS conserva ruta de salida (ORQ-12), así que no digas que no puede salir. La prueba sin red es con el Wi-Fi apagado.
+- F-12: `docs/capturas/` no existe todavía; en `docs/EVIDENCIAS.md` anota qué captura se toma y cuándo (ensayo de F-14).
+- F-12: no afirmes elección de runbook (HC-09) ni uses el porcentaje de `docker stats` como CPU física (HC-11); graba la model card antes de apagar el Wi-Fi.
+- F-12: antes de grabar, detén contenedores y puertos ajenos (HC-02, HC-03, HC-04) y usa ventana de al menos 1280 px (HC-10).
 
 Notas acumuladas de turnos anteriores:
 

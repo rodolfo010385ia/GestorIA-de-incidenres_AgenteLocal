@@ -10,7 +10,7 @@
 | Depende de | Compuerta C |
 | Skills | `skills/sbom-empaquetado` |
 | Rúbrica y requisitos | Sección 5 (SBOM, paquete verificado, SOVEREIGNTY, aprendizajes) y entrega del repo |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
@@ -30,7 +30,7 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 
 ## Tareas
 
-- [x] README: qué es, requisitos (macOS, Docker Desktop, Python 3.12), descarga y conversión del modelo, instalación paso a paso desde carpeta limpia, arranque, uso, pruebas, estructura y licencias. Capturas en `docs/capturas/`.
+- [x] README: qué es, requisitos (macOS, Docker Desktop, Python 3.12), descarga y conversión del modelo, instalación paso a paso desde carpeta limpia, arranque, uso, pruebas, estructura y licencias. Capturas en `docs/capturas/` (sin imágenes aún: pasan al ensayo de F-14).
 - [x] SBOM con `cyclonedx-py environment` y `syft openvino/model_server:2026.5.0`.
 - [x] `empaquetar.sh`: `git archive` del tag en zip, archivo `.sha256`, y verificación con `shasum -a 256 -c`. El zip no incluye modelos, `.env`, llaves ni logs (el script lo comprueba).
 - [x] `SOVEREIGNTY.md`: qué corre en local (8 de 12 componentes), qué datos salen, quién controla cada pieza, qué está bloqueado y qué es ajustable, decisión de liberación con evidencia.
