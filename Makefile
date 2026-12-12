@@ -13,7 +13,7 @@ datos:
 	.venv/bin/python scripts/cargar_datos.py
 
 ovms:
-	@echo "pendiente de F-03"
+	scripts/iniciar_ovms.sh $(MODELO)
 
 tablero:
 	@echo "pendiente de F-09"

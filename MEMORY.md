@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T04 |
-| Feature | F-03 Modelo y OVMS |
-| Agente | OpenAI/Sol/alto (alterno: Claude/Sonnet/alto) |
-| Estado | esperando orquestador |
+| Turno | T05 |
+| Feature | F-04 Seguridad local |
+| Agente | Claude/Opus/alto (alterno: OpenAI/Astra/alto) |
+| Estado | listo para iniciar |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -39,7 +39,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | integrada |
 | F-01 Datos sintéticos | Gemini/Neon/medio | integrada |
 | F-02 Estado en SQLite | Claude/Sonnet/alto | integrada |
-| F-03 Modelo y OVMS | OpenAI/Sol/alto | en revisión |
+| F-03 Modelo y OVMS | OpenAI/Sol/alto | integrada |
 | F-04 Seguridad local | Claude/Opus/alto | pendiente |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | pendiente |
 | Compuerta A | Claude/Opus/alto | pendiente |
@@ -69,13 +69,22 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T03 | 2026-12-11 | F-02 Estado en SQLite | Claude/Sonnet/alto | Completada y en revisión: `app/db.py` con las 19 funciones del contrato, `app/esquema.sql` (7 tablas + `runbooks_fts`), `scripts/cargar_datos.py` y `make datos` (50 apps, 14 incidentes `Nuevo`, 48 historial, 14 secciones de runbook); 125 pruebas nuevas en `pruebas/test_db.py` (179 en total, `make check` en verde); cobertura de db.py 99.7 % | ver git log |
 | ORQ-03 | 2026-12-11 | Integración de F-02 | Claude/Sonnet/medio | Integrada: sin secretos ni salidas a la red; SQL con parámetros (solo se interpolan nombres de tabla y columnas de listas cerradas); `make check` en verde (179 pruebas). Aceptados los 3 pendientes | ver git log |
 | T04 | 2026-12-12 | F-03 Modelo y OVMS | OpenAI/Sol/alto | Convertidos Qwen3-4B y Qwen3-1.7B con INT4 simétrico. Ambos devolvieron `tool_calls` válidos en OVMS 2026.5.0 y escucharon solo en `127.0.0.1:8000`. Hashes y mediciones en `HARDWARE_PLAN.md`. `make check` en verde (188 pruebas); dos pruebas OVMS en vivo aprobadas. | ver git log |
+| ORQ-04 | 2026-12-12 | Integración de F-03 | Claude/Sonnet/medio | Integrada: el diff toca solo archivos de la spec; sin secretos ni modelos en git; sin salidas a la red en `app/` (`ClienteLLM` rechaza todo salvo `http` a loopback, sin proxy ni redirecciones; la descarga de la conversión ocurre en un contenedor, fuera de `app/`). Conectó `make ovms` (`MODELO=qwen3-1.7b` opcional) y fijó `httpx2==2.18.1` en `requirements.txt`. `make check` en verde (188 pruebas); prueba OVMS en vivo con el 4B pasa (la del 1.7B se salta si ese modelo no está cargado) | ver git log |
 
 ## Pendientes para el orquestador
 
-- F-03: conectar el objetivo `make ovms` con `scripts/iniciar_ovms.sh`. El objetivo sigue siendo un marcador de F-00 y `Makefile` queda fuera de los archivos de T04.
+- Ninguno abierto. Resueltos en ORQ-04: `make ovms` ejecuta `scripts/iniciar_ovms.sh $(MODELO)`; `httpx2==2.18.1` queda fijado en `requirements.txt` (`app/llm.py` lo importa directo; antes solo llegaba como dependencia de `openai`).
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- F-04 (T05): `app/llm.py` ya solo acepta `http://` a `127.0.0.1`, `localhost` o `::1`, sin proxy (`trust_env=False`) ni redirecciones, y usa `httpx2` sobre `socket`. La guardia debe dejar pasar esos hosts: con ella activa, `.venv/bin/pytest -q -m ovms pruebas/test_llm.py` debe seguir pasando si OVMS está arriba.
+- F-04: `app/__init__.py` y `pruebas/conftest.py` deben activar la guardia (ARCHITECTURE > Seguridad y localidad) pero no están en tu lista de archivos: no los edites, anótalo en "Pendientes para el orquestador" con el cambio exacto.
+- F-04: `auditoria.registrar` aún es un stub que lanza `NotImplementedError` (F-07). Llámala dentro de un `try` como hace `app/db.py` (`_auditar`) para que la guardia no falle por eso.
+- F-04: los 14 logs de `datos/logs/` traen secretos inventados a propósito (correos `@empresa-demo.mx` y `@soporte-demo.mx`, IPs privadas RFC 1918, Bearer en INC-111, llaves falsas, cadenas de conexión) y una línea de inyección en INC-107; la redacción debe dejarlos en cero y esa línea se trata como dato.
+- Los números de versión y las fechas de los logs (`2026-12-11`, `Java 17`, `1.2.3`) no deben redactarse: la spec pide cero falsos positivos ahí.
+
+Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 
 - F-03: `scripts/iniciar_ovms.sh` arranca 4B, que quedó activo. Para comparar, ejecuta `docker stop ovms` y luego `scripts/iniciar_ovms.sh qwen3-1.7b`. El script espera si Docker aún está retirando el contenedor anterior.
 - F-03: CLI 2026.5.0 verificada con la documentación y `--help` de la imagen. Se añadió `--pipeline_type LM_CB` para recibir `usage` en streaming, `--max_num_seqs 1`, `--max_num_batched_tokens 4096` y métricas. Ambos modelos anuncian `max_model_len=4096`. El razonamiento se desactiva con `chat_template_kwargs.enable_thinking=false`.
@@ -98,6 +107,6 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
 Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño del repositorio o F-03/F-10.
 
-- F-10: medir la latencia del incidente completo y comprobar 16 GB de RAM disponible en macOS durante la demo. Con otros contenedores activos, F-03 observó mínimos de 10,80 GiB con 4B y 10,51 GiB con 1.7B.
+- F-10: medir la latencia del incidente completo (el 4B dio 38,8 s por 96 tokens y 19,9 s con una herramienta; un incidente de hasta 6 pasos puede pasar de varios minutos, así que valorar el 1.7B o menos pasos) y comprobar 16 GB de RAM disponible en macOS durante la demo. Con otros contenedores activos, F-03 observó mínimos de 10,80 GiB con 4B y 10,51 GiB con 1.7B.
 - F-02: repetir `make datos && make check` en un clon limpio (en la Mac).
 - F-00: `make setup && make check` verificado por el orquestador en la Mac (Python 3.12, 47 pruebas); falta repetirlo en una carpeta recién clonada.

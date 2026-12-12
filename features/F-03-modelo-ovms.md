@@ -10,7 +10,7 @@
 | Depende de | F-00 |
 | Skills | `skills/ovms-modelo` |
 | Rúbrica y requisitos | Sección 1 (perfil de máquina) y 2 (model card, conversión, tamaños, HARDWARE_PLAN) |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
