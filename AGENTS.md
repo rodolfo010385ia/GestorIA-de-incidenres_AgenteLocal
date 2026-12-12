@@ -77,6 +77,7 @@ La línea `Agente:` usa los nombres de `docs/PLAN.md` > Agentes.
 3. En `MEMORY.md`: agrega tu fila a la bitácora, anota decisiones nuevas, pendientes para el orquestador y "Notas para el siguiente turno". Cambia "Turno actual" a `esperando orquestador`.
 4. Commit y `git push`.
 5. Resume en tu respuesta final: qué hiciste, qué quedó pendiente y cualquier riesgo.
+6. Termina tu respuesta con el bloque de entrega que trae tu prompt de `prompts/turnos/`, ya llenado con tu feature, tu turno y la etiqueta que usaste: el prompt del orquestador, o el siguiente turno si es una compuerta. Así el dueño del repositorio lo copia tal cual.
 
 ## Si algo falla
 

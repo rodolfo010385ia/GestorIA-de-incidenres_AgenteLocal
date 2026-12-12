@@ -13,6 +13,7 @@ El proyecto se construye con varios agentes en un solo worktree y una sola rama 
 2. Cambia el estado a `en curso` con tu etiqueta de agente y haz un commit corto (`F-0X: inicia turno`).
 3. Trabaja solo en los archivos de tu spec.
 4. Al terminar, sigue la lista de cierre de `AGENTS.md`.
+5. Como último paso, entrega el bloque que trae tu prompt de turno, ya llenado: el prompt del orquestador con tu feature, tu turno y tu etiqueta, o el siguiente turno cuando el que sigue es una compuerta o tú eres la compuerta.
 
 ## Si eres el orquestador (integración)
 

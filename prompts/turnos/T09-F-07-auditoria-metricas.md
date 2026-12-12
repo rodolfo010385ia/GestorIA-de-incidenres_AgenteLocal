@@ -63,8 +63,16 @@ Lee en este orden antes de editar:
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
 2. Commits con el prefijo `F-07:` y la línea `Agente:` con tu etiqueta (`Gemini/Hidrogen/medio` o `OpenAI/Sol/medio`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, qué quedó pendiente, qué hay que probar en la Mac y riesgos.
+4. Como paso final, termina tu respuesta con este bloque ya llenado (cambia solo lo que está entre `< >`). El siguiente turno es una compuerta, que también integra tu trabajo:
+
+```text
+Turno cerrado: T09 F-07 Auditoría y métricas, hecho por <tu etiqueta>.
+Resumen: <qué quedó hecho, qué quedó pendiente y qué hay que probar en la Mac, en 3 líneas o menos>.
+Siguiente turno: T10 G-B Compuerta B: primera corrida real (Claude Code con Opus y esfuerzo alto; alterno: Antigravity con Hidrogen y esfuerzo alto), con el archivo `prompts/turnos/T10-G-B-compuerta-b.md`.
+La compuerta integra este turno; no hace falta pegar prompts/INTEGRAR.md.
+```
 ````
 
 ## Después del turno
 
-Abre Claude Code con Sonnet en esfuerzo medio y pega `prompts/INTEGRAR.md` cambiando `F-XX` por `F-07`.
+El agente te entrega al final un bloque con el siguiente turno, que es una compuerta y también integra este trabajo.

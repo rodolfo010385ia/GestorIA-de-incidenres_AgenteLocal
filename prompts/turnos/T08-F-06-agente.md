@@ -64,8 +64,23 @@ Lee en este orden antes de editar:
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
 2. Commits con el prefijo `F-06:` y la línea `Agente:` con tu etiqueta (`OpenAI/Astra/alto` o `Claude/Opus/alto`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, qué quedó pendiente, qué hay que probar en la Mac y riesgos.
+4. Como paso final, termina tu respuesta con el prompt para el orquestador, ya llenado (cambia solo lo que está entre `< >`), para que el dueño del repositorio lo copie tal cual:
+
+```text
+Pégalo en Claude Code con Sonnet y esfuerzo medio (alterno: Codex (ChatGPT) con Sol y esfuerzo medio), en la carpeta del repositorio.
+
+Eres el orquestador del proyecto Gestor IA de Incidentes. Acaba de cerrar su turno la feature F-06 (turno T08, Núcleo del agente), hecha por <tu etiqueta>.
+
+Resumen del agente: <qué quedó hecho, qué quedó pendiente y qué hay que probar en la Mac, en 3 líneas o menos>.
+
+1. Lee AGENTS.md, MEMORY.md, docs/PLAN.md y la skill skills/orquestador-turno.
+2. Sigue la sección "Si eres el orquestador (integración)" de esa skill: revisa el diff del turno T08 contra features/F-06-agente.md y los contratos, busca secretos y salidas a la red, corre make check y resuelve los pendientes.
+3. Si todo está bien, marca F-06 como integrada, abre el siguiente turno, T09 F-07 Auditoría y métricas (Antigravity con Hidrogen y esfuerzo medio; alterno: Codex (ChatGPT) con Sol y esfuerzo medio), con el archivo `prompts/turnos/T09-F-07-auditoria-metricas.md`, haz commit y push.
+4. Si algo no está bien y no es menor, revierte con git revert y reabre F-06 con notas claras.
+5. Al final dame: resultado de la integración, el siguiente turno (feature, herramienta, modelo, esfuerzo y alterno) y qué archivo de prompts/turnos/ hay que pegar.
+```
 ````
 
 ## Después del turno
 
-Abre Claude Code con Sonnet en esfuerzo medio y pega `prompts/INTEGRAR.md` cambiando `F-XX` por `F-06`.
+El agente te entrega al final el prompt del orquestador ya llenado. Cópialo y pégalo en Claude Code con Sonnet en esfuerzo medio (alterno: Codex con Sol en esfuerzo medio). `prompts/INTEGRAR.md` queda como respaldo.

@@ -109,7 +109,7 @@ Aunque F-03 y F-04 no dependen entre sí, van en turnos separados: un solo workt
 1. **Orquestador abre el turno.** Revisa que `make check` esté en verde, actualiza "Turno actual" en `MEMORY.md` a la feature siguiente con estado `listo para iniciar`, y hace commit y push.
 2. **Tú abres la herramienta del agente asignado** en la carpeta del repositorio (Claude Code, Codex o Antigravity), eliges el modelo y el esfuerzo de la tabla, y pegas el prompt ROC de ese turno, que está en `prompts/turnos/` (un archivo por turno, con su rol, objetivo, contexto y skills).
 3. **El agente trabaja** siguiendo `AGENTS.md` y su spec, y cierra su turno con la lista de cierre.
-4. **Orquestador integra.** Abre Claude Code con Sonnet medio y pega `prompts/INTEGRAR.md`. Revisa el diff contra la spec y los contratos, corrige lo menor o devuelve el turno con notas, cambia la feature a `integrada` y abre el siguiente turno.
+4. **Orquestador integra.** El agente te entrega al final el prompt del orquestador ya llenado; ábrelo en Claude Code con Sonnet medio y pégalo (respaldo: `prompts/INTEGRAR.md`). Antes de una compuerta, el agente te da el prompt de la compuerta, que integra por sí misma. Revisa el diff contra la spec y los contratos, corrige lo menor o devuelve el turno con notas, cambia la feature a `integrada` y abre el siguiente turno.
 5. **En cada compuerta**, en lugar del paso 4 normal, se usa `prompts/COMPUERTA.md` con Opus alto y se pone el tag `compuerta-a`, `compuerta-b` o `compuerta-c`.
 
 Si un agente deja el turno roto, el orquestador hace `git revert` de sus commits (no `reset`) y reabre el turno con notas.

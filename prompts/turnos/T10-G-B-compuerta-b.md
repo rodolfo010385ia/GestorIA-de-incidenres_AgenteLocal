@@ -65,8 +65,14 @@ Lee en este orden antes de editar:
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
 2. Commits con el prefijo `G-B:` y la línea `Agente:` con tu etiqueta (`Claude/Opus/alto` o `Gemini/Hidrogen/alto`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, qué quedó pendiente, qué hay que probar en la Mac y riesgos.
+4. Como paso final, termina tu respuesta con este bloque, para que el dueño del repositorio sepa qué pegar después:
+
+```text
+Siguiente turno: T11 F-08 Modos de ejecución (Codex (ChatGPT) con Sol y esfuerzo medio; alterno: Claude Code con Sonnet y esfuerzo medio), con el archivo `prompts/turnos/T11-F-08-modos.md`.
+Abre esa herramienta en la carpeta del repositorio, elige el modelo y el esfuerzo y pega el bloque del archivo.
+```
 ````
 
 ## Después del turno
 
-Este turno ya integra y abre el siguiente; no hace falta `prompts/INTEGRAR.md`.
+Este turno ya integra y abre el siguiente. El agente te dice al final qué archivo de `prompts/turnos/` sigue.
