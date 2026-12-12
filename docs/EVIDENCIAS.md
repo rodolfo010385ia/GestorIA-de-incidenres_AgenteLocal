@@ -128,7 +128,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 
 ### Repositorio y paquete
 
-- [ ] Tag `v1.0.0` creado y `scripts/empaquetar.sh v1.0.0` ejecutado; el zip y su `.sha256` en el release de GitHub.
+- [x] Tag `v1.0.0` creado y `scripts/empaquetar.sh v1.0.0` ejecutado; el zip y su `.sha256` en el release de GitHub.
 - [ ] `~/demo-limpia` recreada justo antes de grabar, con solo el zip y su `.sha256`.
 - [ ] `politicas/ajustable.yaml` en `modo: pasos`, `lote: 1`, `umbral_confianza: 0.7`, `modelo_activo: qwen3-4b`.
 

@@ -11,7 +11,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Agente | — |
 | Estado | bloqueado |
 | Rama | main |
-| Último tag | compuerta-c |
+| Último tag | v1.0.0 |
 
 Estados posibles: `listo para iniciar`, `en curso`, `esperando orquestador`, `bloqueado`.
 
@@ -97,6 +97,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T18 | 2026-12-12 | F-14 Script de grabación y narración | OpenAI/Sol/alto | En revisión. Automatización de Terminal, Chromium y Wi-Fi con CSV y montaje por escenas. Ensayo en la Mac sin carga ajena: 28/28 acciones, 371,459 s, desfase máximo de 0,797 s al descontar las esperas de dictamen. INC-101: 165,796 s y 81,553 s, ambas corridas con línea 62 y Portal RH. Montaje sintético H.264/AAC de 454 s y `make check` en verde (491 pruebas). Pendientes la toma real sin red y el montaje de entrega. | 3496a71, 7e0662c, 27ef6d8 y cierre en git log |
 | ORQ-15 | 2026-12-12 | Integración de F-14 | Claude/Sonnet/medio | Integrada: diff en los archivos de la spec y `MEMORY.md`; sin secretos; la toma solo usa loopback; `make check` 491 en la Mac. Quedan sin cumplir dos criterios que dependen de la toma real (Wi-Fi físico y mp4 de 5 a 8 min). Alineó `GUION_VIDEO.md` y `EVIDENCIAS.md` con las copias locales y las ruedas. Proyecto cerrado para agentes | ver git log |
 | ORQ-16 | 2026-12-12 | Aceleración de las esperas en el montaje | Claude/Sonnet/medio | `montar.py` con `--acelerar` y `--vista-previa`; probado con un video sintético y el CSV del ensayo: 470,9 s con rótulo visible; `make check` 494 en la Mac | ver git log |
+| ORQ-17 | 2026-12-12 | Release v1.0.0 | Claude/Sonnet/medio | A petición del dueño: tag `v1.0.0` sobre 1334b98, release en GitHub y descarga verificada en `~/demo-limpia`; `make check` 494 | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -209,7 +210,7 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 - Dueño: Mailpit (`supabase_inbucket_mazda-posventa-agent`, ajeno a este proyecto) sigue detenido desde el ensayo porque una conexión de macOS ocupaba el puerto 54324.
 - Resuelto en ORQ-14: `make check` pasa en la Mac (471).
 - Resuelto en ORQ-13: `make check` pasa en la Mac (471); la prueba IPv6 no se cambia. La toma queda en escenas 7 a 13, hasta 3:30, en la spec F-13 y los prompts T17 y T18.
-- Dueño, antes de entregar: crear el tag de release (por ejemplo `v1.0.0`) y correr `scripts/empaquetar.sh v1.0.0`; `compuerta-c` no sirve, no incluye la documentación de F-11.
+- Resuelto en ORQ-17: tag y release `v1.0.0` publicados en GitHub con el ZIP y su `.sha256`; `~/demo-limpia` tiene la descarga verificada. Si cambia el código, hace falta una versión nueva (no se mueve el tag).
 - Resuelto en T15 (F-11, HC-06): `cyclonedx-bom==9.0.2` ya estaba fijado en `requirements.txt` y el dueño instaló `syft 1.57.2` con Homebrew; ambos SBOM (`sbom/python.cdx.json` y `sbom/ovms.cdx.json`) quedaron generados y versionados sin tocar `requirements.txt`.
 - Resuelto en T15 (F-11, HC-13): el dueño confirmó mantener la URL actual (`GestorIA-de-incidenres_AgenteLocal`) y enlaces relativos en `README.md`. Queda pendiente de decisión del dueño solo HC-07 (correo personal en commits previos; no se reescribe historia) y crear el tag/release final en GitHub (por ejemplo `v1.0.0`) ejecutando `scripts/empaquetar.sh v1.0.0` para subir el `.zip` y `.sha256` de `dist/`.
 
@@ -230,7 +231,7 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 - Orden: detener contenedores ajenos, `python video/grabar.py verificar`, `reiniciar` (borra `estado.db`, `logs/audit.jsonl` y salidas de demo), `ensayo`, `grabar`, `montar.py --vista-previa --acelerar 8`, narrar sobre la vista previa y `montar.py --narracion ... --acelerar 8` (ver `video/README.md`).
 - Falta comprobar en la toma real que el Wi-Fi se apaga y se restaura, también con Ctrl+C.
-- El ZIP de la escena 7 sale del release: crear el tag `v1.0.0` y correr `scripts/empaquetar.sh v1.0.0` (la carpeta `video/` queda incluida).
+- El ZIP de la escena 7 ya está en `~/demo-limpia`. Cada toma descomprime ahí: mueve la carpeta `gestor-ia-incidentes` antes de repetir.
 - Faltan el MOV base (escenas 1–6, toma, 14–17) y 17 audios `escena-NN.m4a`; la narración sale de `docs/GUION_VIDEO.md`, no del Claude Doc.
 - Falta `docs/capturas/` según `docs/EVIDENCIAS.md`.
 
