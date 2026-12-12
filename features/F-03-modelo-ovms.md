@@ -10,7 +10,7 @@
 | Depende de | F-00 |
 | Skills | `skills/ovms-modelo` |
 | Rúbrica y requisitos | Sección 1 (perfil de máquina) y 2 (model card, conversión, tamaños, HARDWARE_PLAN) |
-| Estado | en curso |
+| Estado | en revisión |
 
 ## Objetivo
 
@@ -31,21 +31,21 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 ## Tareas
 
 - [x] `perfil_maquina.sh`: CPU, núcleos, RAM, GPU (`system_profiler SPDisplaysDataType`), NPU (ninguna), versión de macOS y de Docker. Salida en texto y en `salidas/perfil_maquina.json`.
-- [ ] `convertir_modelo.sh <modelo> <salida>` con el comando del SDD (contenedor `python:3.13-slim`, `--weight-format int4 --sym --group-size 128 --ratio 1.0`), y que imprima `du -sh` antes y después.
-- [ ] `iniciar_ovms.sh` con imagen fija `openvino/model_server:2026.5.0`, `-p 127.0.0.1:8000:8000`, volumen de solo lectura, `--tool_parser hermes3`, `--target_device CPU`; espera a que `/v3/models` responda. Verificar las opciones contra la documentación de esa versión y anotar diferencias en `MEMORY.md`.
-- [ ] `hash_modelo.sh` con SHA-256 de los archivos del modelo convertido.
-- [ ] `app/llm.py` según el contrato: mide tiempo al primer token con streaming, tokens por segundo y latencia; desactiva el razonamiento de Qwen3 (`/no_think` o la opción que documente OVMS).
-- [ ] Prueba con `ClienteFalso` para la forma de la respuesta y una prueba marcada `@pytest.mark.ovms` que solo corre si OVMS responde.
-- [ ] `HARDWARE_PLAN.md`: perfil, modelo y licencia, precisión, runtime, dispositivo, comando de conversión, tamaños antes y después, estimación y medición real de memoria, hash, opción de nube y latencia medida.
+- [x] `convertir_modelo.sh <modelo> <salida>` con el comando del SDD (contenedor `python:3.13-slim`, `--weight-format int4 --sym --group-size 128 --ratio 1.0`), y que imprima `du -sh` antes y después.
+- [x] `iniciar_ovms.sh` con imagen fija `openvino/model_server:2026.5.0`, `-p 127.0.0.1:8000:8000`, volumen de solo lectura, `--tool_parser hermes3`, `--target_device CPU`; espera a que `/v3/models` responda. Verificar las opciones contra la documentación de esa versión y anotar diferencias en `MEMORY.md`.
+- [x] `hash_modelo.sh` con SHA-256 de los archivos del modelo convertido.
+- [x] `app/llm.py` según el contrato: mide tiempo al primer token con streaming, tokens por segundo y latencia; desactiva el razonamiento de Qwen3 (`/no_think` o la opción que documente OVMS).
+- [x] Prueba con `ClienteFalso` para la forma de la respuesta y una prueba marcada `@pytest.mark.ovms` que solo corre si OVMS responde.
+- [x] `HARDWARE_PLAN.md`: perfil, modelo y licencia, precisión, runtime, dispositivo, comando de conversión, tamaños antes y después, estimación y medición real de memoria, hash, opción de nube y latencia medida.
 
 ## Criterios de aceptación
 
-- [ ] En tu Mac: `scripts/iniciar_ovms.sh` deja OVMS en `127.0.0.1:8000` y `lsof -iTCP -sTCP:LISTEN -n -P` no muestra `*:8000`.
-- [ ] Una llamada de chat con herramientas regresa `tool_calls` válidos.
-- [ ] `HARDWARE_PLAN.md` tiene cifras medidas, no solo estimadas.
-- [ ] Los modelos quedan en `modelos/`, que está en `.gitignore`.
-- [ ] `make check` en verde.
-- [ ] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
+- [x] En tu Mac: `scripts/iniciar_ovms.sh` deja OVMS en `127.0.0.1:8000` y `lsof -iTCP -sTCP:LISTEN -n -P` no muestra `*:8000`.
+- [x] Una llamada de chat con herramientas regresa `tool_calls` válidos.
+- [x] `HARDWARE_PLAN.md` tiene cifras medidas, no solo estimadas.
+- [x] Los modelos quedan en `modelos/`, que está en `.gitignore`.
+- [x] `make check` en verde.
+- [x] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
 
 ## Notas
 

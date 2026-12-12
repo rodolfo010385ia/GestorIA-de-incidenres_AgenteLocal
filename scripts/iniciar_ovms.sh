@@ -17,6 +17,19 @@ if [[ ! -s "$raiz/modelos/$ruta/openvino_model.bin" ]]; then
     exit 1
 fi
 
+# Docker puede responder a stop antes de retirar el contenedor creado con --rm.
+for (( intento = 1; intento <= 10; intento++ )); do
+    datos="$(docker container inspect --format \
+        '{{.State.Status}} {{.HostConfig.AutoRemove}} {{index .Config.Labels "gestor-ia.modelo"}}' \
+        "$nombre" 2>/dev/null)" || break
+    read -r estado retiro etiqueta <<< "$datos"
+    if [[ "$retiro" != true || ( "$etiqueta" != qwen3-4b && "$etiqueta" != qwen3-1.7b ) ||
+        ( "$estado" != exited && "$estado" != removing ) ]]; then
+        break
+    fi
+    sleep 1
+done
+
 if docker container inspect "$nombre" >/dev/null 2>&1; then
     identidad="$(docker container inspect --format \
         '{{.Config.Image}} {{index .Config.Labels "gestor-ia.modelo"}} {{.State.Running}}' "$nombre")"
