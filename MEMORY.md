@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T05 |
 | Feature | F-04 Seguridad local |
 | Agente | Claude/Opus/alto (alterno: OpenAI/Astra/alto) |
-| Estado | en curso |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -40,7 +40,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-01 Datos sintéticos | Gemini/Neon/medio | integrada |
 | F-02 Estado en SQLite | Claude/Sonnet/alto | integrada |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | integrada |
-| F-04 Seguridad local | Claude/Opus/alto | en curso |
+| F-04 Seguridad local | Claude/Opus/alto | en revisión |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | pendiente |
 | Compuerta A | Claude/Opus/alto | pendiente |
 | F-06 Núcleo del agente | OpenAI/Astra/alto | pendiente |
@@ -70,13 +70,36 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-03 | 2026-12-11 | Integración de F-02 | Claude/Sonnet/medio | Integrada: sin secretos ni salidas a la red; SQL con parámetros (solo se interpolan nombres de tabla y columnas de listas cerradas); `make check` en verde (179 pruebas). Aceptados los 3 pendientes | ver git log |
 | T04 | 2026-12-12 | F-03 Modelo y OVMS | OpenAI/Sol/alto | Convertidos Qwen3-4B y Qwen3-1.7B con INT4 simétrico. Ambos devolvieron `tool_calls` válidos en OVMS 2026.5.0 y escucharon solo en `127.0.0.1:8000`. Hashes y mediciones en `HARDWARE_PLAN.md`. `make check` en verde (188 pruebas); dos pruebas OVMS en vivo aprobadas. | ver git log |
 | ORQ-04 | 2026-12-12 | Integración de F-03 | Claude/Sonnet/medio | Integrada: el diff toca solo archivos de la spec; sin secretos ni modelos en git; sin salidas a la red en `app/` (`ClienteLLM` rechaza todo salvo `http` a loopback, sin proxy ni redirecciones; la descarga de la conversión ocurre en un contenedor, fuera de `app/`). Conectó `make ovms` (`MODELO=qwen3-1.7b` opcional) y fijó `httpx2==2.18.1` en `requirements.txt`. `make check` en verde (188 pruebas); prueba OVMS en vivo con el 4B pasa (la del 1.7B se salta si ese modelo no está cargado) | ver git log |
+| T05 | 2026-12-12 | F-04 Seguridad local | Claude/Opus/alto | Completada y en revisión: `redactar` (8 tipos, idempotente; 14 logs de 821 redacciones a 0 con detector independiente), guardia de salida en `socket` (bloquea antes del DNS y audita `salida_bloqueada`), `politicas/*.yaml` con validación de llaves cruzadas y rangos; 128 pruebas nuevas sin internet (316 en total, `make check` en verde); prueba OVMS en vivo pasa con la guardia activa | ver git log |
 
 ## Pendientes para el orquestador
 
-- Ninguno abierto. Resueltos en ORQ-04: `make ovms` ejecuta `scripts/iniciar_ovms.sh $(MODELO)`; `httpx2==2.18.1` queda fijado en `requirements.txt` (`app/llm.py` lo importa directo; antes solo llegaba como dependencia de `openai`).
+- F-04: activar la guardia al arrancar la app. En `app/__init__.py` agregar:
+  ```python
+  from app.guardia_red import activar_guardia
+  from app.politicas import cargar_politicas
+
+  try:
+      _politicas = cargar_politicas()
+  except FileNotFoundError:  # p. ej. al importar desde otra carpeta
+      _politicas = None
+  if _politicas is None or _politicas.guardia_activa:
+      activar_guardia()
+  ```
+  (la ruta de las políticas es relativa al directorio de trabajo; si se prefiere, resolverla con `Path(__file__).parent.parent / "politicas"`).
+- F-04: activar la guardia en toda la sesión de pruebas. En `pruebas/conftest.py` agregar al inicio `from app.guardia_red import activar_guardia` y `activar_guardia()` a nivel de módulo. Las fixtures de `pruebas/test_guardia_red.py` ya guardan y restauran el estado previo con `guardia_red.guardia_activa()`, así que conviven con esa activación global.
+- F-04: confirmar la lista `acciones_bloqueadas` de `politicas/bloqueada.yaml` (términos que, contenidos en una acción, la marcan; F-05 hace la comparación). Se evitó "borrar" o "reiniciar" sueltos para no mandar a humano casos como INC-110 ("purgar/borrar caché").
+- F-04: `app/politicas.py` agrega validadores al modelo `Politicas` (sin cambiar nombres ni tipos del contrato): `extra="forbid"`, host loopback, herramientas de la lista cerrada de RF-04, rutas relativas sin `..`, rangos de la maqueta (umbral 0.50-0.95, `intervalo_s` 2-60, `lote` 1-5, `max_pasos` 1-6) y `modelo_activo` en {`qwen3-4b`, `qwen3-1.7b`}. Si F-06/F-08 necesitan otros rangos, se ajustan en `RANGOS`.
+- F-04: `app/guardia_red.py` agrega una función pública extra, `guardia_activa() -> tuple[str, ...] | None` (no rompe el contrato); envuelve además `connect_ex`, `sendto` y `gethostbyname(_ex)`.
+- Resueltos en ORQ-04: `make ovms` ejecuta `scripts/iniciar_ovms.sh $(MODELO)`; `httpx2==2.18.1` queda fijado en `requirements.txt` (`app/llm.py` lo importa directo; antes solo llegaba como dependencia de `openai`).
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- F-05 (T06): usa `redactar(texto)` de `app/redaccion.py` en `revisar_logs` y en `resumen_resultado`; devuelve `(texto, {tipo: n})` con tipos `cadena_conexion`, `bearer`, `jwt`, `llave_api`, `password`, `correo`, `ipv6`, `ipv4`. Es idempotente (redactar dos veces cuenta cero la segunda). En `llave=valor` conserva el nombre (`api_key=[REDACTADO:llave_api]`); las cadenas de conexión se cuentan una vez, completas.
+- F-05: `cargar_politicas()` lee rutas relativas al directorio de trabajo; en pruebas construye `Politicas(...)` o copia `politicas/` a `tmp_path`. `politicas.rutas_lectura == ["datos/"]`, `rutas_escritura == ["salidas/"]`, `herramientas` trae las 5 de RF-04.
+- F-10: `scripts/prueba_salida.py` solo necesita `activar_guardia()` y luego `urllib.request.urlopen("http://example.com")`: lanza `SalidaBloqueada` (no `URLError`, porque no es `OSError`) y, cuando F-07 implemente `auditoria.registrar`, deja `salida_bloqueada` con `host`, `puerto` y `via`. Medición base de F-04 sobre los 14 logs: 821 redacciones antes (794 ipv4, 18 correo, 5 cadena_conexion, 3 llave_api, 1 bearer), 0 después.
+- Guardia: con `activar_guardia()` el cliente de `app/llm.py` sigue funcionando (prueba `-m ovms` con el 4B pasó con la guardia activa). Streamlit (F-09) escucha en 127.0.0.1, lo cual no pasa por la guardia (solo controla salidas).
 
 - F-04 (T05): `app/llm.py` ya solo acepta `http://` a `127.0.0.1`, `localhost` o `::1`, sin proxy (`trust_env=False`) ni redirecciones, y usa `httpx2` sobre `socket`. La guardia debe dejar pasar esos hosts: con ella activa, `.venv/bin/pytest -q -m ovms pruebas/test_llm.py` debe seguir pasando si OVMS está arriba.
 - F-04: `app/__init__.py` y `pruebas/conftest.py` deben activar la guardia (ARCHITECTURE > Seguridad y localidad) pero no están en tu lista de archivos: no los edites, anótalo en "Pendientes para el orquestador" con el cambio exacto.
