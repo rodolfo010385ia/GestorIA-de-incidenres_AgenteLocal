@@ -10,7 +10,7 @@ check:
 	.venv/bin/pytest -q
 
 datos:
-	@echo "pendiente de F-02"
+	.venv/bin/python scripts/cargar_datos.py
 
 ovms:
 	@echo "pendiente de F-03"

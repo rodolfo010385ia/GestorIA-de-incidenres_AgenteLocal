@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T03 |
 | Feature | F-02 Estado en SQLite |
 | Agente | Claude/Sonnet/alto (alterno: OpenAI/Sol/alto) |
-| Estado | listo para iniciar |
+| Estado | en curso |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -38,7 +38,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | --- | --- | --- |
 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | integrada |
 | F-01 Datos sintéticos | Gemini/Neon/medio | integrada |
-| F-02 Estado en SQLite | Claude/Sonnet/alto | pendiente |
+| F-02 Estado en SQLite | Claude/Sonnet/alto | en curso |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | pendiente |
 | F-04 Seguridad local | Claude/Opus/alto | pendiente |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | pendiente |
