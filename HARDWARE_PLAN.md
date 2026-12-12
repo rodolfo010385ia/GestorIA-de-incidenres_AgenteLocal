@@ -101,6 +101,22 @@ contenedores activos, la RAM disponible en macOS quedó por debajo de los 16 GB
 previstos para la demo. F-10 debe medir el tiempo del incidente completo y comprobar
 la reserva de memoria en las condiciones de la demo.
 
+### Triage completo de los 14 incidentes
+
+Mediciones de `make bench` del 12 de diciembre de 2026 (F-10), con temperatura 0, seis pasos
+como máximo y SQLite en memoria. Fuente: `docs/RESULTADOS.md` y `bench/resultados/` (fuera de
+Git). Las tomó una sola tanda por modelo, con 22 contenedores de otros proyectos activos.
+
+| Modelo | Latencia p50 del incidente | Tokens/s efectivos p50 | Pico de RAM de OVMS | Mínimo de RAM disponible en macOS |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3-4B | 108,0 s | 1,78 | 3,27 GiB | 10,75 GiB |
+| Qwen3-1.7B | 64,2 s | 2,90 | 2,88 GiB | 11,58 GiB |
+
+En la compuerta B, el mismo 4B dio 62,9 s p50 en los 14 casos. La tanda de F-10 quedó por
+encima del objetivo de 90 s de RNF-05 y la reserva del host, por debajo de 16 GiB. OVMS siguió
+por debajo de 6 GB. Falta repetir la medición en condiciones de demo, con los contenedores
+ajenos detenidos; si no baja de 90 s, la latencia se declara como limitación.
+
 Las respuestas de `/v3/models` confirmaron un contexto máximo de 4.096 tokens en
 ambos modelos. Los dos devolvieron `tool_calls` con identificador de llamada,
 nombre de función y argumentos JSON válidos. `lsof` registró

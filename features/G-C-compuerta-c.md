@@ -10,7 +10,7 @@
 | Depende de | F-10 |
 | Skills | `skills/orquestador-turno`, `skills/evidencia-rubrica`, `skills/seguridad-local` |
 | Rúbrica y requisitos | Las 5 secciones |
-| Estado | pendiente |
+| Estado | en curso |
 
 ## Objetivo
 

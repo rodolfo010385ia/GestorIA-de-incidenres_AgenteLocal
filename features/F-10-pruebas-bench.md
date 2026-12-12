@@ -10,7 +10,7 @@
 | Depende de | F-09 |
 | Skills | `skills/evidencia-rubrica`, `skills/seguridad-local` |
 | Rúbrica y requisitos | Sección 4 (tabla, caso fallido, hipótesis) y 5 (antes y después) |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 

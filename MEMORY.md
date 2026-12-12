@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T13 |
-| Feature | F-10 Pruebas y benchmark |
-| Agente | OpenAI/Sol/alto (alterno: Gemini/Hidrogen/alto) |
-| Estado | esperando orquestador |
+| Turno | T14 |
+| Feature | G-C Compuerta C |
+| Agente | Claude/Opus/alto (alterno: OpenAI/Astra/alto) |
+| Estado | en curso |
 | Rama | main |
 | Último tag | compuerta-b |
 
@@ -48,8 +48,8 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | Compuerta B | Claude/Opus/alto | integrada |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | integrada |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | integrada |
-| F-10 Pruebas y benchmark | OpenAI/Sol/alto | en revisión |
-| Compuerta C | Claude/Opus/alto | pendiente |
+| F-10 Pruebas y benchmark | OpenAI/Sol/alto | integrada |
+| Compuerta C | Claude/Opus/alto | en curso |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | pendiente |
 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | pendiente |
 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | pendiente |
@@ -85,6 +85,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T12 | 2026-12-12 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | En revisión: `app/tablero.py`, `app/estilo.css`, `scripts/iniciar_tablero.sh` y 8 pruebas `AppTest` en `pruebas/test_tablero.py`. Comparado en navegador contra `docs/maqueta/index.html` en noche y día: 0 peticiones externas, controles >= 44 px, contraste corregido. `make check` en verde (462 pruebas, 3 de OVMS deseleccionadas). | ver git log |
 | ORQ-10 | 2026-12-12 | Integración de F-09 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin secretos ni URLs externas. Corrigió tres fallos: (1) una imagen Markdown en el texto del modelo o del ticket hacía que el navegador pidiera su URL (reproducido y comprobado corregido); (2) «Cada (s)» no se respetaba: el lote siguiente arrancaba de inmediato; (3) el aviso de pausa en intervalos decía «incidente» y termina el lote. Conectó `make tablero`. En vivo desde la interfaz con el 4B: pausa durante la inferencia (INC-102 confirmado, INC-103 en `Nuevo`) y recuperación de una inferencia cortada. `make check` en verde (464 pruebas) | ver git log |
 | T13 | 2026-12-12 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | En revisión. 4B: 14/14 apps, 12/14 líneas exactas, 108,0 s p50, 1,78 tok/s. 1.7B: 6/14 apps, 3/14 líneas exactas, 64,2 s p50, 2,90 tok/s. INC-101: 3/3 dictámenes idénticos. Mitigación sobre 14 casos: dictámenes con secretos 13 → 0. `make check` en verde (471 pruebas, 8 deseleccionadas) y 5 verificaciones en vivo o de artefactos de OVMS aprobadas. | b8ee1bf y cierre en git log |
+| ORQ-11 | 2026-12-12 | Integración de F-10 | Claude/Opus/alto (dentro de T14) | Integrada: diff en archivos de la spec, `MEMORY.md` y `Makefile` (objetivo `bench`, autorizado por el dueño); `subprocess` solo en pruebas `ovms` (`docker inspect`, `lsof`); sin secretos ni URLs nuevas. Resolvió los 2 pendientes: cifras del triage completo en `HARDWARE_PLAN.md`; INC-110 queda como límite aceptado (ver G-C). `make check` en verde (471 pruebas, 8 deseleccionadas) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -124,8 +125,8 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 
 ## Pendientes para el orquestador
 
-- F-10: incorporar en `HARDWARE_PLAN.md` las cifras del triage completo de `docs/RESULTADOS.md`. El 4B alcanzó 108,0 s p50 y 3,27 GiB en OVMS, con 10,75 GiB disponibles en el host. `HARDWARE_PLAN.md` pertenece a F-03.
-- F-10: INC-110 vuelve a quedar sin cita porque el contexto deja fuera la línea INFO 49. Para evaluar la ampliación del compactador, comparar sobre los 14 casos, con el mismo presupuesto. La validación vigente sí marca como inválida una cita inventada.
+- Resuelto en ORQ-11: `HARDWARE_PLAN.md` > Memoria y latencia tiene las cifras del triage completo de F-10 (4B 108,0 s p50, 3,27 GiB en OVMS, 10,75 GiB libres en el host) junto a las de G-B.
+- Resuelto en ORQ-11: el compactador no se cambia antes de la entrega (cambiaría la evidencia de los 14 casos ya medidos). INC-110 sin cita queda como límite aceptado para `RISKS.md` (F-11); la validación de cita sí rechaza una línea inventada.
 
 - Resuelto en ORQ-10: `make tablero` ejecuta `scripts/iniciar_tablero.sh`.
 - Resuelto en ORQ-09: F-08 no pidió cambios de contrato, decisiones ni dependencias.
