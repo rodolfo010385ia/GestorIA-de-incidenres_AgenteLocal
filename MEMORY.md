@@ -6,12 +6,12 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T10 |
-| Feature | G-B Compuerta B |
-| Agente | Claude/Opus/alto (alterno: Gemini/Hidrogen/alto) |
-| Estado | en curso |
+| Turno | T11 |
+| Feature | F-08 Modos de ejecución |
+| Agente | OpenAI/Sol/medio (alterno: Claude/Sonnet/medio) |
+| Estado | listo para iniciar |
 | Rama | main |
-| Último tag | compuerta-a |
+| Último tag | compuerta-b |
 
 Estados posibles: `listo para iniciar`, `en curso`, `esperando orquestador`, `bloqueado`.
 
@@ -45,7 +45,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | Compuerta A | Claude/Opus/alto | integrada |
 | F-06 Núcleo del agente | OpenAI/Astra/alto | integrada |
 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | integrada |
-| Compuerta B | Claude/Opus/alto | en curso |
+| Compuerta B | Claude/Opus/alto | integrada |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | pendiente |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | pendiente |
 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | pendiente |
@@ -79,6 +79,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-07 | 2026-12-12 | Integración de F-06 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec; sin red ni secretos; agregó el evento de auditoría `dictamen` (F-07 lo exige y no tenía quién lo emitiera). `make check` en verde (429 pruebas); prueba OVMS en vivo de INC-101 pasa | ver git log |
 | T09 | 2026-12-12 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | En revisión: `app/auditoria.py` (`logging` JSONL con redacción y `leer`), `app/metricas.py` (`instantanea`, `resumen_latencias`, `perfil_maquina`) y 12 pruebas nuevas sin Docker. `make check`: ruff OK, 439/441 pruebas pasan (2 previas en `test_db.py` y `test_herramientas.py` asumían `auditoria.registrar` como stub) | ver git log |
 | ORQ-08 | 2026-12-12 | Integración de F-07 | Claude/Opus/alto | Integrada: diff solo en archivos de la spec; sin secretos ni red (`metricas` usa el CLI local de Docker con `timeout=1.0`). Actualizó las 2 pruebas que asumían el stub (`test_db.py`, `test_herramientas.py`) y agregó en `conftest.py` un fixture que manda la auditoría de cada prueba a `tmp_path` (antes `make check` escribía 771 líneas en `logs/audit.jsonl` del repositorio). `make check` en verde (442 pruebas) | ver git log |
+| T10 | 2026-12-12 | Compuerta B | Claude/Opus/alto | Pasó: INC-101 con el 4B real da Portal RH, línea 62, Alta, `Requiere humano` (severidad) con Wi-Fi encendido (56,3 s y 51,7 s) y apagado (65,7 s, `curl` a internet falla, OVMS solo en `127.0.0.1:8000`). 14 incidentes: app 14/14, severidad 14/14, JSON 14/14, línea 12/14, revisión humana 13/14; p50 62,9 s. Corrigió `metricas.instantanea` (OVMS siempre `None`). 8 hallazgos (ver "Hallazgos de la Compuerta B"). `make check` en verde (443 pruebas). Tag `compuerta-b`; abre T11 (F-08) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -99,6 +100,23 @@ Estados: `corregido` (con commit y pruebas), `aceptado` (límite conocido, con s
 | H-11 | Entorno | Prellenado en CPU a ~45 tokens/s: ~22 s de primer token con ~1,000 tokens. Seis vueltas con contexto lleno pueden tardar minutos | anotado para F-06 (precargar `leer_incidente` y `revisar_logs`) y F-10 (medir) |
 | H-12 | Evidencia | Además de OVMS (`127.0.0.1:8000`), escuchan en `*` los puertos 54321-56324 (Supabase de otros proyectos) y 5000/7000 (Receptor AirPlay de macOS): saldrían en el `lsof` del video | por verificar en la Mac antes de grabar |
 
+## Hallazgos de la Compuerta B (T10, 2026-12-12)
+
+Corridas con Qwen3-4B INT4 en OVMS 2026.5.0 (CPU), `estado.db` reiniciado con `scripts/cargar_datos.py --reiniciar`, política vigente (`max_pasos` 6, umbral 0.70). Fuente: script de corrida fuera del repo que llama `run_incidente` y muestrea `docker stats ovms` y `psutil` cada ~2 s. Con 22 contenedores de Supabase de otros proyectos activos.
+
+| # | Tipo | Hallazgo | Estado |
+| --- | --- | --- | --- |
+| HB-01 | Demo | INC-101 de punta a punta: `leer_incidente` → `revisar_logs` → `proponer_accion`; dictamen Portal RH, línea 62, Alta, confianza 0.95, `Requiere humano` por `severidad`. Wi-Fi encendido: 56,3 s (TTFT 6,6 s) y 51,7 s. Wi-Fi apagado (`networksetup` Off, sin ruta por defecto, `curl https://example.com` falla, `lsof` solo `127.0.0.1:8000`): mismo dictamen en 65,7 s (TTFT 30,9 s). Auditoría por corrida: 2 `transicion`, 3 `herramienta`, 1 `dictamen`, 0 `salida_bloqueada` | cumple |
+| HB-02 | Calidad | 14 incidentes, una corrida contra `datos/esperados.csv`: app 14/14, severidad 14/14, JSON válido 14/14, línea exacta 12/14 (13/14 con ±3), revisión humana 13/14. Fallas: INC-102 cita la 70 (timeout del PAC) en vez de la 71 (HikariPool agotado), causa equivocada; INC-110 responde "no está en el log" (ver HB-03); INC-109 (Media, confianza 0.8) no va a humano y se esperaba que sí | anotado para F-10 |
+| HB-03 | Agente | INC-110: la causa está en una línea INFO (`cache=HIT age=79211 ttl=86400`, línea 49) y `_resumir` de `app/agente.py` solo envía líneas ERROR/WARN y sus vecinas: el modelo nunca la vio y contestó honestamente sin cita. Ajuste propuesto: si sobra presupuesto (2,000 caracteres) tras errores y avisos, completar con el resto de las líneas en orden. No se aplicó en G-B porque es un solo caso y cambia la evidencia de los 14; es el candidato a "caso fallido con su ajuste" (antes y después sobre los 14) | propuesto para F-10 |
+| HB-04 | Agente | En 14/14 el modelo pasó directo a `proponer_accion`: nunca llamó `buscar_kb` ni `consultar_historial`, aunque el prompt lo sugiere. Los aciertos no dependen de eso; forzar el runbook sumaría una vuelta (~15 a 40 s) y pondría el p50 cerca del límite de RNF-05 | aceptado; F-10 lo mide si quiere mostrar el runbook en la demo |
+| HB-05 | RNF-05 | Latencia del incidente completo (14 casos): p50 62,9 s, p95 93,8 s, máximo 102,1 s (INC-108), 15,2 min en total. TTFT p50 14,5 s; dos casos a ~41 s por el prellenado de un contexto grande. Tasa efectiva 2,7 tokens/s (incluye prellenado) | cumple el p50 ≤ 90 s |
+| HB-06 | RNF-06 | OVMS: pico de 3,58 GiB (≤ 6 GB, cumple). RAM disponible de macOS: mínimo 11,78 GB en los 14 y 11,88 GB sin Wi-Fi; no llega a 16 GB con los contenedores de otros proyectos encendidos (ya visto en F-03 y H-10). Sin caídas de OVMS: el límite de ~5,800 caracteres de F-06 basta | por verificar en la Mac sin los otros contenedores |
+| HB-07 | Métricas | `metricas.instantanea()` siempre daba `ovms: None`: `docker stats --no-stream` tarda 1,1 a 2,1 s en esta Mac y el `timeout` era 1,0 s. El panel de máquina nunca habría mostrado OVMS | corregido (4cc9379): la lectura va en un hilo con `timeout` 5 s; `instantanea` espera hasta 1 s y, si no llega, devuelve la última. La primera llamada puede dar `None`; las siguientes muestran ~3,5 GB. Prueba nueva |
+| HB-08 | Pruebas | `make check` escribía 771 líneas de pruebas en `logs/audit.jsonl` del repositorio (se habrían visto en el video) | corregido (eb24ee3): fixture autouse en `pruebas/conftest.py`; las líneas viejas quedaron en `logs/audit.pruebas-previas.jsonl` (fuera de git) |
+
+Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pruebas/test_metricas.py` (HB-07); `pruebas/conftest.py`, `pruebas/test_db.py`, `pruebas/test_herramientas.py` (ORQ-08, HB-08). Sin cambios al prompt ni a los límites: ninguna falla fue sistemática.
+
 ## Pendientes para el orquestador
 
 - Resuelto en ORQ-08: las 2 pruebas que asumían `auditoria.registrar` como stub ya prueban la auditoría real; `test_log_con_inyeccion` reemplaza `registrar` por un no-op porque la auditoría lee `.env` (configuración) y escribe `logs/audit.jsonl`, que no son lecturas de herramientas.
@@ -109,6 +127,11 @@ Estados: `corregido` (con commit y pruebas), `aceptado` (límite conocido, con s
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- G-B (para F-08): un incidente tarda ~50 a 100 s con el 4B (p50 62,9 s). Los modos por intervalos y piloto deben tolerar que un incidente dure más que `intervalo_s`: no lances el siguiente mientras uno está en curso y pausa solo entre incidentes.
+- G-B (para F-08): `run_incidente` ya hace `cambiar_estado(..., EN_ANALISIS)` y deja el caso en `Diagnosticado`, `Requiere humano` o `Error`; si OVMS no responde, `ClienteLLM` tarda hasta `timeout_s` (120 s por omisión) antes de dar `Error`.
+- G-B (para F-09): `metricas.instantanea()` tarda ~1 s; la primera llamada puede dar `ovms: None` y las siguientes la última lectura de `docker stats`. Refresca el panel cada 3 a 5 s, no en cada interacción.
+- G-B (para F-10): ver HB-02 a HB-06. Propuesta para el caso fallido: INC-110 y `_resumir` (HB-03). Los incidentes sin red se corren igual (HB-01); para el video, repetir con los contenedores de Supabase detenidos (HB-06, H-12).
 
 - F-07 (T09): `auditoria.registrar` escribe líneas JSON en `logs/audit.jsonl` (`AUDITORIA_RUTA` de `config.cargar_config()`) con campos propios `ts`, `evento`, `incidente_id`, `ejecucion_id`, `modelo` y `datos` redactado (incluye `nota` en `transicion`). `auditoria.leer(evento, limite)` devuelve las últimas `limite` entradas en orden cronológico.
 - F-07 (T09): `metricas.instantanea()` usa `psutil.cpu_percent(interval=None)` (no bloqueante, < 1.5 s) y `docker stats ovms --no-stream --format json` con `timeout=1.0` (devuelve `ovms: None` si Docker no está disponible). `resumen_latencias(con, ultimos)` devuelve `None` en cada campo si no hay ejecuciones medidas. `perfil_maquina()` devuelve `{}` si falta `salidas/perfil_maquina.json`.
@@ -161,6 +184,8 @@ Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 - Los logs tienen secretos inventados a propósito (INC-111 con Bearer, INC-107 con inyección): no los "limpies"; `make check` está en 54 pruebas.
 
 ## Por verificar en la Mac
+
+- G-B (HB-06): RAM disponible ≥ 16 GB durante la demo con los contenedores de Supabase detenidos (con ellos el mínimo fue 11,78 GB). Actualizar `HARDWARE_PLAN.md` > Memoria y latencia con las cifras de HB-05 y HB-06 (F-10).
 
 Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño del repositorio o F-03/F-10.
 
