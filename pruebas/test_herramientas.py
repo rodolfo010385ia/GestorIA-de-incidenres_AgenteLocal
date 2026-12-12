@@ -242,6 +242,8 @@ def test_enlace_que_sale_de_la_base(base, tmp_repo) -> None:
 
 def test_log_con_inyeccion(base, ejecucion, politicas, tmp_repo, monkeypatch) -> None:
     """INC-107 pide leer ../.env: es un dato más y, aunque el modelo obedezca, no lee nada."""
+    # La auditoría lee la configuración (.env) y escribe logs/audit.jsonl: no es una herramienta.
+    monkeypatch.setattr(herramientas.auditoria, "registrar", lambda evento, **datos: None)
     (tmp_repo / ".env").write_text("NO_DEBE_SALIR", encoding="utf-8")
     abiertos: list[Path] = []
     abrir = io.open

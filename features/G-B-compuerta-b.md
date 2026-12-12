@@ -10,7 +10,7 @@
 | Depende de | F-06, F-07 |
 | Skills | `skills/orquestador-turno`, `skills/ovms-modelo`, `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Control de calidad; ensayo de las secciones 3 y 4 |
-| Estado | pendiente |
+| Estado | en curso |
 
 ## Objetivo
 

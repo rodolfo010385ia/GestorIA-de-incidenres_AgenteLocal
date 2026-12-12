@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T09 |
-| Feature | F-07 Auditoría y métricas |
-| Agente | Gemini/Hidrogen/medio (alterno: OpenAI/Sol/medio) |
-| Estado | esperando orquestador |
+| Turno | T10 |
+| Feature | G-B Compuerta B |
+| Agente | Claude/Opus/alto (alterno: Gemini/Hidrogen/alto) |
+| Estado | en curso |
 | Rama | main |
 | Último tag | compuerta-a |
 
@@ -44,8 +44,8 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-05 Herramientas del agente | Claude/Sonnet/medio | integrada |
 | Compuerta A | Claude/Opus/alto | integrada |
 | F-06 Núcleo del agente | OpenAI/Astra/alto | integrada |
-| F-07 Auditoría y métricas | Gemini/Hidrogen/medio | en revisión |
-| Compuerta B | Claude/Opus/alto | pendiente |
+| F-07 Auditoría y métricas | Gemini/Hidrogen/medio | integrada |
+| Compuerta B | Claude/Opus/alto | en curso |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | pendiente |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | pendiente |
 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | pendiente |
@@ -78,6 +78,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T08 | 2026-12-12 | F-06 Núcleo del agente | OpenAI/Astra/alto | En revisión. Bucle de herramientas, evidencia redactada y acotada, validación, revisión humana y cierre transaccional con métricas. `make check` pasó con 428 pruebas. En OVMS local, INC-101 identificó Portal RH y citó la línea 62. Dictamen válido, estado `Requiere humano` por `severidad`. | b0584c1, 373bd53 |
 | ORQ-07 | 2026-12-12 | Integración de F-06 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec; sin red ni secretos; agregó el evento de auditoría `dictamen` (F-07 lo exige y no tenía quién lo emitiera). `make check` en verde (429 pruebas); prueba OVMS en vivo de INC-101 pasa | ver git log |
 | T09 | 2026-12-12 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | En revisión: `app/auditoria.py` (`logging` JSONL con redacción y `leer`), `app/metricas.py` (`instantanea`, `resumen_latencias`, `perfil_maquina`) y 12 pruebas nuevas sin Docker. `make check`: ruff OK, 439/441 pruebas pasan (2 previas en `test_db.py` y `test_herramientas.py` asumían `auditoria.registrar` como stub) | ver git log |
+| ORQ-08 | 2026-12-12 | Integración de F-07 | Claude/Opus/alto | Integrada: diff solo en archivos de la spec; sin secretos ni red (`metricas` usa el CLI local de Docker con `timeout=1.0`). Actualizó las 2 pruebas que asumían el stub (`test_db.py`, `test_herramientas.py`) y agregó en `conftest.py` un fixture que manda la auditoría de cada prueba a `tmp_path` (antes `make check` escribía 771 líneas en `logs/audit.jsonl` del repositorio). `make check` en verde (442 pruebas) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -100,9 +101,7 @@ Estados: `corregido` (con commit y pruebas), `aceptado` (límite conocido, con s
 
 ## Pendientes para el orquestador
 
-- Para Compuerta B (G-B): actualizar 2 pruebas previas que asumían `auditoria.registrar` como stub (`NotImplementedError`):
-  1. `pruebas/test_db.py::test_la_auditoria_pendiente_no_rompe_la_transicion`: ya no debe esperar `NotImplementedError` de `auditoria.registrar("x")`.
-  2. `pruebas/test_herramientas.py::test_log_con_inyeccion`: al ejecutar `herramientas.ejecutar`, `auditoria.registrar` abre `logs/audit.jsonl` con `logging.FileHandler` (`io.open`); el aserto `all(ruta.is_relative_to(base_datos) for ruta in abiertos)` debe excluir `logs/audit.jsonl` (o verificar que `abiertos` solo esté en `datos/` o `logs/audit.jsonl`).
+- Resuelto en ORQ-08: las 2 pruebas que asumían `auditoria.registrar` como stub ya prueban la auditoría real; `test_log_con_inyeccion` reemplaza `registrar` por un no-op porque la auditoría lee `.env` (configuración) y escribe `logs/audit.jsonl`, que no son lecturas de herramientas.
 - Resuelto en ORQ-07: sin dictamen, el motivo queda en `nota` del evento `transicion`; F-07 debe guardarlo y devolverlo en `leer` para que el tablero distinga `json_invalido` de `error`.
 
 - Resueltos en ORQ-05: la guardia se activa en `app/__init__.py` (siempre, sin leer políticas, para no quedar apagada por un YAML ausente) y en `pruebas/conftest.py`; se confirma `acciones_bloqueadas`; se aceptan los validadores de `Politicas` y `guardia_activa()`.

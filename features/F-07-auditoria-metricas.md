@@ -10,7 +10,7 @@
 | Depende de | F-06 |
 | Skills | `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Sección 3 (dispositivo y latencia) y 4 (log JSON); RF-12, RF-13, RNF-08 |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
@@ -39,7 +39,7 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 - [x] Una corrida de INC-101 deja líneas `transicion`, `herramienta` y `dictamen` en `logs/audit.jsonl`, sin secretos.
 - [x] `instantanea()` responde en menos de 1.5 s.
 - [x] Las pruebas no requieren Docker (usan un doble del comando).
-- [ ] `make check` en verde (439 pasan y 12/12 nuevas en verde; 2 pruebas previas en `pruebas/test_db.py` y `pruebas/test_herramientas.py` asumían `auditoria.registrar` como stub y quedaron anotadas para Compuerta B).
+- [x] `make check` en verde (442 pruebas tras ORQ-08, que actualizó las 2 pruebas que asumían el stub).
 - [x] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
 
 ## Referencias

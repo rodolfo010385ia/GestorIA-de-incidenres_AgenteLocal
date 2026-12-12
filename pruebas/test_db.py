@@ -289,9 +289,16 @@ def test_un_fallo_dentro_de_la_transaccion_no_deja_cambios(bd, monkeypatch):
     assert _estado(bd, "INC-101") == "Nuevo"
 
 
-def test_la_auditoria_pendiente_no_rompe_la_transicion(bd):
-    with pytest.raises(NotImplementedError):
-        auditoria.registrar("x")  # confirma que F-07 aún no existe en este turno
+def test_la_transicion_queda_en_la_auditoria(bd):
+    db.cambiar_estado(bd, "INC-101", Estado.EN_ANALISIS, "agente")
+    assert _estado(bd, "INC-101") == "En análisis"
+    ultima = auditoria.leer("transicion")[-1]
+    assert ultima["incidente_id"] == "INC-101"
+    assert ultima["datos"]["hacia"] == "En análisis"
+
+
+def test_la_transicion_no_depende_de_la_auditoria(bd, monkeypatch):
+    monkeypatch.setattr(auditoria, "registrar", lambda evento, **datos: None)
     db.cambiar_estado(bd, "INC-101", Estado.EN_ANALISIS, "agente")
     assert _estado(bd, "INC-101") == "En análisis"
 

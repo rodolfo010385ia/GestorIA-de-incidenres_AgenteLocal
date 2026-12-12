@@ -11,6 +11,14 @@ from app.guardia_red import activar_guardia
 activar_guardia()
 
 
+@pytest.fixture(autouse=True)
+def auditoria_aislada(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Manda la auditoría de cada prueba a su carpeta temporal, no a logs/ del repositorio."""
+    ruta = tmp_path / "logs" / "audit.jsonl"
+    monkeypatch.setenv("AUDITORIA_RUTA", str(ruta))
+    return ruta
+
+
 @pytest.fixture
 def con() -> Iterator[sqlite3.Connection]:
     """Abre una base efímera."""
