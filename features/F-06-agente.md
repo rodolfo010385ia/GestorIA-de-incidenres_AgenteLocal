@@ -10,7 +10,7 @@
 | Depende de | Compuerta A, F-03 |
 | Skills | `skills/herramienta-segura`, `skills/ovms-modelo` |
 | Rúbrica y requisitos | Sección 2 (recorrido) y 3 (demo); RF-03, RF-05, RF-09 |
-| Estado | pendiente |
+| Estado | en curso |
 
 ## Objetivo
 

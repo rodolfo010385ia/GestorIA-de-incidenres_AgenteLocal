@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T08 |
 | Feature | F-06 Núcleo del agente |
 | Agente | OpenAI/Astra/alto (alterno: Claude/Opus/alto) |
-| Estado | listo para iniciar |
+| Estado | en curso |
 | Rama | main |
 | Último tag | compuerta-a |
 
@@ -43,7 +43,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-04 Seguridad local | Claude/Opus/alto | integrada |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | integrada |
 | Compuerta A | Claude/Opus/alto | integrada |
-| F-06 Núcleo del agente | OpenAI/Astra/alto | pendiente |
+| F-06 Núcleo del agente | OpenAI/Astra/alto | en curso |
 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | pendiente |
 | Compuerta B | Claude/Opus/alto | pendiente |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | pendiente |
