@@ -19,4 +19,5 @@ tablero:
 	scripts/iniciar_tablero.sh
 
 bench:
-	@echo "pendiente de F-10"
+	.venv/bin/pytest -q pruebas/test_casos.py
+	.venv/bin/python scripts/bench.py $(if $(MODELO),--modelo $(MODELO)) $(BENCH_ARGS)

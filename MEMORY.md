@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T13 |
 | Feature | F-10 Pruebas y benchmark |
 | Agente | OpenAI/Sol/alto (alterno: Gemini/Hidrogen/alto) |
-| Estado | listo para iniciar |
+| Estado | en curso |
 | Rama | main |
 | Último tag | compuerta-b |
 
@@ -48,7 +48,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | Compuerta B | Claude/Opus/alto | integrada |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | integrada |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | integrada |
-| F-10 Pruebas y benchmark | OpenAI/Sol/alto | pendiente |
+| F-10 Pruebas y benchmark | OpenAI/Sol/alto | en curso |
 | Compuerta C | Claude/Opus/alto | pendiente |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | pendiente |
 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | pendiente |
