@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T01 |
 | Feature | F-00 Esqueleto y entorno |
 | Agente | OpenAI/Tierra/medio (alterno: Gemini/Carbon/medio) |
-| Estado | listo para iniciar |
+| Estado | en curso |
 | Rama | main |
 | Último tag | ninguno |
 
