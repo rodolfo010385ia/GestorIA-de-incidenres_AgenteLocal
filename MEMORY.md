@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T17 |
 | Feature | F-13 Ajuste del guion al desarrollo terminado |
 | Agente | Claude/Duet (alterno: Gemini/Neon/medio) |
-| Estado | en curso |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | compuerta-c |
 
@@ -52,7 +52,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | Compuerta C | Claude/Opus/alto | integrada |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | integrada |
 | F-12 Guion del video y evidencias | Claude/Haiku/medio | integrada |
-| F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | en curso |
+| F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | en revisión |
 | F-14 Script de grabación y narración | OpenAI/Sol/alto | pendiente |
 
 Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
@@ -91,6 +91,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-12 | 2026-12-12 | Integración de F-11 | Claude/Sonnet/medio | Integrada: diff en archivos de la spec y `MEMORY.md`; sin secretos ni rutas personales (incluidos ambos SBOM); `make check` 471 en el repo y 471 en el ZIP de `e6389c3` descomprimido (con el `.venv` del repo). Corrigió: `SOVEREIGNTY.md` decía que OVMS solo habla por loopback y el contenedor tiene ruta de salida (red `bridge`); `RISKS.md` anota ese límite y que no hubo escaneo de vulnerabilidades; en `README.md`, verificación del hash, ejemplo de empaquetado, Linux sin probar y capturas pendientes. Abre T16 (F-12) | ver git log |
 | T16 | 2026-12-12 | F-12 Guion del video y evidencias | Claude/Haiku/medio (alterno, en Claude Duet) | En revisión: `docs/GUION_VIDEO.md` con 17 escenas en 5 secciones (1:00, 1:30, 2:00, 1:30, 1:30 = 7:30), toma continua de las escenas 7 a 13 (2:30 a 6:00) y cifras solo de `docs/RESULTADOS.md`, `HARDWARE_PLAN.md`, `SOVEREIGNTY.md` y `RISKS.md`; narración de 993 palabras (7:06 a 140 ppm). `docs/EVIDENCIAS.md` con 41 evidencias con casillas, trazabilidad con cada punto de Excelente, preparación y por verificar. `make check`: ruff en verde, 470/471 (la prueba IPv6 de la guardia falla por falta de IPv6 en el contenedor; solo cambiaron documentos) | ver git log |
 | ORQ-13 | 2026-12-12 | Integración de F-12 | Claude/Sonnet/medio | Integrada: diff en `docs/`, la spec y `MEMORY.md`; sin secretos ni URLs; `make check` 471 en la Mac (incluida la prueba IPv6). Corrigió en la narración: atribuía pérdidas a la compresión sin haber medido el modelo sin comprimir, decía que el modelo decide leer el incidente y el log (los precarga el programa) y «nada cruza a internet»; ahora 1009 palabras. Verificó que el enlace a `modelos/` monta en Docker. Alineó la toma a escenas 7 a 13 en F-13 y en los prompts T17 y T18. Abre T17 (F-13) | ver git log |
+| T17 | 2026-12-12 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | En revisión: `docs/GUION_VIDEO.md` final, igual al Claude Doc del canal: 17 escenas, 7:30 (1:00, 1:30, 2:10, 1:20, 1:30), toma de las escenas 7 a 13 en 3:30 (2:30 a 6:00), narración de 951 palabras (6:48 a 140 ppm), sin `[MEDIR]`, `[AJUSTAR]`, `[LEER EN PANTALLA]` ni `[VERIFICAR EN ENSAYO]`. Nuevas secciones «Presupuesto de la toma», «Línea de tiempo de la toma» (29 filas con t, tipo, acción literal y lo que se dice) y «Narración por escena». Ajustes a la app real: barra lateral del tablero por nombre, sin «Ver log» en la escena 10, Wi-Fi con `networksetup` antes de `lsof` para que el segundo INC-101 corra mientras se muestran puertos, guardia y auditoría; `perfil_maquina.sh` dentro de la toma; README y RESULTADOS en pestañas precargadas; latencias en pantalla, no en voz. `docs/EVIDENCIAS.md` alineado. `make check`: 470/471 (la prueba IPv6 falla por falta de IPv6 en el contenedor) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -198,6 +199,7 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Pendientes para el orquestador
 
+- T17: `make check` dio 470/471 en el contenedor de Claude Duet; falla solo la prueba IPv6 de la guardia (sin IPv6), como en T16. Solo cambiaron documentos; confirmar 471 en la Mac.
 - Resuelto en ORQ-13: `make check` pasa en la Mac (471); la prueba IPv6 no se cambia. La toma queda en escenas 7 a 13, hasta 3:30, en la spec F-13 y los prompts T17 y T18.
 - Dueño, antes de entregar: crear el tag de release (por ejemplo `v1.0.0`) y correr `scripts/empaquetar.sh v1.0.0`; `compuerta-c` no sirve, no incluye la documentación de F-11.
 - Resuelto en T15 (F-11, HC-06): `cyclonedx-bom==9.0.2` ya estaba fijado en `requirements.txt` y el dueño instaló `syft 1.57.2` con Homebrew; ambos SBOM (`sbom/python.cdx.json` y `sbom/ovms.cdx.json`) quedaron generados y versionados sin tocar `requirements.txt`.
@@ -218,10 +220,11 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Notas para el siguiente turno
 
-- F-13: parte de `docs/GUION_VIDEO.md`; el Claude Doc del canal sigue en su versión vieja (7:45, con `[MEDIR]`) y se iguala a este archivo.
-- F-13: quedan `[LEER EN PANTALLA]` (latencias y primera acción del dictamen) y `[VERIFICAR EN ENSAYO]` (procesos en el Monitor de Actividad y en `lsof`, carga de OVMS, re-análisis de INC-101 tras `--reiniciar`; según el código funciona, porque el tablero abre una conexión nueva en cada recarga).
-- F-13: la toma instala desde el ZIP `v1.0.0` con `ln -s .../modelos modelos` (ORQ-13 comprobó que Docker monta a través del enlace) y corre `make ovms` en paralelo a `make setup`. El release todavía no existe.
-- F-13: no atribuyas a la compresión lo que no se midió, y di que el incidente y el log los precarga el programa.
+- F-14: la fuente es `docs/GUION_VIDEO.md` > «Línea de tiempo de la toma» (una fila por acción: t desde el arranque, escena, tipo `terminal`/`navegador`/`red`/`espera`, acción literal entre comillas invertidas o botón en negritas, y el fragmento que se dice) y > «Narración por escena» (texto exacto; en las escenas 7 a 13, un fragmento por fila con su t). El Claude Doc dice lo mismo.
+- F-14: las filas `espera` terminan por condición (texto en pantalla), no por segundo fijo: `incidentes en Nuevo: 14`, el JSON de `/v3/models`, «Evidencia citada: línea 62 del log» y el dictamen sin red. Si una espera se alarga, todo lo que sigue se recorre lo mismo.
+- F-14: la toma usa tres terminales (pestañas 1 y 2 y la terminal 3 para `docker stats ovms`), `REPO` exportada fuera de cámara en la pestaña 2 y las pestañas «README» y «RESULTADOS» de GitHub precargadas antes de apagar el Wi-Fi. Al terminar: `networksetup -setairportpower en0 on`.
+- F-14: la línea de tiempo supone 56 s y 66 s para los dos INC-101 (G-B) y menos de 30 s de carga de OVMS; si el ensayo mide otra cosa, mandan las medidas. Tope de la toma: 3:50.
+- F-14: el release `v1.0.0` todavía no existe; sin él, la escena 7 no se puede grabar como está.
 - F-14: `docs/EVIDENCIAS.md` > 3 y 4 es la lista de preparación y verificación; las capturas van a `docs/capturas/`.
 
 Notas acumuladas de turnos anteriores:
@@ -296,6 +299,7 @@ Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 
 ## Por verificar en la Mac
 
+- F-13 (T17): tiempo de carga de OVMS hasta `/v3/models` (la toma supone menos de 30 s), tiempo de `make setup` y `make datos` en `~/demo-limpia` con caché caliente (supone 35 s y 2 s), los dos INC-101 con contenedores ajenos detenidos (supone 56 s y 66 s), nombre de la interfaz Wi-Fi (`en0`), nombres de procesos de la VM de Docker y del que publica `127.0.0.1:8000`, y que **Siguiente** vuelva a tomar INC-101 tras `--reiniciar` sin reiniciar Streamlit. Repetir `make check` (en T17 dio 470/471 por la prueba IPv6, sin IPv6 en el contenedor).
 - G-C: antes de grabar, HC-02 (latencia con contenedores ajenos detenidos), HC-03 (RAM ≥ 16 GiB), HC-04 (puertos ajenos en `*`) y HC-10 (ventana del tablero ≥ 1280 px).
 - F-09, verificado en T13: `make tablero` inició el tablero en `127.0.0.1:8501` tras liberar el puerto. `lsof` mostró la escucha en loopback y el endpoint de salud devolvió `ok`.
 

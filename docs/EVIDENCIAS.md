@@ -43,8 +43,8 @@ Momentos de captura:
 
 ### Sección 4 · Evidencia (20 puntos)
 
-- [ ] **Puertos**: `lsof -nP -iTCP -sTCP:LISTEN` con solo `127.0.0.1:8000` y `127.0.0.1:8501` · escena 12 · toma · `docs/capturas/12-lsof.png`
 - [ ] **Wi-Fi apagado**: `networksetup -setairportpower en0 off`, ícono de la barra de menú y `ping -c 1 -t 2 1.1.1.1` fallido · escena 11 · toma · `docs/capturas/11-sin-red.png`
+- [ ] **Puertos**: `lsof -nP -iTCP -sTCP:LISTEN` con solo `127.0.0.1:8000` y `127.0.0.1:8501` · escena 12 · toma · `docs/capturas/12-lsof.png`
 - [ ] **Misma tarea sin red**: INC-101 otra vez tras `scripts/cargar_datos.py --reiniciar`, mismo dictamen · escenas 11 y 13 · toma · `docs/capturas/13-dictamen-sin-red.png`
 - [ ] **Guardia de salida**: `scripts/prueba_salida.py` con el evento `salida_bloqueada` a `prueba-salida.invalid:443` · escena 12 · toma
 - [ ] **Log de auditoría JSON**: `tail -n 3 logs/audit.jsonl` (termina con el evento `salida_bloqueada`; sin secretos) · escena 12 · toma · `docs/capturas/12-auditoria.png`
