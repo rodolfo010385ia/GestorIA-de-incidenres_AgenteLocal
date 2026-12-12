@@ -15,6 +15,10 @@ from pathlib import Path
 SALIDA = Path(__file__).resolve().parent / "salida"
 INICIO_INTRO = (0, 25, 60, 85, 110, 130)
 INICIO_CIERRE = (0, 25, 50, 70)
+# Únicas filas cuya espera (de `segundo_real` a `segundo_visible`) es solo inferencia.
+FILAS_ESPERA = ("dictamen", "dictamen_offline")
+FUENTE = "/System/Library/Fonts/Supplemental/Arial.ttf"
+Espera = tuple[Decimal, Decimal]
 
 
 def segundos(valor: str) -> Decimal:
@@ -55,6 +59,55 @@ def leer_marcas(ruta: Path, inicio_toma: Decimal) -> dict[int, Decimal]:
     if valores != sorted(set(valores)):
         raise ValueError("Las marcas de las 17 escenas deben aumentar estrictamente.")
     return marcas
+
+
+def leer_esperas(ruta: Path, inicio_toma: Decimal) -> list[Espera]:
+    """Devuelve los tramos del video base en los que solo se esperó al modelo."""
+    with ruta.open(encoding="utf-8", newline="") as archivo:
+        filas = list(csv.DictReader(archivo))
+    esperas = []
+    for fila in filas:
+        if fila["accion"] in FILAS_ESPERA:
+            real = segundos(fila["segundo_real"])
+            visible = segundos(fila["segundo_visible"])
+            if visible - real > 2:
+                esperas.append((inicio_toma + real, inicio_toma + visible))
+    return esperas
+
+
+def acortar(instante: Decimal, esperas: list[Espera], factor: Decimal) -> Decimal:
+    """Convierte un segundo del video base al segundo del video ya acelerado."""
+    acelerado = sum(
+        (max(Decimal(0), min(instante, fin) - inicio) for inicio, fin in esperas), Decimal(0)
+    )
+    return instante - acelerado + acelerado / factor
+
+
+def filtro_video(esperas: list[Espera], factor: Decimal) -> str:
+    """Acelera cada espera y le pone un rótulo con la velocidad y la duración real."""
+    tramos: list[tuple[Decimal, Decimal | None, Decimal | None]] = []
+    anterior = Decimal(0)
+    for inicio, fin in esperas:
+        tramos.append((anterior, inicio, None))
+        tramos.append((inicio, fin, fin - inicio))
+        anterior = fin
+    tramos.append((anterior, None, None))
+    entradas = "".join(f"[e{i}]" for i in range(len(tramos)))
+    filtros = [f"[0:v:0]fps=30,split={len(tramos)}{entradas}"]
+    for i, (inicio, fin, real) in enumerate(tramos):
+        corte = f"trim=start={inicio}" + ("" if fin is None else f":end={fin}")
+        if real is None:
+            filtros.append(f"[e{i}]{corte},setpts=PTS-STARTPTS[s{i}]")
+            continue
+        texto = f"Espera del modelo · {round(real)} s reales · video acelerado {factor:f}x"
+        filtros.append(
+            f"[e{i}]{corte},setpts=(PTS-STARTPTS)/{factor:f},fps=30,"
+            f"drawtext=fontfile={FUENTE}:text='{texto}':fontsize=h/36:fontcolor=white:"
+            f"box=1:boxcolor=black@0.8:boxborderw=14:x=(w-text_w)/2:y=h-text_h-h/20[s{i}]"
+        )
+    salidas = "".join(f"[s{i}]" for i in range(len(tramos)))
+    filtros.append(f"{salidas}concat=n={len(tramos)}:v=1:a=0,pad=ceil(iw/2)*2:ceil(ih/2)*2[video]")
+    return ";".join(filtros)
 
 
 @dataclass(frozen=True)
@@ -124,6 +177,8 @@ def comando_ffmpeg(
     pistas: list[Pista],
     duracion: Decimal,
     salida: Path,
+    esperas: list[Espera] | None = None,
+    factor: Decimal = Decimal(1),
 ) -> list[str]:
     args = ["ffmpeg", "-hide_banner", "-loglevel", "warning", "-nostdin", "-y"]
     args += ["-protocol_whitelist", "file", "-i", str(video.resolve())]
@@ -138,21 +193,24 @@ def comando_ffmpeg(
             f"asetpts=PTS-STARTPTS,adelay={retardo}:all=1[{nombre}]"
         )
         nombres.append(f"[{nombre}]")
-    filtros.append(
-        "".join(nombres) + f"amix=inputs={len(pistas)}:normalize=0,"
-        "alimiter=limit=0.95:level=0:latency=1,apad[voz]"
-    )
+    if pistas:
+        filtros.append(
+            "".join(nombres) + f"amix=inputs={len(pistas)}:normalize=0,"
+            "alimiter=limit=0.95:level=0:latency=1,apad[voz]"
+        )
+    if esperas and factor > 1:
+        filtros.insert(0, filtro_video(esperas, factor))
+        mapa, ajuste = "[video]", []
+    else:
+        mapa, ajuste = "0:v:0", ["-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2"]
+    if filtros:
+        args += ["-filter_complex", ";".join(filtros)]
+    args += ["-map", mapa]
+    args += ["-map", "[voz]"] if pistas else []
     return args + [
-        "-filter_complex",
-        ";".join(filtros),
-        "-map",
-        "0:v:0",
-        "-map",
-        "[voz]",
         "-map_metadata",
         "-1",
-        "-vf",
-        "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+        *ajuste,
         "-c:v",
         "libx264",
         "-pix_fmt",
@@ -161,10 +219,7 @@ def comando_ffmpeg(
         "fast",
         "-crf",
         "20",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "160k",
+        *(["-c:a", "aac", "-b:a", "160k"] if pistas else []),
         "-movflags",
         "+faststart",
         "-t",
@@ -173,24 +228,48 @@ def comando_ffmpeg(
     ]
 
 
-def montar(video: Path, tiempos: Path, narracion: Path, inicio_toma: Decimal) -> Path:
+def montar(
+    video: Path,
+    tiempos: Path,
+    narracion: Path | None,
+    inicio_toma: Decimal,
+    factor: Decimal = Decimal(1),
+) -> Path:
+    """Monta el video final; sin narración exporta una vista previa muda."""
+    if not 1 <= factor <= 16:
+        raise ValueError("--acelerar admite valores de 1 a 16.")
     marcas = leer_marcas(tiempos, inicio_toma)
-    duracion = informacion(video, "video")
-    if not 300 <= duracion <= 480:
-        raise ValueError(f"El video base dura {duracion:.2f} s. Se requieren de 300 a 480 s.")
-    pistas = preparar_pistas(marcas, narracion, duracion)
+    original = informacion(video, "video")
+    esperas = leer_esperas(tiempos, inicio_toma) if factor > 1 else []
+    if factor > 1:
+        if not esperas:
+            raise ValueError("El CSV no tiene esperas del modelo que acelerar.")
+        if esperas[-1][1] > original:
+            raise ValueError("El video base termina antes que las esperas del CSV.")
+        marcas = {escena: acortar(s, esperas, factor) for escena, s in marcas.items()}
+    duracion = acortar(original, esperas, factor).quantize(Decimal("0.001"))
+    if narracion is not None and not 300 <= duracion <= 480:
+        raise ValueError(
+            f"El video quedaría de {duracion:.2f} s. Se requieren de 300 a 480 s; "
+            "ajusta --acelerar o el video base."
+        )
+    pistas = [] if narracion is None else preparar_pistas(marcas, narracion, duracion)
     SALIDA.mkdir(parents=True, exist_ok=True)
-    final = SALIDA / "video-final.mp4"
+    final = SALIDA / ("vista-previa.mp4" if narracion is None else "video-final.mp4")
     if final.exists():
         raise FileExistsError(f"Mueve el archivo existente antes de volver a exportar: {final}")
     with tempfile.TemporaryDirectory(prefix="montaje-", dir=SALIDA) as temporal:
         provisional = Path(temporal) / final.name
-        subprocess.run(comando_ffmpeg(video, pistas, duracion, provisional), check=True)
+        comando = comando_ffmpeg(video, pistas, duracion, provisional, esperas, factor)
+        subprocess.run(comando, check=True)
         total = informacion(provisional, "video", medir_archivo=True)
-        if not 300 <= total <= 480:
+        if narracion is not None and not 300 <= total <= 480:
             raise ValueError(f"ffprobe midió {total:.2f} s. Se requieren de 300 a 480 s.")
         # Publica el archivo completo sin pisar el resultado de un montaje concurrente.
         final.hardlink_to(provisional)
+    for escena, inicio in marcas.items():
+        minutos, resto = divmod(float(inicio), 60)
+        print(f"Escena {escena:02d} en {int(minutos)}:{resto:04.1f}")
     print(f"{final} · {total:.2f} s")
     return final
 
@@ -199,13 +278,24 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--tiempos", type=Path, required=True)
-    parser.add_argument("--narracion", type=Path, required=True)
+    voz = parser.add_mutually_exclusive_group(required=True)
+    voz.add_argument("--narracion", type=Path)
+    voz.add_argument("--vista-previa", action="store_true", help="video mudo para narrar encima")
     parser.add_argument(
         "--inicio-toma", default="150", help="segundo del 0 del CSV en el video base"
     )
+    parser.add_argument(
+        "--acelerar", default="1", help="velocidad de las esperas del modelo (1 = sin cambios)"
+    )
     args = parser.parse_args(argv)
     try:
-        montar(args.video, args.tiempos, args.narracion, segundos(args.inicio_toma))
+        montar(
+            args.video,
+            args.tiempos,
+            args.narracion,
+            segundos(args.inicio_toma),
+            segundos(args.acelerar),
+        )
     except (OSError, ValueError, KeyError, InvalidOperation, subprocess.SubprocessError) as error:
         detalle = getattr(error, "stderr", None)
         print(f"Error: {detalle.strip() if detalle else error}", file=sys.stderr)

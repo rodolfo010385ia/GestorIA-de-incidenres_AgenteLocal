@@ -311,3 +311,38 @@ def test_narracion_mayor_a_la_escena_avisa(
     pistas = montar.preparar_pistas(marcas, tmp_path, Decimal(200))
     assert len(pistas) == 17
     assert "escena 01, narración 20.00 s, escena 10.00 s" in capsys.readouterr().err
+
+
+def test_aceleracion_recorre_las_marcas_posteriores() -> None:
+    esperas = [(Decimal(100), Decimal(180)), (Decimal(300), Decimal(340))]
+    factor = Decimal(8)
+    assert montar.acortar(Decimal(50), esperas, factor) == 50
+    assert montar.acortar(Decimal(140), esperas, factor) == 105
+    assert montar.acortar(Decimal(200), esperas, factor) == 130
+    assert montar.acortar(Decimal(400), esperas, factor) == 295
+
+
+def test_solo_se_aceleran_las_filas_de_dictamen(tmp_path: Path) -> None:
+    registro = tmp_path / "tiempos.csv"
+    registro.write_text(
+        "accion,segundo_real,segundo_visible\n"
+        "memoria,42,60\n"
+        "dictamen,108,221\n"
+        "dictamen_offline,318,319\n",
+        encoding="utf-8",
+    )
+    assert montar.leer_esperas(registro, Decimal(150)) == [(258, 371)]
+
+
+def test_ffmpeg_rotula_la_espera_acelerada(tmp_path: Path) -> None:
+    esperas = [(Decimal(100), Decimal(180))]
+    comando = montar.comando_ffmpeg(
+        tmp_path / "base.mov", [], Decimal(400), tmp_path / "v.mp4", esperas, Decimal(8)
+    )
+    filtro = comando[comando.index("-filter_complex") + 1]
+    assert "setpts=(PTS-STARTPTS)/8" in filtro
+    assert "80 s reales · video acelerado 8x" in filtro
+    assert "concat=n=3" in filtro
+    assert "[video]" in comando
+    assert "-vf" not in comando
+    assert "[voz]" not in comando

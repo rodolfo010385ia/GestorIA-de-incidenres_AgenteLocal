@@ -127,6 +127,27 @@ python video/montar.py \
   --inicio-toma 150
 ```
 
+### Acelerar las esperas del modelo
+
+En el ensayo de T18 los dos INC-101 tardaron más de lo previsto y el video
+completo pasaba de 8 minutos. `--acelerar 8` acelera solo los tramos en que la
+toma esperaba el dictamen (filas `dictamen` y `dictamen_offline` del CSV) y les
+pone un rótulo con la duración real y la velocidad. El resto va a velocidad
+normal. Con los tiempos del ensayo, 6:11 de toma quedan en 3:51. Antes de
+entregar, confirma con el profesor que esto cuenta como una sola toma.
+
+Las voces se graban sobre el video ya acelerado. Exporta primero una vista
+previa muda, que también imprime el segundo en que empieza cada escena:
+
+```sh
+python video/montar.py --video video/salida/base.mov \
+  --tiempos video/salida/tiempos-AAAAmmdd-HHMMSS-ffffff.csv \
+  --vista-previa --acelerar 8
+```
+
+Después monta con `--narracion video/narracion/ --acelerar 8`. La vista previa
+queda en `video/salida/vista-previa.mp4`.
+
 El resultado es `video/salida/video-final.mp4` en H.264/AAC. Si un archivo de
 voz excede el espacio de su escena, el script avisa antes de montar. Ajusta la
 voz y revisa el resultado escuchando el inicio y fin de cada escena. La

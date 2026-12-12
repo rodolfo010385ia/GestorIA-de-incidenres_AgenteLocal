@@ -31,6 +31,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | D-08 | 2026-12-11 | Un solo worktree y una rama `main`, por turnos; tag por cada compuerta | Minimiza conflictos entre agentes de proveedores distintos |
 | D-09 | 2026-12-11 | Umbral de confianza 0.70 para revisión humana | Ver SDD, reglas de revisión humana |
 | D-10 | 2026-12-11 | Cada turno tiene un agente alterno de otro proveedor (ver `docs/PLAN.md`) | Seguir trabajando si un plan se queda sin capacidad |
+| D-11 | 2026-12-12 | El montaje acelera solo las esperas del modelo (`montar.py --acelerar 8`), con un rótulo de duración real y velocidad | La toma ensayada dura 6:11 y el video daría 10:11, sobre el máximo de 8:00; lo pidió el dueño. Falta confirmar con el profesor |
 
 ## Estado de features
 
@@ -95,6 +96,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-14 | 2026-12-12 | Integración de F-13 | Claude/Sonnet/medio | Integrada: diff en los archivos de la spec y `MEMORY.md`; sin secretos ni URLs externas; `make check` 471 en la Mac; interfaz Wi-Fi `en0` confirmada. Corrigió dos frases de la narración: «en la toma no se descarga nada» (`make setup` consulta PyPI) y la razón de convertir en Docker; 954 palabras. El Claude Doc del canal conserva las frases anteriores: manda el repo. Abre T18 (F-14) | ver git log |
 | T18 | 2026-12-12 | F-14 Script de grabación y narración | OpenAI/Sol/alto | En revisión. Automatización de Terminal, Chromium y Wi-Fi con CSV y montaje por escenas. Ensayo en la Mac sin carga ajena: 28/28 acciones, 371,459 s, desfase máximo de 0,797 s al descontar las esperas de dictamen. INC-101: 165,796 s y 81,553 s, ambas corridas con línea 62 y Portal RH. Montaje sintético H.264/AAC de 454 s y `make check` en verde (491 pruebas). Pendientes la toma real sin red y el montaje de entrega. | 3496a71, 7e0662c, 27ef6d8 y cierre en git log |
 | ORQ-15 | 2026-12-12 | Integración de F-14 | Claude/Sonnet/medio | Integrada: diff en los archivos de la spec y `MEMORY.md`; sin secretos; la toma solo usa loopback; `make check` 491 en la Mac. Quedan sin cumplir dos criterios que dependen de la toma real (Wi-Fi físico y mp4 de 5 a 8 min). Alineó `GUION_VIDEO.md` y `EVIDENCIAS.md` con las copias locales y las ruedas. Proyecto cerrado para agentes | ver git log |
+| ORQ-16 | 2026-12-12 | Aceleración de las esperas en el montaje | Claude/Sonnet/medio | `montar.py` con `--acelerar` y `--vista-previa`; probado con un video sintético y el CSV del ensayo: 470,9 s con rótulo visible; `make check` 494 en la Mac | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -202,7 +204,7 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Pendientes para el orquestador
 
-- **Bloquea la entrega (dueño):** la toma ensayada dura 6:11 y con 4:00 de escenas externas el video daría 10:11; el máximo es 8:00 y `montar.py` rechaza un MOV de más de 480 s. Decidir cómo recortar antes de grabar.
+- Dueño, antes de grabar: confirmar con el profesor que la aceleración rotulada de las esperas (D-11) cuenta como una sola toma. Si no, hay que recortar 2:11 de otra forma.
 - Resuelto en ORQ-15: `playwright==1.57.0` y `markdown-it-py==4.0.0` quedan solo en `video/requirements-video.txt`; no entran a `requirements.txt` ni al SBOM de la app.
 - Dueño: Mailpit (`supabase_inbucket_mazda-posventa-agent`, ajeno a este proyecto) sigue detenido desde el ensayo porque una conexión de macOS ocupaba el puerto 54324.
 - Resuelto en ORQ-14: `make check` pasa en la Mac (471).
@@ -226,7 +228,7 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Notas para el siguiente turno
 
-- Orden: resolver el exceso de duración, detener contenedores ajenos, `python video/grabar.py verificar`, `reiniciar` (borra `estado.db`, `logs/audit.jsonl` y salidas de demo), `ensayo`, `grabar`, `montar.py` (ver `video/README.md`).
+- Orden: detener contenedores ajenos, `python video/grabar.py verificar`, `reiniciar` (borra `estado.db`, `logs/audit.jsonl` y salidas de demo), `ensayo`, `grabar`, `montar.py --vista-previa --acelerar 8`, narrar sobre la vista previa y `montar.py --narracion ... --acelerar 8` (ver `video/README.md`).
 - Falta comprobar en la toma real que el Wi-Fi se apaga y se restaura, también con Ctrl+C.
 - El ZIP de la escena 7 sale del release: crear el tag `v1.0.0` y correr `scripts/empaquetar.sh v1.0.0` (la carpeta `video/` queda incluida).
 - Faltan el MOV base (escenas 1–6, toma, 14–17) y 17 audios `escena-NN.m4a`; la narración sale de `docs/GUION_VIDEO.md`, no del Claude Doc.

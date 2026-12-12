@@ -241,7 +241,7 @@ Antes de la toma: pestañas 1 y 2 de la terminal en `~/demo-limpia` con `export 
 
 Con `video/grabar.py` (F-14) cambian dos cosas respecto a las filas: las pestañas «README» y «RESULTADOS» son copias locales renderizadas de los archivos del repositorio, no GitHub, y `make setup` instala desde ruedas descargadas antes (`video/salida/ruedas`), sin consultar PyPI.
 
-**Ensayo medido (T18):** la toma duró 6:11, no 3:30, porque los dos INC-101 tardaron 165,8 y 81,6 s. Con las escenas externas en 4:00 el video daría 10:11, fuera del máximo de 8:00. Hay que resolverlo antes de grabar.
+**Ensayo medido (T18):** la toma duró 6:11, no 3:30, porque los dos INC-101 tardaron 165,8 y 81,6 s. Con las escenas externas en 4:00 el video daría 10:11, fuera del máximo de 8:00. Se resuelve en el montaje con `--acelerar 8` (D-11): solo las esperas del dictamen van a 8x, con un rótulo que dice la duración real; la toma queda en 3:51 y el video en 7:51. Falta confirmar con el profesor que cuenta como una sola toma.
 
 | t | Video | Escena | Tipo | Acción exacta | Se dice |
 | --- | --- | ---: | --- | --- | --- |
