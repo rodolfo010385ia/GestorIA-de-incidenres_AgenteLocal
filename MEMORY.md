@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T01 |
 | Feature | F-00 Esqueleto y entorno |
 | Agente | OpenAI/Tierra/medio (alterno: Gemini/Carbon/medio) |
-| Estado | en curso |
+| Estado | bloqueado |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -36,7 +36,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 
 | Feature | Agente | Estado |
 | --- | --- | --- |
-| F-00 Esqueleto y entorno | OpenAI/Tierra/medio | pendiente |
+| F-00 Esqueleto y entorno | OpenAI/Tierra/medio | bloqueada |
 | F-01 Datos sintéticos | Gemini/Neon/medio | pendiente |
 | F-02 Estado en SQLite | Claude/Sonnet/alto | pendiente |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | pendiente |
@@ -62,14 +62,17 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | Turno | Fecha | Feature | Agente | Resultado | Commits |
 | --- | --- | --- | --- | --- | --- |
 | T00 | 2026-12-11 | Inicio del repositorio | Claude (preparación) | Archivos de agentes, arquitectura, specs, skills y plan | inicial |
+| T01 | 2026-12-11 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | Bloqueado: falta requirements.txt; pruebas parciales aprobadas | ver git log |
 
 ## Pendientes para el orquestador
 
-- Ninguno.
+- F-00: crear `requirements.txt` con las ocho dependencias y versiones fijadas de la spec; el prompt prohíbe a T01 modificarlo. Sin él no pasan `make setup` ni `make check`.
+- F-00: `salidas/.gitkeep` está excluido por `.gitignore` y no puede incluirse sin cambiar la política de exclusión o forzar un archivo ignorado. Resolver si se requiere versionarlo.
 
 ## Notas para el siguiente turno
 
-- Prompt del siguiente turno: `prompts/turnos/T01-F-00-esqueleto.md`.
+- Retomar F-00 tras resolver `requirements.txt`; instalar dependencias, ejecutar ruff y corregir formato, comprobar `make setup && make check` en carpeta limpia y completar el cierre.
+- Pruebas parciales con Python 3.12, Pydantic y pytest de otro entorno local: 47 aprobadas. Una firma alterada en copia temporal hizo fallar `test_contratos.py`.
 
 - F-00: crea el esqueleto con stubs que respeten exactamente los contratos de `docs/ARCHITECTURE.md`. Los stubs lanzan `NotImplementedError` y sus pruebas se marcan `xfail` hasta que llegue su feature.
 
@@ -77,4 +80,5 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
 Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño del repositorio o F-03/F-10.
 
+- F-00: ejecutar `make setup && make check` en una carpeta limpia una vez existan las dependencias fijadas.
 - Comando exacto de OVMS 2026.5.0 y cifras reales de memoria (SDD, Arquitectura).

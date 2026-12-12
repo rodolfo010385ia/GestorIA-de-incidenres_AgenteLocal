@@ -1,0 +1,22 @@
+.PHONY: setup check datos ovms tablero bench
+
+setup:
+	python3.12 -m venv .venv
+	.venv/bin/python -m pip install -r requirements.txt
+
+check:
+	.venv/bin/ruff check .
+	.venv/bin/ruff format --check .
+	.venv/bin/pytest -q
+
+datos:
+	@echo "pendiente de F-02"
+
+ovms:
+	@echo "pendiente de F-03"
+
+tablero:
+	@echo "pendiente de F-09"
+
+bench:
+	@echo "pendiente de F-10"

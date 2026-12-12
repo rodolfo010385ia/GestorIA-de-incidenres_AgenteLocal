@@ -10,7 +10,7 @@
 | Depende de | ninguna |
 | Skills | `skills/orquestador-turno` |
 | Rúbrica y requisitos | Base para las 5 secciones; RNF-11, RNF-12 |
-| Estado | pendiente |
+| Estado | bloqueada |
 
 ## Objetivo
 
@@ -36,19 +36,19 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 ## Tareas
 
 - [ ] `requirements.txt` con versiones fijadas: pydantic 2, openai, streamlit, psutil, pyyaml, pytest, ruff, cyclonedx-bom. Nada más.
-- [ ] `pyproject.toml` con la configuración de ruff (líneas de 100, reglas E, F, I, UP, B) y de pytest (`testpaths = ["pruebas"]`, marca `ovms` registrada y excluida por defecto con `-m "not ovms"`).
-- [ ] `Makefile` con `setup`, `check`, `datos`, `ovms`, `tablero` y `bench`. Los objetivos cuyo script aún no existe imprimen "pendiente de F-xx" y salen con 0.
-- [ ] `app/esquemas.py` exactamente como en `docs/ARCHITECTURE.md` > Contratos.
-- [ ] `app/config.py`: lee `.env` (sin dependencias extra) con valores por defecto de `env_example`.
-- [ ] Un stub por cada módulo de Contratos (`db`, `redaccion`, `guardia_red`, `politicas`, `herramientas`, `llm`, `agente`, `auditoria`, `metricas`, `modos`) con las firmas exactas, docstring de una línea y `raise NotImplementedError`.
-- [ ] `pruebas/dobles.py` con `ClienteFalso` (misma interfaz que `ClienteLLM`, respuestas programadas en una lista) y una fábrica de base de datos en memoria.
-- [ ] `pruebas/test_contratos.py`: importa cada módulo y verifica con `inspect.signature` que las firmas coinciden con las del contrato. Esta prueba se queda para siempre.
-- [ ] `pruebas/conftest.py` con una fixture `con` que usa `:memory:` y otra `tmp_repo` que cambia el directorio a una carpeta temporal con `datos/` vacío.
+- [x] `pyproject.toml` con la configuración de ruff (líneas de 100, reglas E, F, I, UP, B) y de pytest (`testpaths = ["pruebas"]`, marca `ovms` registrada y excluida por defecto con `-m "not ovms"`).
+- [x] `Makefile` con `setup`, `check`, `datos`, `ovms`, `tablero` y `bench`. Los objetivos cuyo script aún no existe imprimen "pendiente de F-xx" y salen con 0.
+- [x] `app/esquemas.py` exactamente como en `docs/ARCHITECTURE.md` > Contratos.
+- [x] `app/config.py`: lee `.env` (sin dependencias extra) con valores por defecto de `env_example`.
+- [x] Un stub por cada módulo de Contratos (`db`, `redaccion`, `guardia_red`, `politicas`, `herramientas`, `llm`, `agente`, `auditoria`, `metricas`, `modos`) con las firmas exactas, docstring de una línea y `raise NotImplementedError`.
+- [x] `pruebas/dobles.py` con `ClienteFalso` (misma interfaz que `ClienteLLM`, respuestas programadas en una lista) y una fábrica de base de datos en memoria.
+- [x] `pruebas/test_contratos.py`: importa cada módulo y verifica con `inspect.signature` que las firmas coinciden con las del contrato. Esta prueba se queda para siempre.
+- [x] `pruebas/conftest.py` con una fixture `con` que usa `:memory:` y otra `tmp_repo` que cambia el directorio a una carpeta temporal con `datos/` vacío.
 
 ## Criterios de aceptación
 
 - [ ] `make setup && make check` pasa en una carpeta limpia con Python 3.12.
-- [ ] `test_contratos.py` pasa y falla si alguien cambia una firma.
+- [x] `test_contratos.py` pasa y falla si alguien cambia una firma.
 - [ ] Ningún archivo de `.gitignore` queda en `git status`.
 - [ ] Las pruebas de stubs aún no implementados no rompen `make check` (se marcan `xfail` con el nombre de la feature dueña).
 - [ ] `make check` en verde.
