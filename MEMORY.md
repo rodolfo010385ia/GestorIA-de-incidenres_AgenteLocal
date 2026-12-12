@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T13 |
 | Feature | F-10 Pruebas y benchmark |
 | Agente | OpenAI/Sol/alto (alterno: Gemini/Hidrogen/alto) |
-| Estado | en curso |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | compuerta-b |
 
@@ -48,7 +48,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | Compuerta B | Claude/Opus/alto | integrada |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | integrada |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | integrada |
-| F-10 Pruebas y benchmark | OpenAI/Sol/alto | en curso |
+| F-10 Pruebas y benchmark | OpenAI/Sol/alto | en revisión |
 | Compuerta C | Claude/Opus/alto | pendiente |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | pendiente |
 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | pendiente |
@@ -84,6 +84,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-09 | 2026-12-12 | Integración de F-08 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin red ni secretos; `make check` en verde (454 pruebas). En vivo con el 4B: se pausó el piloto durante la inferencia de INC-101 (se confirmó el caso), el intervalo lanzado a la vez esperó y tomó INC-102, INC-103 siguió en `Nuevo`, sin ejecuciones abiertas | ver git log |
 | T12 | 2026-12-12 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | En revisión: `app/tablero.py`, `app/estilo.css`, `scripts/iniciar_tablero.sh` y 8 pruebas `AppTest` en `pruebas/test_tablero.py`. Comparado en navegador contra `docs/maqueta/index.html` en noche y día: 0 peticiones externas, controles >= 44 px, contraste corregido. `make check` en verde (462 pruebas, 3 de OVMS deseleccionadas). | ver git log |
 | ORQ-10 | 2026-12-12 | Integración de F-09 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin secretos ni URLs externas. Corrigió tres fallos: (1) una imagen Markdown en el texto del modelo o del ticket hacía que el navegador pidiera su URL (reproducido y comprobado corregido); (2) «Cada (s)» no se respetaba: el lote siguiente arrancaba de inmediato; (3) el aviso de pausa en intervalos decía «incidente» y termina el lote. Conectó `make tablero`. En vivo desde la interfaz con el 4B: pausa durante la inferencia (INC-102 confirmado, INC-103 en `Nuevo`) y recuperación de una inferencia cortada. `make check` en verde (464 pruebas) | ver git log |
+| T13 | 2026-12-12 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | En revisión. 4B: 14/14 apps, 12/14 líneas exactas, 108,0 s p50, 1,78 tok/s. 1.7B: 6/14 apps, 3/14 líneas exactas, 64,2 s p50, 2,90 tok/s. INC-101: 3/3 dictámenes idénticos. Mitigación sobre 14 casos: dictámenes con secretos 13 → 0. `make check` en verde (471 pruebas, 8 deseleccionadas) y 5 verificaciones en vivo o de artefactos de OVMS aprobadas. | b8ee1bf y cierre en git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -123,6 +124,9 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 
 ## Pendientes para el orquestador
 
+- F-10: incorporar en `HARDWARE_PLAN.md` las cifras del triage completo de `docs/RESULTADOS.md`. El 4B alcanzó 108,0 s p50 y 3,27 GiB en OVMS, con 10,75 GiB disponibles en el host. `HARDWARE_PLAN.md` pertenece a F-03.
+- F-10: INC-110 vuelve a quedar sin cita porque el contexto deja fuera la línea INFO 49. Para evaluar la ampliación del compactador, comparar sobre los 14 casos, con el mismo presupuesto. La validación vigente sí marca como inválida una cita inventada.
+
 - Resuelto en ORQ-10: `make tablero` ejecuta `scripts/iniciar_tablero.sh`.
 - Resuelto en ORQ-09: F-08 no pidió cambios de contrato, decisiones ni dependencias.
 
@@ -134,6 +138,9 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- G-C: `docs/RESULTADOS.md` contiene los resultados reales y los comandos. `make bench MODELO=...` quedó conectado con autorización expresa del dueño. La política del ensayo se fija en el script y el control de redacción apagada usa bases efímeras con un cliente sin red. OVMS quedó con el 4B activo.
+- G-C: la evidencia de Wi-Fi apagado corresponde a G-B (HB-01). T13 verificó ambos servicios en loopback y el endpoint de salud del tablero en `127.0.0.1:8501`. Volver a iniciar el tablero antes de la demo.
 
 - F-10: el tablero escribe en `politicas/ajustable.yaml`, que está versionado. Antes de medir o hacer commit, revisa que tenga `modo: pasos`, `lote: 1`, umbral 0.70 y `qwen3-4b`; el benchmark debe fijar su política y no depender de ese archivo.
 - F-10: límite conocido del tablero: con dos pestañas abiertas, la que tenga controles viejos puede reescribir la política. Usa una sola pestaña (anótalo en `RISKS.md` en F-11).
@@ -212,7 +219,7 @@ Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 
 ## Por verificar en la Mac
 
-- F-09: verificar `scripts/iniciar_tablero.sh` directamente en `127.0.0.1:8501` cuando el puerto `8501` quede libre (durante T12 lo ocupaba `python runner.py --motor genai`, por lo que la prueba visual en vivo corrió con los mismos flags sobre `127.0.0.1:8502`).
+- F-09, verificado en T13: `make tablero` inició el tablero en `127.0.0.1:8501` tras liberar el puerto. `lsof` mostró la escucha en loopback y el endpoint de salud devolvió `ok`.
 
 - G-B (HB-06): RAM disponible ≥ 16 GB durante la demo con los contenedores de Supabase detenidos (con ellos el mínimo fue 11,78 GB). Actualizar `HARDWARE_PLAN.md` > Memoria y latencia con las cifras de HB-05 y HB-06 (F-10).
 
@@ -220,6 +227,6 @@ Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño 
 
 - G-A (H-10): OVMS murió con un prompt de ~4,000 tokens. Antes de la demo, sube la RAM de Docker Desktop (por ejemplo a 12 GB) o detén los contenedores de otros proyectos, y vigila `docker stats ovms` con INC-101. `--rm` en `scripts/iniciar_ovms.sh` borra los logs del contenedor al morir: para diagnosticar, arráncalo una vez sin `--rm`.
 - G-A (H-12): antes de grabar, detén los contenedores de otros proyectos (Supabase en 54321-56324) y apaga el Receptor AirPlay (Ajustes del Sistema > General > AirDrop y Handoff) para que `lsof -iTCP -sTCP:LISTEN` solo muestre `127.0.0.1:8000` y `127.0.0.1:8501`.
-- F-10: medir la latencia del incidente completo (el 4B dio 38,8 s por 96 tokens y 19,9 s con una herramienta; un incidente de hasta 6 pasos puede pasar de varios minutos, así que valorar el 1.7B o menos pasos) y comprobar 16 GB de RAM disponible en macOS durante la demo. Con otros contenedores activos, F-03 observó mínimos de 10,80 GiB con 4B y 10,51 GiB con 1.7B.
+- F-10: repetir el incidente completo en condiciones de demo con los contenedores ajenos detenidos para verificar p50 ≤ 90 s y al menos 16 GiB de RAM disponible. Contrastar el contador de CPU de Docker Desktop con una medición del host antes de reportar utilización física.
 - F-02: repetir `make datos && make check` en un clon limpio (en la Mac).
 - F-00: `make setup && make check` verificado por el orquestador en la Mac (Python 3.12, 47 pruebas); falta repetirlo en una carpeta recién clonada.

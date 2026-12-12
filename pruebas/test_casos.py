@@ -180,3 +180,22 @@ def test_sha256_pesos_int4(modelo):
     assert referencia is not None
     with Path(f"modelos/{modelo}-int4-ov/openvino_model.bin").open("rb") as archivo:
         assert hashlib.file_digest(archivo, "sha256").hexdigest() == referencia[1]
+
+
+@pytest.mark.ovms
+def test_reproducibilidad_del_benchmark():
+    rutas = sorted(Path("bench/resultados").glob("*-qwen3-4b-*/resultado.json"), reverse=True)
+    for ruta in rutas:
+        informe = json.loads(ruta.read_text(encoding="utf-8"))
+        if informe["resumen"]["casos"] == 14:
+            break
+    else:
+        pytest.skip("Ejecuta make bench MODELO=qwen3-4b para medir tres corridas de INC-101")
+
+    prueba = informe["reproducibilidad_inc_101"]
+    corridas = prueba["corridas"]
+    assert informe["temperatura"] == 0
+    assert len(corridas) == 3 and all(caso["incidente"] == "INC-101" for caso in corridas)
+    referencia = corridas[0]["dictamen"]
+    assert referencia and all(caso["dictamen"] == referencia for caso in corridas)
+    assert prueba["dictamenes_identicos"]
