@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T18 |
 | Feature | F-14 Script de grabación y narración |
 | Agente | OpenAI/Sol/alto (alterno: Claude/Sonnet/alto) |
-| Estado | listo para iniciar |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | compuerta-c |
 
@@ -53,7 +53,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-11 Entrega y soberanía | Gemini/Neon/medio | integrada |
 | F-12 Guion del video y evidencias | Claude/Haiku/medio | integrada |
 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | integrada |
-| F-14 Script de grabación y narración | OpenAI/Sol/alto | pendiente |
+| F-14 Script de grabación y narración | OpenAI/Sol/alto | en revisión |
 
 Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
@@ -93,6 +93,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-13 | 2026-12-12 | Integración de F-12 | Claude/Sonnet/medio | Integrada: diff en `docs/`, la spec y `MEMORY.md`; sin secretos ni URLs; `make check` 471 en la Mac (incluida la prueba IPv6). Corrigió en la narración: atribuía pérdidas a la compresión sin haber medido el modelo sin comprimir, decía que el modelo decide leer el incidente y el log (los precarga el programa) y «nada cruza a internet»; ahora 1009 palabras. Verificó que el enlace a `modelos/` monta en Docker. Alineó la toma a escenas 7 a 13 en F-13 y en los prompts T17 y T18. Abre T17 (F-13) | ver git log |
 | T17 | 2026-12-12 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | En revisión: `docs/GUION_VIDEO.md` final, igual al Claude Doc del canal: 17 escenas, 7:30 (1:00, 1:30, 2:10, 1:20, 1:30), toma de las escenas 7 a 13 en 3:30 (2:30 a 6:00), narración de 951 palabras (6:48 a 140 ppm), sin `[MEDIR]`, `[AJUSTAR]`, `[LEER EN PANTALLA]` ni `[VERIFICAR EN ENSAYO]`. Nuevas secciones «Presupuesto de la toma», «Línea de tiempo de la toma» (29 filas con t, tipo, acción literal y lo que se dice) y «Narración por escena». Ajustes a la app real: barra lateral del tablero por nombre, sin «Ver log» en la escena 10, Wi-Fi con `networksetup` antes de `lsof` para que el segundo INC-101 corra mientras se muestran puertos, guardia y auditoría; `perfil_maquina.sh` dentro de la toma; README y RESULTADOS en pestañas precargadas; latencias en pantalla, no en voz. `docs/EVIDENCIAS.md` alineado. `make check`: 470/471 (la prueba IPv6 falla por falta de IPv6 en el contenedor) | ver git log |
 | ORQ-14 | 2026-12-12 | Integración de F-13 | Claude/Sonnet/medio | Integrada: diff en los archivos de la spec y `MEMORY.md`; sin secretos ni URLs externas; `make check` 471 en la Mac; interfaz Wi-Fi `en0` confirmada. Corrigió dos frases de la narración: «en la toma no se descarga nada» (`make setup` consulta PyPI) y la razón de convertir en Docker; 954 palabras. El Claude Doc del canal conserva las frases anteriores: manda el repo. Abre T18 (F-14) | ver git log |
+| T18 | 2026-12-12 | F-14 Script de grabación y narración | OpenAI/Sol/alto | En revisión. Automatización de Terminal, Chromium y Wi-Fi con CSV y montaje por escenas. Ensayo en la Mac sin carga ajena: 28/28 acciones, 371,459 s, desfase máximo de 0,797 s al descontar las esperas de dictamen. INC-101: 165,796 s y 81,553 s, ambas corridas con línea 62 y Portal RH. Montaje sintético H.264/AAC de 454 s y `make check` en verde (491 pruebas). Pendientes la toma real sin red y el montaje de entrega. | 3496a71, 7e0662c, 27ef6d8 y cierre en git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -200,6 +201,10 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Pendientes para el orquestador
 
+- F-14: `playwright==1.57.0` y `markdown-it-py==4.0.0` están fijados solo en `video/requirements-video.txt`. La segunda dependencia renderiza README y RESULTADOS localmente. La toma usa ruedas locales para ejecutar `make setup` sin consultar PyPI.
+- F-14: ajustar el presupuesto del guion con el ensayo medido. La toma duró 6:11 y el guion completo proyecta 10:11 si las escenas externas conservan sus 4:00. El ZIP usado fue una copia local de ensayo. Sigue pendiente empaquetar el release `v1.0.0`.
+- F-14: el documento de RESULTADOS se muestra desde una pestaña local. En esta Mac, Terminal abrió la segunda pestaña como ventana independiente. Las filas del guion se conservaron en el YAML.
+
 - Resuelto en ORQ-14: `make check` pasa en la Mac (471).
 - Resuelto en ORQ-13: `make check` pasa en la Mac (471); la prueba IPv6 no se cambia. La toma queda en escenas 7 a 13, hasta 3:30, en la spec F-13 y los prompts T17 y T18.
 - Dueño, antes de entregar: crear el tag de release (por ejemplo `v1.0.0`) y correr `scripts/empaquetar.sh v1.0.0`; `compuerta-c` no sirve, no incluye la documentación de F-11.
@@ -220,6 +225,10 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- T18: el ensayo simula el corte y conserva Wi-Fi. Revisar en una toma real que se restaure al terminar y al interrumpir. Hace falta el MOV base de QuickTime con las escenas externas y 17 audios, según `video/README.md`.
+- T18: volvieron a estar activos 21 de 22 contenedores tras el ensayo sin carga ajena. Mailpit quedó pendiente por un conflicto de puerto en el host.
+- T18: la prueba sintética del montaje dio 7:34 en H.264/AAC. El desfase de las pistas 2 a 17 fue menor de 1 ms. Se verificó también la aprobación y la repetición de INC-101 con un doble de modelo y 216 solicitudes de Chromium solo a loopback.
 
 - F-14: ORQ-14 cambió dos frases de la narración; toma el texto de `docs/GUION_VIDEO.md`, no del Claude Doc del canal.
 - F-14: las pestañas «README» y «RESULTADOS» de GitHub necesitan internet: cárgalas antes de la cuenta regresiva; durante la toma no se recargan.
