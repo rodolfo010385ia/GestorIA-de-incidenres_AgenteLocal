@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T03 |
 | Feature | F-02 Estado en SQLite |
 | Agente | Claude/Sonnet/alto (alterno: OpenAI/Sol/alto) |
-| Estado | en curso |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -38,7 +38,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | --- | --- | --- |
 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | integrada |
 | F-01 Datos sintéticos | Gemini/Neon/medio | integrada |
-| F-02 Estado en SQLite | Claude/Sonnet/alto | en curso |
+| F-02 Estado en SQLite | Claude/Sonnet/alto | en revisión |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | pendiente |
 | F-04 Seguridad local | Claude/Opus/alto | pendiente |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | pendiente |
@@ -66,13 +66,24 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-01 | 2026-12-11 | Integración de F-00 | Claude/Sonnet/medio | Integrada: agregó `requirements.txt`, `pythonpath` y exclusión de `*.md` en ruff, formateó con ruff; `make check` en verde (47 pruebas) | ver git log |
 | T02 | 2026-12-11 | F-01 Datos sintéticos | Gemini/Neon/medio | Completada y en revisión: 50 apps, 14 incidentes JSON, 14 logs (secretos inventados en 14/14, inyección en INC-107, Bearer en INC-111), 9 runbooks, 48 filas de historial, `esperados.csv`, `datos/README.md` y 7 pruebas en `pruebas/test_datos.py` (54 pruebas en verde) | ver git log |
 | ORQ-02 | 2026-12-11 | Integración de F-01 | Claude/Sonnet/medio | Integrada: sin secretos reales, IPs públicas ni correos reales; cambió `logs/` por `/logs/` en `.gitignore`; `make check` en verde (54 pruebas) | ver git log |
+| T03 | 2026-12-11 | F-02 Estado en SQLite | Claude/Sonnet/alto | Completada y en revisión: `app/db.py` con las 19 funciones del contrato, `app/esquema.sql` (7 tablas + `runbooks_fts`), `scripts/cargar_datos.py` y `make datos` (50 apps, 14 incidentes `Nuevo`, 48 historial, 14 secciones de runbook); 125 pruebas nuevas en `pruebas/test_db.py` (179 en total, `make check` en verde); cobertura de db.py 99.7 % | ver git log |
 
 ## Pendientes para el orquestador
 
-- Ninguno abierto. Resueltos en ORQ-02: `.gitignore` usa `/logs/`, así `datos/logs/` se versiona sin `-f`. Resueltos en ORQ-01: `requirements.txt` creado con versiones fijas; `salidas/.gitkeep` no se versiona (la carpeta está ignorada y el código la crea al escribir).
+- F-02 editó `Makefile` (solo el objetivo `datos`, que ahora corre `scripts/cargar_datos.py`): la spec exige `make datos` pero el Makefile no está en su lista de archivos. Confirmar o aceptar.
+- F-02: el orden de la cola es por id (`siguiente_nuevo` y `listar_incidentes`), no por `creado_en`, porque por fecha INC-106 saldría primero y el recorrido del video empieza en INC-101. Confirmar.
+- F-02: `kpis` devuelve `por_estado` (los 9 estados, con 0), `total`, `bandeja_humana` (Diagnosticado + Requiere humano) y `requieren_humano`. Si el tablero (F-09) necesita otras claves, el orquestador decide.
+- Ninguno más abierto. Resueltos en ORQ-02: `.gitignore` usa `/logs/`, así `datos/logs/` se versiona sin `-f`. Resueltos en ORQ-01: `requirements.txt` creado con versiones fijas; `salidas/.gitkeep` no se versiona (la carpeta está ignorada y el código la crea al escribir).
 
 ## Notas para el siguiente turno
 
+- F-02 (para F-05, F-06, F-08, F-09): abre con `db.conectar()` y una conexión por hilo (no usa `check_same_thread=False`); `conectar` no crea tablas: `make datos` o `db.cargar_semilla` las crean. Llama `db.recuperar_en_analisis(con)` al arrancar cada modo (también cierra como `Error` las ejecuciones que quedaron abiertas).
+- Tomar un incidente: `siguiente_nuevo` y luego `cambiar_estado(..., EN_ANALISIS, ...)`; si otro proceso lo tomó, lanza `TransicionInvalida`. `cambiar_estado` rechaza En análisis -> Nuevo (solo lo hace `recuperar_en_analisis`) y llama `auditoria.registrar("transicion", incidente_id, desde, hacia, actor, nota)` después de confirmar; un fallo de auditoría no deshace la transición.
+- `guardar_dictamen` y `registrar_revision` no cambian el estado: quien llama (agente o tablero) hace también `cambiar_estado`; los valores de `Decision` coinciden con los de `Estado`.
+- `buscar_runbooks` devuelve `{runbook, app, titulo, fragmento, puntaje}` (una fila por sección `##` del runbook, fragmento de hasta 1,500 caracteres, consulta con OR entre palabras). `obtener_app` acepta id, nombre o el nombre como lo escribió quien reporta ("portal de rh", "sistema de inventario"). `historial_app` acepta lo mismo y devuelve `{incidente_id, app, resumen, solucion, fecha}`.
+- `cerrar_ejecucion` pone `fin` ahora si no se da; solo acepta los campos de `ejecuciones` (si no, `ValueError`). `registrar_paso` recorta `resumen_resultado` a 500 caracteres.
+- `cargar_semilla` no pisa el estado de incidentes ya cargados; para empezar de cero: `python scripts/cargar_datos.py --reiniciar`. La tabla `historial` lleva `incidente_id` (referencia del caso histórico, no llave foránea) y `dictamenes` lleva `accion_bloqueada` (el SDD no la lista, pero hace falta para reconstruir el `Dictamen`).
+- No hay `pytest-cov` ni `coverage` en `.venv`; la cobertura se midió con `sys.monitoring` (script temporal, no versionado).
 - F-02 implementa `app/db.py`, incluida `cargar_semilla` desde `datos/` (ver `datos/README.md`).
 - `datos/apps.csv`: `id,nombre,dueno,stack,criticidad,runbook` (50 filas; solo 9 con runbook, las otras 41 vacío).
 - `datos/incidentes/INC-1xx.json` coinciden con `app.esquemas.Incidente` (estado `Nuevo`); `ruta_log` es relativa a `datos/logs/`.
