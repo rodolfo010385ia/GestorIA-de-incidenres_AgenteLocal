@@ -10,7 +10,7 @@
 | Depende de | Compuerta B |
 | Skills | `skills/sqlite-estado` |
 | Rúbrica y requisitos | Sección 3 (mecanismos); RF-06, RF-07, RF-08, RF-17 |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 

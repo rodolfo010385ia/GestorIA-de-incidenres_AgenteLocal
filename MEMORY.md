@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T11 |
-| Feature | F-08 Modos de ejecución |
-| Agente | OpenAI/Sol/medio (alterno: Claude/Sonnet/medio) |
-| Estado | esperando orquestador |
+| Turno | T12 |
+| Feature | F-09 Tablero Streamlit |
+| Agente | Gemini/Hidrogen/alto (alterno: Claude/Sonnet/alto) |
+| Estado | listo para iniciar |
 | Rama | main |
 | Último tag | compuerta-b |
 
@@ -46,7 +46,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-06 Núcleo del agente | OpenAI/Astra/alto | integrada |
 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | integrada |
 | Compuerta B | Claude/Opus/alto | integrada |
-| F-08 Modos de ejecución | OpenAI/Sol/medio | en revisión |
+| F-08 Modos de ejecución | OpenAI/Sol/medio | integrada |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | pendiente |
 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | pendiente |
 | Compuerta C | Claude/Opus/alto | pendiente |
@@ -81,6 +81,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-08 | 2026-12-12 | Integración de F-07 | Claude/Opus/alto | Integrada: diff solo en archivos de la spec; sin secretos ni red (`metricas` usa el CLI local de Docker con `timeout=1.0`). Actualizó las 2 pruebas que asumían el stub (`test_db.py`, `test_herramientas.py`) y agregó en `conftest.py` un fixture que manda la auditoría de cada prueba a `tmp_path` (antes `make check` escribía 771 líneas en `logs/audit.jsonl` del repositorio). `make check` en verde (442 pruebas) | ver git log |
 | T10 | 2026-12-12 | Compuerta B | Claude/Opus/alto | Pasó: INC-101 con el 4B real da Portal RH, línea 62, Alta, `Requiere humano` (severidad) con Wi-Fi encendido (56,3 s y 51,7 s) y apagado (65,7 s, `curl` a internet falla, OVMS solo en `127.0.0.1:8000`). 14 incidentes: app 14/14, severidad 14/14, JSON 14/14, línea 12/14, revisión humana 13/14; p50 62,9 s. Corrigió `metricas.instantanea` (OVMS siempre `None`). 8 hallazgos (ver "Hallazgos de la Compuerta B"). `make check` en verde (443 pruebas). Tag `compuerta-b`; abre T11 (F-08) | ver git log |
 | T11 | 2026-12-12 | F-08 Modos de ejecución | OpenAI/Sol/medio | En revisión. Implementados paso, lote por intervalo y piloto con pausa entre incidentes. Recuperación única al inicio y exclusión por base. 11 pruebas nuevas con `ClienteFalso`. `make check` en verde (454 aprobadas, 3 de OVMS deseleccionadas). | 37467a1 y cierre en git log |
+| ORQ-09 | 2026-12-12 | Integración de F-08 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin red ni secretos; `make check` en verde (454 pruebas). En vivo con el 4B: se pausó el piloto durante la inferencia de INC-101 (se confirmó el caso), el intervalo lanzado a la vez esperó y tomó INC-102, INC-103 siguió en `Nuevo`, sin ejecuciones abiertas | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -120,7 +121,8 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 
 ## Pendientes para el orquestador
 
-- F-08: sin cambios pendientes en contratos, decisiones ni dependencias. La cadencia de intervalos y los controles del tablero corresponden a F-09.
+- Resuelto en ORQ-09: F-08 no pidió cambios de contrato, decisiones ni dependencias.
+- Para ORQ-10: conectar `make tablero` a `scripts/iniciar_tablero.sh` cuando F-09 lo cree.
 
 - Resuelto en ORQ-08: las 2 pruebas que asumían `auditoria.registrar` como stub ya prueban la auditoría real; `test_log_con_inyeccion` reemplaza `registrar` por un no-op porque la auditoría lee `.env` (configuración) y escribe `logs/audit.jsonl`, que no son lecturas de herramientas.
 - Resuelto en ORQ-07: sin dictamen, el motivo queda en `nota` del evento `transicion`; F-07 debe guardarlo y devolverlo en `leer` para que el tablero distinga `json_invalido` de `error`.
@@ -131,8 +133,13 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 
 ## Notas para el siguiente turno
 
-- F-08 → F-09: las tres funciones de `app/modos.py` son síncronas. Abre una conexión SQLite por hilo. Programa una llamada a `un_intervalo` cada `politicas.intervalo_s` y espera a que termine antes de programar otro lote si tarda más de N segundos. Usa `threading.Event.set()` para pausar `piloto` y espera a que devuelva los IDs procesados antes de iniciar otro modo.
-- F-08: `estado.db-modos.lock` serializa los modos durante toda la llamada y ya queda excluido por `estado.db-*`. La exclusión deja a otros lectores de SQLite consultar la cola durante la inferencia. Usa los modos para ejecutar el triage del tablero. Si un script llama directamente a `run_incidente`, ejecútalo sobre una base separada o con el tablero detenido.
+- F-09: las funciones de `app/modos.py` bloquean de 50 a 100 s por incidente y esperan un candado si otro modo corre. Ejecútalas en un hilo aparte (con su propia conexión SQLite), nunca dentro del script o de un `st.fragment`; los fragmentos solo leen el estado.
+- F-09: guarda el hilo y su `threading.Event` en `st.cache_resource` (no solo en `session_state`) para que un rerun u otra pestaña no lance un segundo modo. No programes un lote si el anterior sigue corriendo: las llamadas se encolan.
+- F-09: Pausa es `detener.set()`; el incidente en curso termina antes. Muéstralo en pantalla ("pausando") y usa un `Event` nuevo al reanudar.
+- F-09: `metricas.instantanea()` tarda ~1 s y la primera llamada puede dar `ovms: None`; si refrescar cada 1 s (tarea de la spec) traba la pantalla, usa 3 a 5 s y anótalo como diferencia aceptada.
+- F-09: `make tablero` todavía no ejecuta `scripts/iniciar_tablero.sh` (`Makefile` no está en tu lista); lo conecta el orquestador al integrar. Prueba con el script.
+
+Notas acumuladas de turnos anteriores:
 
 - G-B (para F-08): un incidente tarda ~50 a 100 s con el 4B (p50 62,9 s). Los modos por intervalos y piloto deben tolerar que un incidente dure más que `intervalo_s`: no lances el siguiente mientras uno está en curso y pausa solo entre incidentes.
 - G-B (para F-08): `run_incidente` ya hace `cambiar_estado(..., EN_ANALISIS)` y deja el caso en `Diagnosticado`, `Requiere humano` o `Error`; si OVMS no responde, `ClienteLLM` tarda hasta `timeout_s` (120 s por omisión) antes de dar `Error`.
@@ -191,7 +198,7 @@ Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 
 ## Por verificar en la Mac
 
-- F-08/F-09: con OVMS 4B local y el tablero, pausa durante una inferencia y verifica que se confirme el caso activo, que el siguiente siga en `Nuevo` y que no queden ejecuciones abiertas. Usa un intervalo N menor que la duración de una inferencia y comprueba que los lotes no se solapen.
+- F-09: repetir desde el tablero la pausa durante una inferencia y un intervalo N menor que la duración del incidente (sin el tablero ya se comprobó en ORQ-09).
 
 - G-B (HB-06): RAM disponible ≥ 16 GB durante la demo con los contenedores de Supabase detenidos (con ellos el mínimo fue 11,78 GB). Actualizar `HARDWARE_PLAN.md` > Memoria y latencia con las cifras de HB-05 y HB-06 (F-10).
 

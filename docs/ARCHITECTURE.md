@@ -342,6 +342,8 @@ def un_intervalo(con, cliente, politicas) -> list[str]          # procesa hasta 
 def piloto(con, cliente, politicas, detener: threading.Event) -> list[str]  # hasta vaciar o pausar
 ```
 
+- Las tres son síncronas y excluyentes: un candado de archivo junto a la base hace que la segunda llamada espere a la primera. El llamador las ejecuta fuera del hilo de la interfaz y no programa un lote mientras otro sigue en curso.
+
 ## Memoria estimada
 
 | Pieza | RAM aproximada |
