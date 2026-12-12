@@ -10,7 +10,7 @@
 | Depende de | F-00 a F-05 |
 | Skills | `skills/orquestador-turno`, `skills/seguridad-local`, `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Control de calidad |
-| Estado | pendiente |
+| Estado | en curso |
 
 ## Objetivo
 
