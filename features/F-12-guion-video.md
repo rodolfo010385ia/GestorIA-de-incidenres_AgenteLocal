@@ -10,7 +10,7 @@
 | Depende de | F-11 |
 | Skills | `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Las 5 secciones del video (5 a 8 minutos) |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
@@ -33,7 +33,7 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 
 - [x] Leer el guion en voz alta dura entre 5 y 8 minutos. (993 palabras, 7:06 a 140 ppm; video planeado en 7:30)
 - [x] Cada punto de "Excelente" de la rúbrica aparece en el guion o en la lista de evidencias. (tabla de trazabilidad en `docs/EVIDENCIAS.md` > 2)
-- [ ] `make check` en verde. (T16: ruff en verde y 470/471 pruebas; falla `test_connect_directo_a_ip_bloqueado[2606:4700::1111]` porque el contenedor de Claude Duet no tiene IPv6. Se repite en la Mac; el turno solo cambió `docs/`)
+- [x] `make check` en verde. (ORQ-13: 471 en la Mac. T16: ruff en verde y 470/471 pruebas; falla `test_connect_directo_a_ip_bloqueado[2606:4700::1111]` porque el contenedor de Claude Duet no tiene IPv6. Se repite en la Mac; el turno solo cambió `docs/`)
 - [x] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
 
 ## Referencias

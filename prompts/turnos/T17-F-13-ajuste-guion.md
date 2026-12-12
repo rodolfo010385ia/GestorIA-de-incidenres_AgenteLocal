@@ -25,7 +25,7 @@ Dejar el guion final del video, que coincida con la app real (pantallas, comando
 Terminas cuando se cumplen todos los criterios de aceptación de tu spec:
 
 - Ningún `[MEDIR]` ni `[AJUSTAR]` sin explicar de dónde sale la cifra.
-- Total entre 5 y 8 minutos, 5 secciones en el orden de la rúbrica, escenas 7 a 12 en 3:00 en una toma continua.
+- Total entre 5 y 8 minutos, 5 secciones en el orden de la rúbrica, escenas 7 a 13 en 3:30 o menos en una toma continua.
 - Cada comando de la línea de tiempo existe en el repositorio o es del sistema.
 - El Claude Doc y `docs/GUION_VIDEO.md` dicen lo mismo.
 - `make check` en verde.
@@ -34,7 +34,7 @@ Terminas cuando se cumplen todos los criterios de aceptación de tu spec:
 
 Proyecto: agente local que hace el triage de incidentes de soporte de unas 50 apps web, con Qwen3-4B INT4 en OVMS (Docker, CPU, `127.0.0.1:8000`), estado en SQLite y tablero en Streamlit (`127.0.0.1:8501`). Es el proyecto de la Unidad 5 (Agentic AI) y se califica con una rúbrica de 5 secciones. Todos los datos son sintéticos.
 
-El desarrollo está terminado (T01 a T16). El guion de trabajo es el Claude Doc del canal `video-entregable-5`: 17 escenas, unos 7:45, toma continua de las escenas 7 a 12 en 3:00, con cifras pendientes marcadas `[MEDIR]` y `[AJUSTAR]`. F-12 dejó su versión en `docs/GUION_VIDEO.md` y la lista de evidencias en `docs/EVIDENCIAS.md`. Ante cualquier diferencia entre el guion y el repositorio, manda lo que hace la app real.
+El desarrollo está terminado (T01 a T16). El guion de trabajo es el Claude Doc del canal `video-entregable-5`: 17 escenas, unos 7:45, con cifras pendientes marcadas `[MEDIR]` y `[AJUSTAR]`. F-12 dejó su versión en `docs/GUION_VIDEO.md` y la lista de evidencias en `docs/EVIDENCIAS.md`. La toma continua va de la escena 7 a la 13 (hasta 3:30): las dos corridas de INC-101 no caben en los 3:00 del guion de trabajo. Ante cualquier diferencia entre el guion y el repositorio, manda lo que hace la app real.
 
 El turno siguiente (T18) escribe un script que graba la toma solo, a partir de tu sección "Línea de tiempo de la toma", y pega la narración con tu sección "Narración por escena". Escríbelas para que se puedan pasar a una lista sin adivinar: segundo de inicio, comando literal o botón exacto del tablero, y el texto que se dice.
 

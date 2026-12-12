@@ -26,7 +26,7 @@ Momentos de captura:
 - [ ] **Hipótesis 1.7B contra 4B y si se cumplió**: 6/14 contra 14/14 apps, 2,90 contra 1,78 tokens/s · escena 4 · `docs/RESULTADOS.md` > Benchmark de los dos modelos · aparte
 - [ ] **Comando de conversión** `optimum-cli export openvino ... --weight-format int4 --sym --group-size 128 --ratio 1.0` · escena 5 · `HARDWARE_PLAN.md` > Modelos y conversión, `scripts/convertir_modelo.sh` · aparte
 - [ ] **Tamaño antes y después**: 7,52 GiB a 2,13 GiB (4B) · escena 5 · `HARDWARE_PLAN.md` · aparte
-- [ ] **Qué se perdió al comprimir**: velocidad y 12/14 líneas exactas; el modelo sin comprimir no se midió en la Mac (se dice) · escena 5 · `docs/RESULTADOS.md`, `RISKS.md` > Aprendizaje 1 · aparte
+- [ ] **Qué se perdió al comprimir**: no medido (el modelo sin comprimir no se corrió en la Mac; se dice). Ya en INT4, 12/14 líneas exactas · escena 5 · `docs/RESULTADOS.md`, `RISKS.md` > Aprendizaje 1 · aparte
 - [ ] **`HARDWARE_PLAN.md` con memoria y opción fuera de la Mac**: estimación de ~4,5 GB, caché KV de 576 MiB, OVMS a 3,27 GiB, servidor interno con Xeon · escena 6 · `HARDWARE_PLAN.md` > Memoria y latencia y > Alternativa de infraestructura · aparte · `docs/capturas/06-hardware-plan.png`
 
 ### Sección 3 · Demo en una toma (25 puntos)
@@ -101,7 +101,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 | 5 | Política como configuración (bloqueada y ajustable) | 15 | `politicas/*.yaml` |
 | 5 | `SOVEREIGNTY.md` con decisión de liberación | 16 | Decisión y evidencia |
 | 5 | 2 aprendizajes y 1 limitación | 17 | `RISKS.md` > Cierre |
-| Video | 5 a 8 minutos, en orden | Todas | 7:30 planeado; lectura de 7:06 |
+| Video | 5 a 8 minutos, en orden | Todas | 7:30 planeado; lectura de 7:12 |
 
 ## 3. Preparación antes de grabar
 

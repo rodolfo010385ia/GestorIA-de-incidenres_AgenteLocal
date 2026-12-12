@@ -36,7 +36,7 @@ Terminas cuando se cumplen todos los criterios de aceptación de tu spec:
 
 Proyecto: agente local que hace el triage de incidentes de soporte de unas 50 apps web, con Qwen3-4B INT4 en OVMS (Docker, CPU, `127.0.0.1:8000`), estado en SQLite y tablero en Streamlit (`127.0.0.1:8501`). Es el proyecto de la Unidad 5 (Agentic AI) y se califica con una rúbrica de 5 secciones. Todos los datos son sintéticos.
 
-El guion final está en `docs/GUION_VIDEO.md` (T17). Su sección "Línea de tiempo de la toma" trae cada acción de las escenas 7 a 12 con su segundo, y "Narración por escena" el texto de cada escena. Pásala tal cual a `video/acciones.yaml`; si algo no cuadra con la app, no lo inventes: anótalo en Pendientes para el orquestador.
+El guion final está en `docs/GUION_VIDEO.md` (T17). Su sección "Línea de tiempo de la toma" trae cada acción de las escenas 7 a 13 con su segundo, y "Narración por escena" el texto de cada escena. Pásala tal cual a `video/acciones.yaml`; si algo no cuadra con la app, no lo inventes: anótalo en Pendientes para el orquestador.
 
 La Mac es una MacBook Pro 16" 2019 Intel i9 con 32 GB y macOS. QuickTime graba la pantalla; tu script no graba, solo actúa después de la cuenta regresiva. La narración puede ser la voz de Rodolfo o sintética (aún lo consulta con su profesor), así que `montar.py` solo recibe archivos de audio por escena; documenta en `video/README.md` cómo grabarlos y la opción local con `say` de macOS.
 

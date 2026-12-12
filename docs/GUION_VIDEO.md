@@ -15,7 +15,7 @@ Versión de F-12 (turno T16, 12 de diciembre de 2026). Parte del guion de trabaj
 
 - Quedan 30 segundos de margen antes del minuto 8. Lo que pase del minuto 8 no se califica.
 - La toma continua va de la escena 7 a la 13 (2:30 a 6:00, hasta 3:30). Las secciones 1, 2 y 5 se graban aparte y se editan.
-- Narración: 993 palabras. A 140 palabras por minuto, leerla en voz alta toma 7:06 (ver "Duración de la lectura" al final).
+- Narración: 1009 palabras. A 140 palabras por minuto, leerla en voz alta toma 7:12 (ver "Duración de la lectura" al final).
 - En Mac, el Monitor de Actividad hace el papel del Administrador de tareas y `lsof` el de `netstat -ano`. Se dice una vez en voz alta.
 
 ## Reglas para leer y grabar
@@ -61,7 +61,7 @@ Versión de F-12 (turno T16, 12 de diciembre de 2026). Parte del guion de trabaj
 
 **Narración:**
 
-> Antes, alguien de guardia abría el log, buscaba la app y el runbook y escribía el diagnóstico a mano. Ahora sigo INC-101: presiono Siguiente, el agente lee el incidente y el log redactado, consulta al modelo en OVMS por 127.0.0.1, guarda dictamen y auditoría, y el caso llega a mi bandeja. Nada cruza a internet.
+> Antes, alguien de guardia abría el log, buscaba la app y el runbook y escribía el diagnóstico a mano. Ahora sigo INC-101: presiono Siguiente, el agente lee el incidente y el log redactado, consulta al modelo en OVMS por 127.0.0.1, guarda dictamen y auditoría, y el caso llega a mi bandeja. Ningún paso de ese recorrido necesita internet.
 
 **Criterio:** 2 · sistema actual y propuesto, y una solicitud recorrida por el diagrama.
 
@@ -81,7 +81,7 @@ Versión de F-12 (turno T16, 12 de diciembre de 2026). Parte del guion de trabaj
 
 **Narración:**
 
-> Lo convertí con optimum-cli y NNCF a INT4 simétrico, grupos de 128, en un contenedor Linux: OpenVINO 2026 no tiene paquetes para Mac Intel. Pasó de 7,5 a 2,1 gigas. Lo que perdí, medido en la tarea: velocidad y dos de catorce líneas no exactas. No medí el modelo sin comprimir en esta Mac.
+> Lo convertí con optimum-cli y NNCF a INT4 simétrico, grupos de 128, en un contenedor Linux: OpenVINO 2026 no tiene paquetes para Mac Intel. Pasó de 7,5 a 2,1 gigas. No medí el modelo sin comprimir en esta Mac, así que no sé cuánto se perdió. Ya comprimido, acierta la línea exacta en 12 de 14 casos.
 
 **Criterio:** 2 · precisión y compresión, comando de conversión, tamaño antes y después, qué se perdió y cómo se comprobó (con la prueba no hecha dicha).
 
@@ -137,7 +137,7 @@ En cuanto existe el enlace `modelos`, pestaña 2: `make ovms` (no depende de `.v
 
 **Narración:**
 
-> Elijo el modo por pasos y presiono Siguiente sobre INC-101: error 502 al entrar al Portal RH. Primero el agente lee el incidente, porque necesita la app reportada y la severidad. Luego revisa el log; los correos, IPs y tokens ya llegan redactados. Fíjense en el monitor: la CPU sube en la máquina virtual de Docker, donde corre OVMS. El agente tiene cinco herramientas, todas de lectura salvo proponer; aquí el modelo no necesitó buscar en runbooks ni historial. Encontró la línea 62: el certificado TLS del servicio de autenticación expiró. Con eso propone sus pasos [LEER EN PANTALLA: primera acción del dictamen], con severidad Alta y su confianza. Tiempo al primer token [LEER EN PANTALLA], tokens por segundo [LEER EN PANTALLA] y latencia total [LEER EN PANTALLA].
+> Elijo el modo por pasos y presiono Siguiente sobre INC-101: error 502 al entrar al Portal RH. Primero el programa, no el modelo, lee el incidente y su log, porque sin ellos no hay diagnóstico; los correos, IPs y tokens ya llegan redactados. Después el modelo decide si pide otra herramienta o propone. Fíjense en el monitor: la CPU sube en la máquina virtual de Docker, donde corre OVMS. El agente tiene cinco herramientas, todas de lectura salvo proponer; aquí el modelo no necesitó buscar en runbooks ni historial. Encontró la línea 62: el certificado TLS del servicio de autenticación expiró. Con eso propone sus pasos [LEER EN PANTALLA: primera acción del dictamen], con severidad Alta y su confianza. Tiempo al primer token [LEER EN PANTALLA], tokens por segundo [LEER EN PANTALLA] y latencia total [LEER EN PANTALLA].
 
 **Criterio:** 3 · tarea principal con el modelo local, uso del dispositivo declarado, latencia en pantalla y qué decide el agente en cada paso.
 
@@ -273,11 +273,11 @@ Conteo de palabras de la narración (los bloques citados, con cada [LEER EN PANT
 | Sección | Palabras | Lectura a 140 ppm | Tiempo asignado |
 | --- | ---: | ---: | ---: |
 | 1 | 138 | 0:59 | 1:00 |
-| 2 | 211 | 1:30 | 1:30 |
-| 3 | 244 | 1:45 | 2:00 |
+| 2 | 217 | 1:33 | 1:30 |
+| 3 | 254 | 1:49 | 2:00 |
 | 4 | 191 | 1:22 | 1:30 |
 | 5 | 209 | 1:30 | 1:30 |
-| **Total** | **993** | **7:06** | **7:30** |
+| **Total** | **1009** | **7:12** | **7:30** |
 
 La lectura queda entre 5 y 8 minutos. En las escenas 9 y 13 la narración cubre la espera real del modelo, así que el tiempo de la escena manda sobre la lectura.
 
