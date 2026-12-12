@@ -289,3 +289,16 @@ def test_mensajes_de_los_14_casos_sin_secretos(base) -> None:
         for envio in cliente.llamadas:
             for mensaje in envio["mensajes"]:
                 assert DETECTOR.search(mensaje["content"]) is None, inc.id
+
+
+def test_audita_el_dictamen_sin_texto_libre(base, monkeypatch) -> None:
+    eventos = []
+    monkeypatch.setattr(
+        "app.auditoria.registrar", lambda evento, **datos: eventos.append((evento, datos))
+    )
+    cliente = ClienteFalso([respuesta(propuesta())])
+    run_incidente(base, "INC-102", cliente, cargar_politicas())
+    [datos] = [datos for evento, datos in eventos if evento == "dictamen"]
+    assert datos["incidente_id"] == "INC-102" and datos["ejecucion_id"]
+    assert datos["requiere_humano"] is False
+    assert "causa" not in datos and "acciones" not in datos

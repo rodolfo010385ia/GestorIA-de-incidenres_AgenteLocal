@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
 
-from app import db, herramientas
+from app import auditoria, db, herramientas
 from app.esquemas import Dictamen, Ejecucion, Estado, Incidente, Modo, ResultadoRevision
 from app.llm import ClienteLLM
 from app.politicas import Politicas
@@ -245,6 +245,29 @@ def _finalizar(
                 json_valido=d is not None,
             )
         db.cambiar_estado(con, ej.incidente_id, estado, "agente", revision.motivo or "")
+    if d is not None:
+        _auditar_dictamen(ej, d, revision)
+
+
+def _auditar_dictamen(ej: Ejecucion, d: Dictamen, revision: ResultadoRevision) -> None:
+    """Deja el evento `dictamen` sin texto libre; un fallo de auditoría no deshace el triage."""
+    try:
+        auditoria.registrar(
+            "dictamen",
+            incidente_id=ej.incidente_id,
+            ejecucion_id=ej.id,
+            modelo=ej.modelo,
+            severidad=d.severidad,
+            confianza=d.confianza,
+            linea_log=d.linea_log,
+            accion_bloqueada=d.accion_bloqueada,
+            requiere_humano=revision.requiere_humano,
+            motivo=revision.motivo,
+        )
+    except NotImplementedError:  # F-07 aún no existe
+        pass
+    except Exception:
+        _log.warning("No se pudo auditar el dictamen", exc_info=True)
 
 
 def run_incidente(
