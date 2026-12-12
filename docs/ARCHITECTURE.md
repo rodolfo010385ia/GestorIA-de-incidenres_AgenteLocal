@@ -144,7 +144,7 @@ class Dictamen(BaseModel):
 
 class ResultadoRevision(BaseModel):
     requiere_humano: bool
-    motivo: str | None = None     # "confianza", "severidad", "accion_bloqueada", "json_invalido", "cita_invalida"
+    motivo: str | None = None     # "json_invalido", "severidad", "accion_bloqueada", "cita_invalida", "confianza", "error"
 
 class Paso(BaseModel):
     ejecucion_id: int
@@ -295,6 +295,29 @@ def revisar(d: Dictamen | None, inc: Incidente, politicas: Politicas,
 ```
 
 Reglas de `revisar` (cualquiera manda a `Requiere humano`): `d` es `None` (JSON inválido tras un reintento), `confianza < umbral_confianza`, `severidad` en `severidades_a_humano`, `accion_bloqueada`, o `linea_log` que no está en `lineas_log`.
+
+Precisiones de la Compuerta A (T07), sin cambiar firmas:
+
+- **`motivo`**: si aplican varias reglas, va la primera de este orden: `json_invalido`, `severidad`, `accion_bloqueada`, `cita_invalida`, `confianza` (así INC-101, de severidad Alta, da `severidad` como pide F-06 aunque también traiga una acción bloqueada; la marca `accion_bloqueada` sigue en el dictamen para el tablero). Sin ninguna, `requiere_humano=False` y `motivo=None`. `linea_log=None` no es cita inválida.
+- **`lineas_log`**: los números de línea que el modelo realmente vio (los que el agente le mandó), no todo el archivo.
+- **Responsabilidades de `run_incidente`**, en orden: `cambiar_estado(Nuevo → En análisis, actor="agente")` (si lanza `TransicionInvalida`, se propaga: otro proceso lo tomó); `abrir_ejecucion` con `modelo=cliente.modelo` (también existe en `ClienteFalso`); bucle de herramientas con `herramientas.ejecutar` (ya registra y audita cada `Paso`: no lo repitas), solo con los `ESQUEMAS` cuyo nombre esté en `politicas.herramientas`, `temperatura=0` y `json.loads` de los argumentos; `max_pasos` cuenta llamadas a herramientas (cada `Paso`), no llamadas al modelo; al recibir `proponer_accion`, fija `incidente = incidente_id` antes de validar; `revisar` → `guardar_dictamen` → `cambiar_estado(Diagnosticado | Requiere humano)` → `cerrar_ejecucion` con `estado`, `ttft_ms` (de la primera llamada), `tokens_generados` (suma), `tokens_por_s`, `latencia_ms` (total) y `json_valido`.
+- **Fallas**: si el modelo propuso un dictamen pero sigue inválido tras el reintento, `d=None` y `motivo="json_invalido"` (`Requiere humano`). Si se agotan los pasos sin llamar a `proponer_accion`, o falla el modelo o la base (OVMS caído, timeout, contexto excedido), el incidente pasa a `Error`, la ejecución se cierra con `estado=Error` y se devuelve `(None, ResultadoRevision(requiere_humano=True, motivo="error"))`.
+
+#### Presupuesto de contexto (medido en la Mac, T07, 2026-12-12)
+
+`max_model_len=4096` cuenta prompt y respuesta juntos. Medido con OVMS 2026.5.0 y Qwen3-4B INT4 (`usage.prompt_tokens`):
+
+| Pieza | Tokens |
+| --- | --- |
+| `ESQUEMAS` (las 5 herramientas) | ~800 |
+| Log completo de INC-101 tal como lo da `revisar_logs` (JSON, 98 líneas) | 6,792 (texto plano `n: texto`: 6,040) |
+| Logs completos de INC-102, INC-107 e INC-110 | 6,695, 4,787 y 4,785 |
+
+**Ningún log cabe entero.** Los logs gastan ~2 caracteres por token: las IPs redactadas (`[REDACTADO:ipv4]`) son caras. Además, el prellenado en CPU va a unos 45 tokens/s (~22 s de primer token con ~1,000 tokens de prompt) y un prompt de ~4,000 tokens tumbó el contenedor de OVMS (VM de Docker con 8 GB compartida con otros contenedores). Reglas para F-06:
+
+1. Nunca metas el resultado crudo de `revisar_logs` en los mensajes. Mándale al modelo texto plano `n: texto` con las líneas `ERROR`, `WARN`, `FATAL`, `Exception` o `Caused by`, más una línea de contexto antes y después, hasta 2,000 caracteres por resultado. Recorta igual `buscar_kb` (fragmentos de 600 caracteres como máximo) y `consultar_historial`.
+2. El prompt completo (sistema, esquemas e historial) debe quedar en 3,000 tokens o menos y `max_tokens` en 512 o menos. Cuenta 1 token por cada 2 caracteres para estimar; si se pasa, acorta los resultados de herramientas más viejos.
+3. Recomendado para la latencia: ejecuta tú `leer_incidente` y `revisar_logs` con `herramientas.ejecutar` antes de la primera llamada al modelo (quedan como pasos 1 y 2, auditados) y entrégale ambos resultados ya compactados. Así el modelo gasta sus llamadas en `buscar_kb`, `consultar_historial` y `proponer_accion`, y cada vuelta cuesta un prellenado menos.
 
 ### `app/auditoria.py` y `app/metricas.py` (F-07)
 

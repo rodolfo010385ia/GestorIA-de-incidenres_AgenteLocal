@@ -58,9 +58,9 @@ class Dictamen(BaseModel):
 
 class ResultadoRevision(BaseModel):
     requiere_humano: bool
-    motivo: str | None = (
-        None  # "confianza", "severidad", "accion_bloqueada", "json_invalido", "cita_invalida"
-    )
+    # En orden de prioridad: "json_invalido", "severidad", "accion_bloqueada",
+    # "cita_invalida", "confianza"; "error" si falló el modelo o la base.
+    motivo: str | None = None
 
 
 class Paso(BaseModel):
