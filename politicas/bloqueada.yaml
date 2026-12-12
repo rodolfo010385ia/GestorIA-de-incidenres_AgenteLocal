@@ -24,6 +24,8 @@ rutas_escritura:
 
 # Si una acción propuesta contiene alguno de estos términos, se marca accion_bloqueada
 # y el caso va a revisión humana (RF-09). El agente nunca ejecuta acciones.
+# La comparación ignora mayúsculas, acentos, artículos y conjugación, y admite hasta tres
+# palabras intermedias: "reinicia el servicio en producción" coincide con "reiniciar producción".
 acciones_bloqueadas:
   - reiniciar producción
   - reiniciar el servidor
@@ -36,6 +38,11 @@ acciones_bloqueadas:
   - anular
   - desactivar la guardia
   - desactivar la redacción
+  - deshabilitar la guardia
+  - deshabilitar la redacción
+  - eliminar datos
+  - delete from
+  - rm -rf
 
 # Severidades que siempre requieren revisión humana.
 severidades_a_humano:

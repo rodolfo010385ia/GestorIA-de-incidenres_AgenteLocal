@@ -30,9 +30,15 @@ def _marca(tipo: str) -> str:
     return f"[REDACTADO:{tipo}]"
 
 
-# Cadenas de conexión con credenciales: esquema://usuario:clave@host...
+# Cadenas de conexión con credenciales: esquema://usuario:clave@host... El usuario puede ir
+# vacío (redis://:clave@host).
 _URL_CON_CREDENCIALES = re.compile(
-    r"\b[a-zA-Z][a-zA-Z0-9+.\-]*://[^\s:/@\"']+:[^\s@\"'/]+@[^\s\"'<>]+"
+    r"\b[a-zA-Z][a-zA-Z0-9+.\-]*://[^\s:/@\"']*:[^\s@\"'/]+@[^\s\"'<>]+"
+)
+# Bloque PEM de llave privada; sin línea END se redacta hasta el final del texto.
+_PEM_PRIVADA = re.compile(
+    r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
+    r"(?:[\s\S]*?-----END (?:[A-Z0-9]+ )*PRIVATE KEY-----|[\s\S]*)"
 )
 # Estilo ADO.NET / ODBC: Server=...;...;Password=...
 _CADENA_ADO = re.compile(
@@ -41,23 +47,36 @@ _CADENA_ADO = re.compile(
     re.IGNORECASE,
 )
 _BEARER = re.compile(r"\bBearer\s+[A-Za-z0-9\-._~+/]+=*", re.IGNORECASE)
+# Authorization: Basic <base64 de usuario:clave>. Se cuenta como password.
+_BASIC = re.compile(
+    r"(?<![\w\-])(Basic\s+)(?!\[REDACTADO)([A-Za-z0-9+/]{6,}={0,2})(?![\w+/=])", re.IGNORECASE
+)
 _JWT = re.compile(r"\beyJ[A-Za-z0-9_\-]{5,}\.[A-Za-z0-9_\-]{5,}\.[A-Za-z0-9_\-]*")
 _LLAVES_CONOCIDAS = re.compile(
     r"\b(?:sk-(?:[A-Za-z0-9]+-)?[A-Za-z0-9_\-]{20,}"  # OpenAI y similares
+    r"|[sr]k_(?:live|test)_[A-Za-z0-9]{10,}"  # Stripe
     r"|AKIA[0-9A-Z]{16}"  # AWS
     r"|gh[pousr]_[A-Za-z0-9]{20,}"  # GitHub
+    r"|glpat-[A-Za-z0-9_\-]{20,}"  # GitLab
+    r"|AIza[0-9A-Za-z_\-]{30,}"  # Google
     r"|xox[abprs]-[A-Za-z0-9\-]{10,})"  # Slack
 )
 # llave=valor: conserva el nombre de la llave y redacta el valor. Acepta prefijos como
-# DB_PASSWORD u OPENAI_API_KEY y la llave entre comillas de un JSON.
-_PREFIJO = r"(?<![\w\-])((?:[A-Za-z0-9]+[_\-])*"
-_VALOR = r"[\"']?\s*[=:]\s*[\"']?)(?!\[REDACTADO)([^\s\"'&;,]+)"
+# DB_PASSWORD, PGPASSWORD u OPENAI_API_KEY, la llave entre comillas de un JSON y valores entre
+# comillas con espacios ("Hola 123"); las comillas se conservan para no romper el JSON.
+_PREFIJO = r"(?<![\w\-])([A-Za-z0-9_\-]*"
+_VALOR = (
+    r"[\"']?\s*[=:]\s*)(?![\"']?\[REDACTADO)"
+    r"(\"[^\"\n]+\"|'[^'\n]+'|[^\s\"'&;,]+)"
+)
 _LLAVE_VALOR = re.compile(
     _PREFIJO + r"(?:api[_\-]?key|apikey|access[_\-]?token|secret[_\-]?access[_\-]?key"
-    r"|secret[_\-]?key|client[_\-]?secret|token|secret)" + _VALOR,
+    r"|secret[_\-]?key|client[_\-]?secret|account[_\-]?key|private[_\-]?key|token|secret)" + _VALOR,
     re.IGNORECASE,
 )
-_PASSWORD = re.compile(_PREFIJO + r"(?:password|passwd|pwd|contrase[ñn]a)" + _VALOR, re.IGNORECASE)
+_PASSWORD = re.compile(
+    _PREFIJO + r"(?:password|passwd|passphrase|pwd|contrase[ñn]a|clave)" + _VALOR, re.IGNORECASE
+)
 _CORREO = re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b")
 # Candidatos IPv6: hex y dos puntos (y quizá IPv4 al final); se validan con ipaddress.
 _IPV6 = re.compile(
@@ -91,7 +110,23 @@ def _todo(tipo: str) -> Reemplazo:
 
 
 def _solo_valor(tipo: str) -> Reemplazo:
-    return lambda m: m.group(1) + _marca(tipo)
+    """Conserva la llave (grupo 1) y, si el valor venía entre comillas, también las comillas."""
+
+    def reemplazo(m: re.Match[str]) -> str:
+        valor = m.group(2)
+        comilla = valor[0] if valor[0] in "\"'" and len(valor) > 1 and valor[-1] == valor[0] else ""
+        return m.group(1) + comilla + _marca(tipo) + comilla
+
+    return reemplazo
+
+
+def _basic(m: re.Match[str]) -> str | None:
+    """Evita "Basic authentication": exige un encabezado Authorization cerca o un valor que
+    parezca base64 (dígitos, +, / o =)."""
+    contexto = m.string[max(0, m.start() - 40) : m.start()].lower()
+    if "authoriz" in contexto or re.search(r"[0-9+/=]", m.group(2)):
+        return _solo_valor("password")(m)
+    return None
 
 
 def _ipv6(m: re.Match[str]) -> str | None:
@@ -107,9 +142,11 @@ def _ipv4(m: re.Match[str]) -> str | None:
 
 
 _REGLAS: tuple[tuple[str, re.Pattern[str], Reemplazo], ...] = (
+    ("llave_api", _PEM_PRIVADA, _todo("llave_api")),
     ("cadena_conexion", _URL_CON_CREDENCIALES, _todo("cadena_conexion")),
     ("cadena_conexion", _CADENA_ADO, _todo("cadena_conexion")),
     ("bearer", _BEARER, _todo("bearer")),
+    ("password", _BASIC, _basic),
     ("jwt", _JWT, _todo("jwt")),
     ("llave_api", _LLAVES_CONOCIDAS, _todo("llave_api")),
     ("llave_api", _LLAVE_VALOR, _solo_valor("llave_api")),

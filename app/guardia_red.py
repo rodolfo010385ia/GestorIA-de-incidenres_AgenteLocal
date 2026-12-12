@@ -87,6 +87,13 @@ def _sendto(self: socket.socket, datos: Any, *args: Any) -> int:
     return _ORIGINALES["sendto"](self, datos, *args)
 
 
+def _sendmsg(self: socket.socket, buffers: Any, *args: Any) -> int:
+    # sendmsg(buffers[, ancdata[, flags[, address]]]): la dirección es el cuarto argumento.
+    if len(args) >= 3 and args[2] is not None:
+        _verificar_direccion(self, args[2], "sendmsg")
+    return _ORIGINALES["sendmsg"](self, buffers, *args)
+
+
 def _create_connection(direccion: Any, *args: Any, **kwargs: Any) -> socket.socket:
     host, puerto = direccion[0], direccion[1]
     _verificar(host, puerto, "create_connection")
@@ -110,7 +117,12 @@ def _gethostbyname_ex(host: Any) -> tuple:
     return _ORIGINALES["gethostbyname_ex"](host)
 
 
-_METODOS = {"connect": _connect, "connect_ex": _connect_ex, "sendto": _sendto}
+_METODOS = {
+    "connect": _connect,
+    "connect_ex": _connect_ex,
+    "sendto": _sendto,
+    "sendmsg": _sendmsg,
+}
 _FUNCIONES = {
     "create_connection": _create_connection,
     "getaddrinfo": _getaddrinfo,

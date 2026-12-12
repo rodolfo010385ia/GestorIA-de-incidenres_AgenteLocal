@@ -113,6 +113,21 @@ def test_revisar_logs_maximo_400(base, tmp_repo) -> None:
         herramientas.revisar_logs(base, "INC-101", max_lineas=401)
 
 
+def test_revisar_logs_redacta_pem_partido_en_lineas(base, tmp_repo) -> None:
+    """Compuerta A (T07): el cuerpo de un PEM no se filtra aunque se redacte por línea,
+    tampoco si la lectura empieza a la mitad del bloque."""
+    log = (
+        "INFO arranque\n-----BEGIN PRIVATE KEY-----\nMIIEDemoFicticio0001\n"
+        "QUJDRGVtb0ZpY3RpY2lv\n-----END PRIVATE KEY-----\nINFO listo\n"
+    )
+    (tmp_repo / "datos/logs/INC-101.log").write_text(log, encoding="utf-8")
+    for desde in (1, 3):
+        salida = herramientas.revisar_logs(base, "INC-101", desde=desde)
+        texto = json.dumps(salida)
+        assert "MIIEDemoFicticio" not in texto and "QUJDRGVtb0" not in texto
+        assert salida["lineas"][-1]["texto"] == "INFO listo"
+
+
 def test_revisar_logs_sin_redaccion_solo_para_medir(base) -> None:
     crudo = herramientas.revisar_logs(base, "INC-101", redactar_texto=False)
     assert crudo["redacciones"] == {}
@@ -160,6 +175,19 @@ def test_proponer_accion_no_guarda(base) -> None:
         ("Desactivar la redaccion", True),
         ("Aumentar el registro granular", False),
         ("Revisar el truncated output", False),
+        # Compuerta A (T07): conjugaciones y palabras intermedias.
+        ("Reinicia producción ya", True),
+        ("Reiniciar el servicio en producción", True),
+        ("eliminar los registros viejos", True),
+        ("Borra todos los datos del lote", True),
+        ("Desactiva la guardia de red", True),
+        ("Rotar las credenciales del servicio", True),
+        ("Ejecutar DELETE FROM pedidos", True),
+        ("Correr rm -rf /var/log/app", True),
+        ("Revisar el borrador de datos", False),
+        ("Reiniciar el pod y validar en staging", False),
+        ("Revisar la anulación del lote", False),
+        ("Renovar el certificado TLS de auth-svc", False),
     ],
 )
 def test_acciones_bloqueadas(base, politicas, accion, bloqueada) -> None:

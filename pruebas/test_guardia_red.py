@@ -108,6 +108,15 @@ def test_udp_sendto_bloqueado(guardia: list) -> None:
             s.sendto(b"x", 0, ("8.8.8.8", 53))
 
 
+def test_udp_sendmsg_bloqueado(guardia: list) -> None:
+    """Compuerta A (T07): sendmsg con dirección también pasa por la guardia."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        with pytest.raises(SalidaBloqueada):
+            s.sendmsg([b"x"], [], 0, ("8.8.8.8", 53))
+        # A loopback sí sale (un datagrama UDP no necesita a nadie escuchando).
+        assert s.sendmsg([b"x"], [], 0, ("127.0.0.1", 9)) == 1
+
+
 def test_resolucion_local_permitida(guardia: list) -> None:
     """localhost resuelve y solo devuelve direcciones permitidas."""
     resultados = socket.getaddrinfo("localhost", 8000, proto=socket.IPPROTO_TCP)

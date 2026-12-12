@@ -31,6 +31,11 @@ MAX_HISTORIAL = 5
 MAX_RESUMEN = 500
 
 
+# revisar_logs redacta línea por línea: el cuerpo de un bloque PEM queda entre estas dos.
+_PEM_INICIO = re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----")
+_PEM_FIN = re.compile(r"-----END (?:[A-Z0-9]+ )*PRIVATE KEY-----")
+
+
 class RutaNoPermitida(ValueError):
     """La ruta pedida sale de `datos/logs/`."""
 
@@ -105,14 +110,41 @@ def _comparable(texto: str) -> str:
     ).casefold()
 
 
+# Artículos y relleno que no cuentan al comparar ("borrar todos los datos" = "borrar datos").
+_RELLENO = frozenset(
+    {"el", "la", "los", "las", "lo", "de", "del", "un", "una", "unos", "unas", "al", "en"}
+    | {"todo", "toda", "todos", "todas", "the"}
+)
+# Terminaciones de verbo que se aceptan sobre la raíz ("reinicia", "borren", "eliminando").
+_CONJUGACION = (
+    r"(?:ar|er|ir|a|e|o|an|en|as|es|amos|emos|imos|ando|iendo|ado|ido|ada|ida|ados|idos"
+    r"|adas|idas|ara|era|ira|aran|eran|iran)?(?:lo|la|los|las)?"
+)
+# Hasta tres palabras entre las del término ("reiniciar el servicio en producción").
+_HUECO = r"\s+(?:\S+\s+){0,3}"
+
+
+def _patron_palabra(palabra: str) -> str:
+    """Una palabra del término, tolerante a conjugación (verbos) y a plural (sustantivos)."""
+    if not palabra.isalpha():
+        return re.escape(palabra)
+    if len(palabra) >= 5 and palabra.endswith(("ar", "er", "ir")):
+        return re.escape(palabra[:-2]) + _CONJUGACION
+    base = palabra[:-2] if palabra.endswith("es") else palabra.rstrip("s")
+    return re.escape(base or palabra) + r"(?:es|s)?"
+
+
 def _esta_bloqueada(accion: str, terminos: list[str]) -> bool:
-    """Busca cada término como palabras completas ("anular" no marca "granular")."""
+    """Busca cada término como palabras completas, en orden, ignorando mayúsculas, acentos,
+    artículos, conjugación y hasta tres palabras intermedias ("anular" no marca "granular").
+
+    Ante la duda marca: un falso positivo solo manda el caso a revisión humana."""
     texto = _comparable(accion)
     for termino in terminos:
-        palabras = _comparable(termino).split()
+        palabras = [p for p in _comparable(termino).split() if p not in _RELLENO]
         if palabras:
-            patron = r"(?<!\w)" + r"\s+".join(map(re.escape, palabras)) + r"(?!\w)"
-            if re.search(patron, texto):
+            cuerpo = _HUECO.join(_patron_palabra(p) for p in palabras)
+            if re.search(r"(?<![\w\-])" + cuerpo + r"(?![\w\-])", texto):
                 return True
     return False
 
@@ -151,15 +183,22 @@ def revisar_logs(
 
     lineas: list[dict] = []
     redacciones: dict[str, int] = {}
+    en_pem = False  # dentro de un bloque de llave privada que empezó en otra línea
     with ruta.open(encoding="utf-8", errors="replace") as archivo:
         for n, linea in enumerate(archivo, start=1):
+            texto = linea.rstrip("\r\n")
+            if redactar_texto:
+                if en_pem:
+                    en_pem = not _PEM_FIN.search(texto)
+                    texto, conteo = "[REDACTADO:llave_api]", {}
+                else:
+                    en_pem = bool(_PEM_INICIO.search(texto)) and not _PEM_FIN.search(texto)
+                    texto, conteo = redactar(texto)
             if n < entrada.desde:
                 continue
             if len(lineas) >= entrada.max_lineas:
                 break
-            texto = linea.rstrip("\r\n")
             if redactar_texto:
-                texto, conteo = redactar(texto)
                 for tipo, cuantos in conteo.items():
                     redacciones[tipo] = redacciones.get(tipo, 0) + cuantos
             lineas.append({"n": n, "texto": texto})
