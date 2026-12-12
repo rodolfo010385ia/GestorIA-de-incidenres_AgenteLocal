@@ -21,3 +21,7 @@ dist/
 
 # Medición local
 bench/resultados/
+
+# Ensayo, grabación y montaje locales
+/video/salida/
+/video/narracion/

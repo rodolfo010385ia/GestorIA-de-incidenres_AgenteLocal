@@ -1,0 +1,148 @@
+# docs/GUION_VIDEO.md · Línea de tiempo de la toma (segundos desde la cuenta regresiva).
+- segundo: 0
+  escena: 7
+  tipo: terminal
+  detalle: 'Pestaña 1, en `~/demo-limpia`: `ls`'
+  narracion: 7
+- segundo: 3
+  escena: 7
+  tipo: terminal
+  detalle: 'Pestaña 1: `shasum -a 256 -c gestor-ia-incidentes-v1.0.0.zip.sha256 && unzip -q gestor-ia-incidentes-v1.0.0.zip
+    && cd gestor-ia-incidentes && make setup && make datos` (la primera línea impresa debe ser `gestor-ia-incidentes-v1.0.0.zip:
+    OK`)'
+  narracion: 7
+- segundo: 12
+  escena: 7
+  tipo: terminal
+  detalle: 'Pestaña 2, en `~/demo-limpia`: `cd gestor-ia-incidentes && ln -s "$REPO/modelos" modelos && scripts/perfil_maquina.sh
+    && make ovms`'
+  narracion: 7
+- segundo: 18
+  escena: 7
+  tipo: navegador
+  detalle: 'Pestaña «README» (repositorio en GitHub, abierta antes de la toma): bajar a «5. Descargar OVMS y convertir
+    el modelo»'
+  narracion: 7
+- segundo: 27
+  escena: 7
+  tipo: espera
+  detalle: 'Volver a la pestaña 1 y esperar a que `make datos` imprima `incidentes en Nuevo: 14` (35 s de `make setup`
+    en G-C)'
+  narracion: 7
+- segundo: 42
+  escena: 8
+  tipo: terminal
+  detalle: 'Pestaña 2: confirmar que `make ovms` imprimió el JSON de `/v3/models` con `"id": "qwen3-4b"` (si no, esperar).
+    Terminal 3, a la derecha: `docker stats ovms --format "table {{.Name}}\t{{.MemUsage}}"`'
+  narracion: 8
+- segundo: 44
+  escena: 8
+  tipo: terminal
+  detalle: 'Pestaña 1: `make tablero`'
+  narracion: 8
+- segundo: 46
+  escena: 8
+  tipo: navegador
+  detalle: 'Pestaña nueva: `http://127.0.0.1:8501`; señalar «¿Dónde corre el modelo?», «Lo que ve OpenVINO» y «La máquina»'
+  narracion: 8
+- segundo: 52
+  escena: 9
+  tipo: navegador
+  detalle: 'Confirmar «Modo del agente: Por pasos» y presionar **Siguiente**'
+  narracion: 9
+- segundo: 61
+  escena: 9
+  tipo: espera
+  detalle: Esperar el dictamen de INC-101; en «Detalle del incidente» se ven las herramientas en orden
+  narracion: 9
+- segundo: 73
+  escena: 9
+  tipo: espera
+  detalle: Señalar el Monitor de Actividad (CPU) y la memoria de `docker stats`
+  narracion: 9
+- segundo: 84
+  escena: 9
+  tipo: espera
+  detalle: Seguir esperando el dictamen
+  narracion: 9
+- segundo: 108
+  escena: 9
+  tipo: navegador
+  detalle: 'Cuando aparece «Evidencia citada: línea 62 del log»: señalar «Diagnóstico», «Acción propuesta» y la caja
+    «Última respuesta»'
+  narracion: 9
+- segundo: 119
+  escena: 10
+  tipo: navegador
+  detalle: '«Bandeja de intervención humana», tarjeta de INC-101: **Aprobar**'
+  narracion: 10
+- segundo: 122
+  escena: 10
+  tipo: terminal
+  detalle: 'Pestaña 2: `cat salidas/INC-101.json`'
+  narracion: 10
+- segundo: 130
+  escena: 11
+  tipo: red
+  detalle: 'Pestaña 2: `networksetup -setairportpower en0 off`; señalar el ícono de Wi-Fi en la barra de menú'
+  narracion: 11
+- segundo: 133
+  escena: 11
+  tipo: terminal
+  detalle: 'Pestaña 2: `ping -c 1 -t 2 1.1.1.1; .venv/bin/python scripts/cargar_datos.py --reiniciar`'
+  narracion: 11
+- segundo: 138
+  escena: 11
+  tipo: navegador
+  detalle: 'Tablero: **Siguiente** (toma INC-101 otra vez)'
+  narracion: 11
+- segundo: 140
+  escena: 12
+  tipo: terminal
+  detalle: 'Pestaña 2: `lsof -nP -iTCP -sTCP:LISTEN`'
+  narracion: 12
+- segundo: 150
+  escena: 12
+  tipo: terminal
+  detalle: 'Pestaña 2: `.venv/bin/python scripts/prueba_salida.py`'
+  narracion: 12
+- segundo: 158
+  escena: 12
+  tipo: terminal
+  detalle: 'Pestaña 2: `tail -n 3 logs/audit.jsonl`'
+  narracion: 12
+- segundo: 166
+  escena: 13
+  tipo: navegador
+  detalle: 'Pestaña «RESULTADOS» (abierta antes de la toma): «Tabla de pruebas»'
+  narracion: 13
+- segundo: 180
+  escena: 13
+  tipo: navegador
+  detalle: Señalar la fila «Reproducibilidad»
+  narracion: 13
+- segundo: 184
+  escena: 13
+  tipo: navegador
+  detalle: Bajar a «Caso fallido y ajuste de cita»
+  narracion: 13
+- segundo: 193
+  escena: 13
+  tipo: navegador
+  detalle: Subir al párrafo de 8 de 12 componentes, debajo de la tabla
+  narracion: 13
+- segundo: 200
+  escena: 13
+  tipo: espera
+  detalle: Volver a la pestaña del tablero y esperar el dictamen sin red
+  narracion: 13
+- segundo: 204
+  escena: 13
+  tipo: navegador
+  detalle: 'Cuando aparece el dictamen: señalar Portal RH, línea 62, Alta y «Requiere intervención»'
+  narracion: 13
+- segundo: 210
+  escena: 13
+  tipo: espera
+  detalle: Fin de la toma (3:30)
+  narracion: 13
