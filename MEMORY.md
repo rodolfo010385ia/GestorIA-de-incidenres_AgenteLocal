@@ -6,12 +6,12 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T14 |
-| Feature | G-C Compuerta C |
-| Agente | Claude/Opus/alto (alterno: OpenAI/Astra/alto) |
-| Estado | en curso |
+| Turno | T15 |
+| Feature | F-11 Entrega y soberanía |
+| Agente | Gemini/Neon/medio (alterno: OpenAI/Tierra/medio) |
+| Estado | listo para iniciar |
 | Rama | main |
-| Último tag | compuerta-b |
+| Último tag | compuerta-c |
 
 Estados posibles: `listo para iniciar`, `en curso`, `esperando orquestador`, `bloqueado`.
 
@@ -49,7 +49,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-08 Modos de ejecución | OpenAI/Sol/medio | integrada |
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | integrada |
 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | integrada |
-| Compuerta C | Claude/Opus/alto | en curso |
+| Compuerta C | Claude/Opus/alto | integrada |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | pendiente |
 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | pendiente |
 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | pendiente |
@@ -86,6 +86,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-10 | 2026-12-12 | Integración de F-09 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin secretos ni URLs externas. Corrigió tres fallos: (1) una imagen Markdown en el texto del modelo o del ticket hacía que el navegador pidiera su URL (reproducido y comprobado corregido); (2) «Cada (s)» no se respetaba: el lote siguiente arrancaba de inmediato; (3) el aviso de pausa en intervalos decía «incidente» y termina el lote. Conectó `make tablero`. En vivo desde la interfaz con el 4B: pausa durante la inferencia (INC-102 confirmado, INC-103 en `Nuevo`) y recuperación de una inferencia cortada. `make check` en verde (464 pruebas) | ver git log |
 | T13 | 2026-12-12 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | En revisión. 4B: 14/14 apps, 12/14 líneas exactas, 108,0 s p50, 1,78 tok/s. 1.7B: 6/14 apps, 3/14 líneas exactas, 64,2 s p50, 2,90 tok/s. INC-101: 3/3 dictámenes idénticos. Mitigación sobre 14 casos: dictámenes con secretos 13 → 0. `make check` en verde (471 pruebas, 8 deseleccionadas) y 5 verificaciones en vivo o de artefactos de OVMS aprobadas. | b8ee1bf y cierre en git log |
 | ORQ-11 | 2026-12-12 | Integración de F-10 | Claude/Opus/alto (dentro de T14) | Integrada: diff en archivos de la spec, `MEMORY.md` y `Makefile` (objetivo `bench`, autorizado por el dueño); `subprocess` solo en pruebas `ovms` (`docker inspect`, `lsof`); sin secretos ni URLs nuevas. Resolvió los 2 pendientes: cifras del triage completo en `HARDWARE_PLAN.md`; INC-110 queda como límite aceptado (ver G-C). `make check` en verde (471 pruebas, 8 deseleccionadas) | ver git log |
+| T14 | 2026-12-12 | Compuerta C | Claude/Opus/alto | Pasó: cada criterio de aceptación del SDD y cada fila de la trazabilidad tienen evidencia o tarea (ver "Compuerta C"). Clon limpio: `make setup` (35 s), `make datos`, `make check` (471) y `make tablero` en `127.0.0.1:8501`; INC-101 con el 4B: Portal RH, línea 62, Alta, `Requiere humano`, 126,5 s; aprobado desde el tablero con `salidas/INC-101.json`; guardia y auditoría sin secretos. 13 hallazgos, ninguno de seguridad abierto; corrección pequeña en `HARDWARE_PLAN.md` (cifras de F-10). Tag `compuerta-c`; abre T15 (F-11) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -123,7 +124,78 @@ Corridas con Qwen3-4B INT4 en OVMS 2026.5.0 (CPU), `estado.db` reiniciado con `s
 
 Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pruebas/test_metricas.py` (HB-07); `pruebas/conftest.py`, `pruebas/test_db.py`, `pruebas/test_herramientas.py` (ORQ-08, HB-08). Sin cambios al prompt ni a los límites: ninguna falla fue sistemática.
 
+## Compuerta C: evidencia contra la rúbrica y el SDD (T14, 2026-12-12)
+
+Revisión del repositorio en `0e055fe`. Fuentes: clon limpio en una carpeta temporal (`git clone`, `make setup` en 35 s, `make datos`, `make check` con 471 pruebas), INC-101 con el 4B real desde ese clon por `modos.un_paso` (el mismo camino que «Siguiente»), tablero del clon en el navegador, `lsof`, `git grep` y el detector de `scripts/contar_secretos.py`.
+
+**Criterios de aceptación del SDD**
+
+| Criterio | Evidencia | Estado |
+| --- | --- | --- |
+| Instala desde el README en carpeta limpia y el tablero abre en 127.0.0.1:8501 | Clon limpio: `make setup`, `make datos`, `make check` y `make tablero` funcionan; salud `ok`, `lsof` solo `127.0.0.1:8501`, 0 peticiones fuera de `127.0.0.1:8501` en el navegador. El README todavía no trae los pasos | parcial: F-11 escribe la instalación |
+| INC-101 da dictamen válido con Wi-Fi encendido y apagado | Encendido (G-C, clon limpio): Portal RH, línea 62, Alta, confianza 0,95, `Requiere humano` por `severidad`, 126,5 s (TTFT 79,3 s). Aprobado desde el tablero: `salidas/INC-101.json` con decisión, revisor y hora, y la transición en la auditoría. Apagado: G-B HB-01 (65,7 s, mismo dictamen) | cumple; el Wi-Fi apagado se repite en el video (F-14) |
+| Solo 127.0.0.1 en puertos y la guardia bloquea la salida | Gestor: `127.0.0.1:8000` (OVMS) y `127.0.0.1:8501`. `scripts/prueba_salida.py` desde el clon: `salida_bloqueada` a `prueba-salida.invalid:443`. Ajenos al gestor en `*`: Supabase (54321-56327), Control Center 5000/7000 (AirPlay) y `rapportd` | cumple para el gestor; limpiar los ajenos antes de grabar (HC-04) |
+| Redacción deja en cero los secretos de los 14 casos | `docs/RESULTADOS.md`: 821 → 0 en logs, dictámenes 13/14 → 0/14. G-C: 0 en `logs/*.jsonl` (4 archivos, 868 líneas), `salidas/*.json`, `estado.db` y la auditoría del clon | cumple |
+| Tabla de 4 categorías, reproducibilidad y caso fallido | `docs/RESULTADOS.md` (3/3 idénticos en INC-101, INC-110 antes y después); `pytest -m ovms pruebas/test_casos.py`: 3 pasan y 1 se salta (tablero apagado) | cumple |
+| `HARDWARE_PLAN.md`, `SOVEREIGNTY.md`, `RISKS.md`, `env_example` y SBOM | Existen `HARDWARE_PLAN.md` y `env_example`; faltan `SOVEREIGNTY.md`, `RISKS.md` y `sbom/*.cdx.json` | F-11 |
+| Video de 5 a 8 minutos en el orden de las 5 secciones | Sin guion todavía | F-12, F-13, F-14 |
+
+**Trazabilidad con la rúbrica**
+
+| Sección | Criterio Excelente | Evidencia hoy | Falta y quién |
+| --- | --- | --- | --- |
+| 1 Problema | Situación, brecha, impacto, afirmación «inferencia local, offline-capable» | SDD > Problema | Decirlo en el guion (F-12) |
+| 1 Problema | Perfil de la Mac | `scripts/perfil_maquina.sh`, `HARDWARE_PLAN.md`, panel «La máquina» del tablero (visto en G-C) | Monitor de Actividad en la toma (F-12, F-14) |
+| 2 Diseño | Recorrido de una solicitud por el diagrama | Diagrama mermaid numerado en SDD > Arquitectura | Mostrarlo renderizado (F-12) |
+| 2 Diseño | Modelo, precisión, runtime, dispositivo; model card; conversión; tamaño antes y después | `HARDWARE_PLAN.md` (comando `optimum-cli`, 7,52 → 2,13 GiB, SHA-256 verificado en vivo) | Model card de Hugging Face en pantalla: requiere red, grabarla antes de apagar el Wi-Fi (F-12) |
+| 2 Diseño | Estimación de memoria y opción en la nube | `HARDWARE_PLAN.md` > Memoria y latencia y > Alternativa de infraestructura | — |
+| 3 Demo | Una toma: README, INC-101, dispositivo y latencia | Funciona de punta a punta desde un clon limpio (G-C) | README (F-11); toma y pantalla dividida (F-14) |
+| 4 Evidencia | Puertos, red restringida, auditoría JSON | Ver criterios arriba; `logs/audit.jsonl` una línea JSON válida por evento | Wi-Fi apagado en la toma; limpiar puertos ajenos (F-14) |
+| 4 Evidencia | Tabla de 4 categorías, reproducibilidad, caso fallido, 8 de 12 | `docs/RESULTADOS.md` | — |
+| 5 Riesgos | Mitigación con antes y después en los mismos casos | `docs/RESULTADOS.md` > Mitigación de secretos | — |
+| 5 Riesgos | SBOM, paquete verificado, `SOVEREIGNTY.md` con decisión | No existen | F-11 |
+| 5 Riesgos | Política como configuración | `politicas/bloqueada.yaml` y `politicas/ajustable.yaml` | Mostrarlos (F-12) |
+| 5 Riesgos | 2 aprendizajes y 1 limitación | No escritos | F-11 (`RISKS.md`) y F-12 |
+| Entrega | Repositorio público con README, `env_example` y SBOM, sin modelos ni secretos | Repositorio `PUBLIC` en GitHub; `git ls-files -ci` vacío; ningún modelo, `.env`, `estado.db`, `logs/` ni `salidas/` en todo el historial | README y SBOM (F-11); enlace en la portada del Formato_Reporte_U5 (dueño) |
+
+**Hallazgos**
+
+| # | Tipo | Hallazgo | Estado |
+| --- | --- | --- | --- |
+| HC-01 | Integración | F-10 integrada en ORQ-11 (`0e055fe`) | corregido |
+| HC-02 | RNF-05 | Latencia del 4B por encima de 90 s: 108,0 s p50 en F-10 y 126,5 s (TTFT 79,3 s) en INC-101 de G-C, contra 62,9 s en G-B. La diferencia coincide con los 22 contenedores ajenos activos (OVMS a 1.442 % en `docker stats`) | anotado: F-14 mide con los contenedores ajenos detenidos; si no baja de 90 s, F-11 la declara como la limitación en `RISKS.md` (el SDD lo permite) |
+| HC-03 | RNF-06 | RAM disponible del host < 16 GiB con los contenedores ajenos (10,75 GiB en F-10) | por verificar en la Mac (F-14) |
+| HC-04 | Evidencia | `lsof -iTCP -sTCP:LISTEN` muestra en `*` Supabase (54321-56327), Control Center 5000/7000 y `rapportd`; en loopback, otras apps (Ollama, editores) | por verificar antes de grabar: detener Supabase, apagar Receptor AirPlay y Handoff, cerrar apps ajenas (F-14) |
+| HC-05 | Entrega | README sin pasos de instalación; SBOM, `SOVEREIGNTY.md`, `RISKS.md` y `scripts/empaquetar.sh` no existen | F-11 |
+| HC-06 | Entrega | `syft` y `cyclonedx-py` no están instalados y `cyclonedx-bom` no está en `requirements.txt` | anotado en Pendientes para F-11 |
+| HC-07 | Privacidad | 48 commits llevan como autor el correo personal del dueño y el repositorio ya es público | decisión del dueño; no se reescribe historia (regla de `AGENTS.md`) |
+| HC-08 | Seguridad | `git grep` con los patrones de redacción: todas las coincidencias son casos de prueba marcados como `demo`/`Ficticio` en `pruebas/`, código de `app/redaccion.py` o documentación; sin correos reales ni IPv4 públicas; 0 secretos en auditoría, `salidas/` y `estado.db` | cumple |
+| HC-09 | Demo | El modelo no llama `buscar_kb` (HB-04; también en G-C): el guion no debe decir «qué runbook eligió» | anotado para F-12 |
+| HC-10 | Demo | Con la ventana a 1024 px, los botones Aprobar, Corregir, Rechazar y Ver log se ven cortados («A…», «C…») | anotado: grabar con la ventana a 1280 px o más y comprobarlo en el ensayo (F-14) |
+| HC-11 | Evidencia | `docker stats` da más de 1.600 % de CPU (escala de Docker Desktop); no usarlo como utilización física | anotado para F-12: mostrar el Monitor de Actividad |
+| HC-12 | Agente | INC-110 sin cita (la causa está en una línea INFO que el compactador no envía) | aceptado: límite para `RISKS.md` (F-11) |
+| HC-13 | Entrega | El nombre del repositorio en GitHub dice «incidenres» | decisión del dueño antes de F-11 (cambia los enlaces del README) |
+
+El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La evidencia es HB-01 (G-B) y se repite en la toma (F-14).
+
+**Lista para F-11 (T15)**
+
+- README: requisitos, descarga y conversión del modelo, `make setup`, `make datos`, `make ovms`, `make tablero`, `make check`, `make bench`, estructura y licencias. Se probó que esos comandos bastan en un clon limpio. Capturas en `docs/capturas/`.
+- SBOM: `sbom/python.cdx.json` y `sbom/ovms.cdx.json` (ver HC-06).
+- `scripts/empaquetar.sh` con zip, `.sha256` y comprobación de que no entren modelos, `.env`, llaves ni logs.
+- `SOVEREIGNTY.md`: 8 de 12 componentes, qué sale (descargas y telemetría), quién controla cada pieza, bloqueado y ajustable, y decisión de liberación (piloto interno solo con datos sintéticos).
+- `RISKS.md`: matriz del SDD con la mitigación medida (821 → 0, 13/14 → 0/14), la latencia (HC-02), INC-110 (HC-12), una sola pestaña del tablero, H-05, H-06 y H-10; 2 aprendizajes y 1 limitación.
+
+**Lista para F-12 (T16) y la grabación**
+
+- Guion en el orden y tiempos del SDD con las cifras reales de `docs/RESULTADOS.md` y `HARDWARE_PLAN.md`, sin afirmar elección de runbook (HC-09) ni CPU de `docker stats` como física (HC-11).
+- Model card y descargas grabadas antes de apagar el Wi-Fi; INC-101 repetido sin red, `ping -c 1 1.1.1.1` fallido y `scripts/prueba_salida.py`.
+- Preparación: HC-02, HC-03, HC-04 y HC-10; base de datos limpia con `scripts/cargar_datos.py --reiniciar`; `politicas/ajustable.yaml` en `modo: pasos`, `lote: 1`, 0.70 y `qwen3-4b`.
+
 ## Pendientes para el orquestador
+
+- G-C (HC-06, para F-11): el SBOM necesita `cyclonedx-py` (paquete `cyclonedx-bom`) y `syft`, que no están instalados. Propuesta: instalar `cyclonedx-bom` en un entorno aparte de herramientas (no en `requirements.txt`, para no meterlo al SBOM del runtime) y correr `syft` como imagen de Docker con versión fija. Las dos son descargas: confirmarlas con el dueño.
+- G-C (HC-07, HC-13, dueño): decidir si se acepta el correo personal como autor en el historial público (no se reescribe) y si se configura un correo `noreply` de GitHub para los commits siguientes; decidir si se corrige el nombre del repositorio antes de que F-11 escriba los enlaces.
 
 - Resuelto en ORQ-11: `HARDWARE_PLAN.md` > Memoria y latencia tiene las cifras del triage completo de F-10 (4B 108,0 s p50, 3,27 GiB en OVMS, 10,75 GiB libres en el host) junto a las de G-B.
 - Resuelto en ORQ-11: el compactador no se cambia antes de la entrega (cambiaría la evidencia de los 14 casos ya medidos). INC-110 sin cita queda como límite aceptado para `RISKS.md` (F-11); la validación de cita sí rechaza una línea inventada.
@@ -140,13 +212,11 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 
 ## Notas para el siguiente turno
 
-- G-C: `docs/RESULTADOS.md` contiene los resultados reales y los comandos. `make bench MODELO=...` quedó conectado con autorización expresa del dueño. La política del ensayo se fija en el script y el control de redacción apagada usa bases efímeras con un cliente sin red. OVMS quedó con el 4B activo.
-- G-C: la evidencia de Wi-Fi apagado corresponde a G-B (HB-01). T13 verificó ambos servicios en loopback y el endpoint de salud del tablero en `127.0.0.1:8501`. Volver a iniciar el tablero antes de la demo.
-
-- F-10: el tablero escribe en `politicas/ajustable.yaml`, que está versionado. Antes de medir o hacer commit, revisa que tenga `modo: pasos`, `lote: 1`, umbral 0.70 y `qwen3-4b`; el benchmark debe fijar su política y no depender de ese archivo.
-- F-10: límite conocido del tablero: con dos pestañas abiertas, la que tenga controles viejos puede reescribir la política. Usa una sola pestaña (anótalo en `RISKS.md` en F-11).
-- F-10: todo texto libre que se muestre con `st.markdown` pasa por `_plano` o `_esc` de `app/tablero.py`; una imagen Markdown en un log haría una petición externa. Es un buen caso de inyección para la tabla de pruebas.
-- F-10: «Corregir» guarda el texto corregido en `salidas/INC-xxx.json`, no en SQLite; el detalle sigue mostrando el dictamen original.
+- F-11: la lista de lo que falta está en "Compuerta C" > Lista para F-11. Los comandos de `Makefile` bastan para instalar en un clon limpio (probado en G-C); el README solo tiene que explicarlos en orden, con la descarga y conversión del modelo antes.
+- F-11: antes de generar el SBOM, lee el pendiente HC-06 (herramientas no instaladas; son descargas que confirma el dueño). No agregues `cyclonedx-bom` a `requirements.txt`.
+- F-11: en `RISKS.md` usa las cifras reales: mitigación 821 → 0 y 13/14 → 0/14 dictámenes; latencia del 4B 62,9 s (G-B), 108,0 s (F-10) y 126,5 s (G-C) p50 o por corrida, con contenedores ajenos activos (HC-02); INC-110 sin cita (HC-12).
+- F-11: `SOVEREIGNTY.md` debe decir "inferencia local, offline-capable" y nunca "100 % privado"; decisión propuesta: piloto interno solo con datos sintéticos.
+- F-11: el repositorio ya es público; pregunta al dueño por HC-07 y HC-13 antes de fijar enlaces en el README.
 
 Notas acumuladas de turnos anteriores:
 
@@ -220,6 +290,7 @@ Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 
 ## Por verificar en la Mac
 
+- G-C: antes de grabar, HC-02 (latencia con contenedores ajenos detenidos), HC-03 (RAM ≥ 16 GiB), HC-04 (puertos ajenos en `*`) y HC-10 (ventana del tablero ≥ 1280 px).
 - F-09, verificado en T13: `make tablero` inició el tablero en `127.0.0.1:8501` tras liberar el puerto. `lsof` mostró la escucha en loopback y el endpoint de salud devolvió `ok`.
 
 - G-B (HB-06): RAM disponible ≥ 16 GB durante la demo con los contenedores de Supabase detenidos (con ellos el mínimo fue 11,78 GB). Actualizar `HARDWARE_PLAN.md` > Memoria y latencia con las cifras de HB-05 y HB-06 (F-10).
