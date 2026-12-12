@@ -346,3 +346,17 @@ def test_ffmpeg_rotula_la_espera_acelerada(tmp_path: Path) -> None:
     assert "[video]" in comando
     assert "-vf" not in comando
     assert "[voz]" not in comando
+
+
+@pytest.mark.parametrize(
+    ("salida", "hay"),
+    [("  interface: en0\n", True), ("", False)],
+)
+def test_ruta_ipv4_se_lee_de_la_salida(
+    monkeypatch: pytest.MonkeyPatch, salida: str, hay: bool
+) -> None:
+    # `route` devuelve 0 en ambos casos: solo la salida los distingue.
+    monkeypatch.setattr(
+        grabar, "comando", lambda *args, **_: subprocess.CompletedProcess(args, 0, salida)
+    )
+    assert grabar.hay_ruta_ipv4() is hay

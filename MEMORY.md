@@ -100,6 +100,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-16 | 2026-12-12 | Aceleración de las esperas en el montaje | Claude/Sonnet/medio | `montar.py` con `--acelerar` y `--vista-previa`; probado con un video sintético y el CSV del ensayo: 470,9 s con rótulo visible; `make check` 494 en la Mac | ver git log |
 | ORQ-17 | 2026-12-12 | Release v1.0.0 | Claude/Sonnet/medio | A petición del dueño: tag `v1.0.0` sobre 1334b98, release en GitHub y descarga verificada en `~/demo-limpia`; `make check` 494 | ver git log |
 | ORQ-18 | 2026-12-12 | Release v1.0.1 | Claude/Sonnet/medio | A petición del dueño: D-12 (contrato, código y prueba), espera del script a 600 s, nombres del ZIP a v1.0.1; `make check` 494; release publicado | ver git log |
+| ORQ-19 | 2026-12-12 | Comprobación sin red en la toma | Claude/Sonnet/medio | La toma real paró en `repetir_datos`: en macOS `route -n get` termina con 0 aunque no haya ruta. `grabar.py` ahora lee la salida tras apagar el Wi-Fi; `make check` 496. No cambia `app/` ni requiere release | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 

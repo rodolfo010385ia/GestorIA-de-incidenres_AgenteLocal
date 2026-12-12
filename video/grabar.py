@@ -222,6 +222,12 @@ def interfaz_wifi() -> str:
     return interfaz[1]
 
 
+def hay_ruta_ipv4() -> bool:
+    # En macOS `route get` termina con código 0 aunque responda «not in table».
+    salida = comando("/sbin/route", "-n", "get", "1.1.1.1", comprobar=False).stdout
+    return "interface:" in salida
+
+
 class Wifi:
     def __init__(self, ensayo: bool) -> None:
         self.ensayo = ensayo
@@ -257,6 +263,11 @@ class Wifi:
         self.modificado = True
         comando(*self.prefijo, "-setairportpower", self.interfaz, "off")
         esperar(lambda: not self.encendido(), 5, "El Wi-Fi sigue encendido.")
+        esperar(
+            lambda: not hay_ruta_ipv4(),
+            10,
+            "Sigue habiendo ruta IPv4. Revisa Ethernet, VPN o tethering.",
+        )
         return f"Wi-Fi apagado ({self.interfaz})"
 
     def restaurar(self) -> None:
@@ -838,12 +849,7 @@ class Toma:
         if self.wifi.ensayo:
             orden = f"printf '%s\\n' {shlex.quote('Ensayo: se omite ' + ping)}; {carga}"
         else:
-            orden = (
-                "if /sbin/route -n get 1.1.1.1 >/dev/null 2>&1; "
-                "then printf '%s\\n' 'Ruta IPv4 activa. Revisa Ethernet, VPN o tethering.'; "
-                "false; "
-                f"else if {ping}; then false; else {carga}; fi; fi"
-            )
+            orden = f"if {ping}; then false; else {carga}; fi"
         self.term.esperar(self.term.lanzar(2, orden), 20)
         return "ping simulado" if self.wifi.ensayo else "sin ruta IPv4 y ping fallido"
 
