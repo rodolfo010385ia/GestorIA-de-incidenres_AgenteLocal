@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T17 |
 | Feature | F-13 Ajuste del guion al desarrollo terminado |
 | Agente | Claude/Duet (alterno: Gemini/Neon/medio) |
-| Estado | listo para iniciar |
+| Estado | en curso |
 | Rama | main |
 | Último tag | compuerta-c |
 
@@ -52,7 +52,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | Compuerta C | Claude/Opus/alto | integrada |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | integrada |
 | F-12 Guion del video y evidencias | Claude/Haiku/medio | integrada |
-| F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | pendiente |
+| F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | en curso |
 | F-14 Script de grabación y narración | OpenAI/Sol/alto | pendiente |
 
 Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.

@@ -10,7 +10,7 @@
 | Depende de | F-12 |
 | Skills | `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Las 5 secciones del video, en orden, de 5 a 8 minutos |
-| Estado | pendiente |
+| Estado | en curso |
 
 ## Objetivo
 
