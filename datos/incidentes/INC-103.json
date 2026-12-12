@@ -1,0 +1,11 @@
+{
+  "id": "INC-103",
+  "app_reportada": "intranet corporativa",
+  "titulo": "No veo el módulo de vacaciones",
+  "descripcion": "Un colaborador que cambió de área esta semana indica que el enlace al módulo de vacaciones desapareció del menú y al abrir la URL directa recibe acceso denegado.",
+  "ruta_log": "INC-103.log",
+  "severidad_reportada": "Baja",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T09:30:00Z",
+  "actualizado_en": "2026-12-11T09:30:00Z"
+}

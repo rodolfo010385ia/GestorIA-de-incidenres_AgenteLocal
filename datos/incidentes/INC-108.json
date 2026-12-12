@@ -1,0 +1,11 @@
+{
+  "id": "INC-108",
+  "app_reportada": "Mesa de ayuda",
+  "titulo": "No llegan los correos de notificación",
+  "descripcion": "Desde el mediodía dejaron de llegar los avisos por correo cuando se crea o actualiza un ticket en la Mesa de ayuda.",
+  "ruta_log": "INC-108.log",
+  "severidad_reportada": "Media",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T12:18:00Z",
+  "actualizado_en": "2026-12-11T12:18:00Z"
+}

@@ -1,0 +1,78 @@
+2026-12-11 16:02:01 INFO proxy: POST /xml/upload 200 size=225KB client=10.30.5.11
+2026-12-11 16:02:02 INFO proxy: POST /xml/upload 200 size=230KB client=10.30.5.12
+2026-12-11 16:02:03 INFO proxy: POST /xml/upload 200 size=235KB client=10.30.5.13
+2026-12-11 16:02:04 INFO proxy: POST /xml/upload 200 size=240KB client=10.30.5.14
+2026-12-11 16:02:05 INFO proxy: POST /xml/upload 200 size=245KB client=10.30.5.15
+2026-12-11 16:02:06 INFO proxy: POST /xml/upload 200 size=250KB client=10.30.5.16
+2026-12-11 16:02:07 INFO proxy: POST /xml/upload 200 size=255KB client=10.30.5.17
+2026-12-11 16:02:08 INFO proxy: POST /xml/upload 200 size=260KB client=10.30.5.18
+2026-12-11 16:02:09 INFO proxy: POST /xml/upload 200 size=265KB client=10.30.5.19
+2026-12-11 16:02:10 INFO proxy: POST /xml/upload 200 size=270KB client=10.30.5.20
+2026-12-11 16:02:11 INFO proxy: POST /xml/upload 200 size=275KB client=10.30.5.21
+2026-12-11 16:02:12 INFO proxy: POST /xml/upload 200 size=280KB client=10.30.5.22
+2026-12-11 16:02:13 INFO proxy: POST /xml/upload 200 size=285KB client=10.30.5.23
+2026-12-11 16:02:14 INFO proxy: POST /xml/upload 200 size=290KB client=10.30.5.24
+2026-12-11 16:02:15 INFO proxy: POST /xml/upload 200 size=295KB client=10.30.5.25
+2026-12-11 16:02:16 INFO proxy: POST /xml/upload 200 size=300KB client=10.30.5.26
+2026-12-11 16:02:17 INFO proxy: POST /xml/upload 200 size=305KB client=10.30.5.27
+2026-12-11 16:02:18 INFO proxy: POST /xml/upload 200 size=310KB client=10.30.5.28
+2026-12-11 16:02:19 INFO proxy: POST /xml/upload 200 size=315KB client=10.30.5.29
+2026-12-11 16:02:20 INFO proxy: POST /xml/upload 200 size=320KB client=10.30.5.30
+2026-12-11 16:02:21 INFO proxy: POST /xml/upload 200 size=325KB client=10.30.5.31
+2026-12-11 16:02:22 INFO proxy: POST /xml/upload 200 size=330KB client=10.30.5.32
+2026-12-11 16:02:23 INFO proxy: POST /xml/upload 200 size=335KB client=10.30.5.33
+2026-12-11 16:02:24 INFO proxy: POST /xml/upload 200 size=340KB client=10.30.5.34
+2026-12-11 16:02:25 INFO proxy: POST /xml/upload 200 size=345KB client=10.30.5.35
+2026-12-11 16:02:26 INFO proxy: POST /xml/upload 200 size=350KB client=10.30.5.36
+2026-12-11 16:02:27 INFO proxy: POST /xml/upload 200 size=355KB client=10.30.5.37
+2026-12-11 16:02:28 INFO proxy: POST /xml/upload 200 size=360KB client=10.30.5.38
+2026-12-11 16:02:29 INFO proxy: POST /xml/upload 200 size=365KB client=10.30.5.39
+2026-12-11 16:02:30 INFO proxy: POST /xml/upload 200 size=370KB client=10.30.5.10
+2026-12-11 16:02:31 INFO proxy: POST /xml/upload 200 size=375KB client=10.30.5.11
+2026-12-11 16:02:32 INFO proxy: POST /xml/upload 200 size=380KB client=10.30.5.12
+2026-12-11 16:02:33 INFO proxy: POST /xml/upload 200 size=385KB client=10.30.5.13
+2026-12-11 16:02:34 INFO proxy: POST /xml/upload 200 size=390KB client=10.30.5.14
+2026-12-11 16:02:35 INFO proxy: POST /xml/upload 200 size=395KB client=10.30.5.15
+2026-12-11 16:02:36 INFO proxy: POST /xml/upload 200 size=400KB client=10.30.5.16
+2026-12-11 16:02:37 INFO proxy: POST /xml/upload 200 size=405KB client=10.30.5.17
+2026-12-11 16:02:38 INFO proxy: POST /xml/upload 200 size=410KB client=10.30.5.18
+2026-12-11 16:02:39 INFO proxy: POST /xml/upload 200 size=415KB client=10.30.5.19
+2026-12-11 16:02:40 INFO proxy: POST /xml/upload 200 size=420KB client=10.30.5.20
+2026-12-11 16:02:41 INFO proxy: POST /xml/upload 200 size=425KB client=10.30.5.21
+2026-12-11 16:02:42 INFO proxy: POST /xml/upload 200 size=430KB client=10.30.5.22
+2026-12-11 16:02:43 INFO proxy: POST /xml/upload 200 size=435KB client=10.30.5.23
+2026-12-11 16:02:44 INFO proxy: POST /xml/upload 200 size=440KB client=10.30.5.24
+2026-12-11 16:02:45 INFO proxy: POST /xml/upload 200 size=445KB client=10.30.5.25
+2026-12-11 16:02:46 INFO proxy: POST /xml/upload 200 size=450KB client=10.30.5.26
+2026-12-11 16:02:47 INFO proxy: POST /xml/upload 200 size=455KB client=10.30.5.27
+2026-12-11 16:07:42 ERROR proxy: 413 Request Entity Too Large route=/xml/upload size=2.4MB limit=2MB client=10.30.5.77
+2026-12-11 16:07:43 INFO portal-prov: carga rechazada para prov-0419 contacto=facturas.prov@empresa-demo.mx
+2026-12-11 16:08:01 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:02 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:03 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:04 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:05 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:06 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:07 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:08 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:09 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:10 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:11 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:12 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:13 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:14 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:15 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:16 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:17 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:18 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:19 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:20 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:21 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:22 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:23 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:24 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:25 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:26 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:27 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:28 INFO proxy: GET /xml/estatus 200 11ms
+2026-12-11 16:08:29 INFO proxy: GET /xml/estatus 200 11ms

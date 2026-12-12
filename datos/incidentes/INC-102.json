@@ -1,0 +1,11 @@
+{
+  "id": "INC-102",
+  "app_reportada": "Facturación",
+  "titulo": "Timeout al timbrar CFDI",
+  "descripcion": "Al generar facturas de cierre matutino, el botón de timbrar CFDI queda cargando 30 segundos y termina en error de tiempo de espera agotado.",
+  "ruta_log": "INC-102.log",
+  "severidad_reportada": "Media",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T09:15:00Z",
+  "actualizado_en": "2026-12-11T09:15:00Z"
+}

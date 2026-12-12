@@ -1,0 +1,11 @@
+{
+  "id": "INC-114",
+  "app_reportada": "portal proveedores",
+  "titulo": "Falla la carga de XML mayores a 2 MB",
+  "descripcion": "Al subir un paquete de comprobantes XML de 2.4 MB el portal devuelve un error de carga rechazada inmediatamente.",
+  "ruta_log": "INC-114.log",
+  "severidad_reportada": "Media",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T16:10:00Z",
+  "actualizado_en": "2026-12-11T16:10:00Z"
+}

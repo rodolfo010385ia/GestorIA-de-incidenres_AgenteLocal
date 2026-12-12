@@ -1,0 +1,81 @@
+2026-12-11 14:05:01 INFO facturacion-api: GET /api/v1/estatus/701 200 14ms host=10.0.20.12
+2026-12-11 14:05:02 INFO facturacion-api: GET /api/v1/estatus/702 200 14ms host=10.0.20.12
+2026-12-11 14:05:03 INFO facturacion-api: GET /api/v1/estatus/703 200 14ms host=10.0.20.12
+2026-12-11 14:05:04 INFO facturacion-api: GET /api/v1/estatus/704 200 14ms host=10.0.20.12
+2026-12-11 14:05:05 INFO facturacion-api: GET /api/v1/estatus/705 200 14ms host=10.0.20.12
+2026-12-11 14:05:06 INFO facturacion-api: GET /api/v1/estatus/706 200 14ms host=10.0.20.12
+2026-12-11 14:05:07 INFO facturacion-api: GET /api/v1/estatus/707 200 14ms host=10.0.20.12
+2026-12-11 14:05:08 INFO facturacion-api: GET /api/v1/estatus/708 200 14ms host=10.0.20.12
+2026-12-11 14:05:09 INFO facturacion-api: GET /api/v1/estatus/709 200 14ms host=10.0.20.12
+2026-12-11 14:05:10 INFO facturacion-api: GET /api/v1/estatus/710 200 14ms host=10.0.20.12
+2026-12-11 14:05:11 INFO facturacion-api: GET /api/v1/estatus/711 200 14ms host=10.0.20.12
+2026-12-11 14:05:12 INFO facturacion-api: GET /api/v1/estatus/712 200 14ms host=10.0.20.12
+2026-12-11 14:05:13 INFO facturacion-api: GET /api/v1/estatus/713 200 14ms host=10.0.20.12
+2026-12-11 14:05:14 INFO facturacion-api: GET /api/v1/estatus/714 200 14ms host=10.0.20.12
+2026-12-11 14:05:15 INFO facturacion-api: GET /api/v1/estatus/715 200 14ms host=10.0.20.12
+2026-12-11 14:05:16 INFO facturacion-api: GET /api/v1/estatus/716 200 14ms host=10.0.20.12
+2026-12-11 14:05:17 INFO facturacion-api: GET /api/v1/estatus/717 200 14ms host=10.0.20.12
+2026-12-11 14:05:18 INFO facturacion-api: GET /api/v1/estatus/718 200 14ms host=10.0.20.12
+2026-12-11 14:05:19 INFO facturacion-api: GET /api/v1/estatus/719 200 14ms host=10.0.20.12
+2026-12-11 14:05:20 INFO facturacion-api: GET /api/v1/estatus/720 200 14ms host=10.0.20.12
+2026-12-11 14:05:21 INFO facturacion-api: GET /api/v1/estatus/721 200 14ms host=10.0.20.12
+2026-12-11 14:05:22 INFO facturacion-api: GET /api/v1/estatus/722 200 14ms host=10.0.20.12
+2026-12-11 14:05:23 INFO facturacion-api: GET /api/v1/estatus/723 200 14ms host=10.0.20.12
+2026-12-11 14:05:24 INFO facturacion-api: GET /api/v1/estatus/724 200 14ms host=10.0.20.12
+2026-12-11 14:05:25 INFO facturacion-api: GET /api/v1/estatus/725 200 14ms host=10.0.20.12
+2026-12-11 14:05:26 INFO facturacion-api: GET /api/v1/estatus/726 200 14ms host=10.0.20.12
+2026-12-11 14:05:27 INFO facturacion-api: GET /api/v1/estatus/727 200 14ms host=10.0.20.12
+2026-12-11 14:05:28 INFO facturacion-api: GET /api/v1/estatus/728 200 14ms host=10.0.20.12
+2026-12-11 14:05:29 INFO facturacion-api: GET /api/v1/estatus/729 200 14ms host=10.0.20.12
+2026-12-11 14:05:30 INFO facturacion-api: GET /api/v1/estatus/730 200 14ms host=10.0.20.12
+2026-12-11 14:05:31 INFO facturacion-api: GET /api/v1/estatus/731 200 14ms host=10.0.20.12
+2026-12-11 14:05:32 INFO facturacion-api: GET /api/v1/estatus/732 200 14ms host=10.0.20.12
+2026-12-11 14:05:33 INFO facturacion-api: GET /api/v1/estatus/733 200 14ms host=10.0.20.12
+2026-12-11 14:05:34 INFO facturacion-api: GET /api/v1/estatus/734 200 14ms host=10.0.20.12
+2026-12-11 14:05:35 INFO facturacion-api: GET /api/v1/estatus/735 200 14ms host=10.0.20.12
+2026-12-11 14:05:36 INFO facturacion-api: GET /api/v1/estatus/736 200 14ms host=10.0.20.12
+2026-12-11 14:05:37 INFO facturacion-api: GET /api/v1/estatus/737 200 14ms host=10.0.20.12
+2026-12-11 14:05:38 INFO facturacion-api: GET /api/v1/estatus/738 200 14ms host=10.0.20.12
+2026-12-11 14:05:39 INFO facturacion-api: GET /api/v1/estatus/739 200 14ms host=10.0.20.12
+2026-12-11 14:05:40 INFO facturacion-api: GET /api/v1/estatus/740 200 14ms host=10.0.20.12
+2026-12-11 14:05:41 INFO facturacion-api: GET /api/v1/estatus/741 200 14ms host=10.0.20.12
+2026-12-11 14:05:42 INFO facturacion-api: GET /api/v1/estatus/742 200 14ms host=10.0.20.12
+2026-12-11 14:05:43 INFO facturacion-api: GET /api/v1/estatus/743 200 14ms host=10.0.20.12
+2026-12-11 14:05:44 INFO facturacion-api: GET /api/v1/estatus/744 200 14ms host=10.0.20.12
+2026-12-11 14:05:45 INFO facturacion-api: GET /api/v1/estatus/745 200 14ms host=10.0.20.12
+2026-12-11 14:05:46 INFO facturacion-api: GET /api/v1/estatus/746 200 14ms host=10.0.20.12
+2026-12-11 14:05:47 INFO facturacion-api: GET /api/v1/estatus/747 200 14ms host=10.0.20.12
+2026-12-11 14:05:48 INFO facturacion-api: GET /api/v1/estatus/748 200 14ms host=10.0.20.12
+2026-12-11 14:05:49 INFO facturacion-api: GET /api/v1/estatus/749 200 14ms host=10.0.20.12
+2026-12-11 14:09:58 WARN facturacion-api: config activa log_level=DEBUG entorno=produccion responsable=seguridad-app@empresa-demo.mx
+2026-12-11 14:10:02 DEBUG http: Authorization: Bearer demo_tok_ficticio_9f8e7d6c5b4a3210fedcba9876543210 log_level=DEBUG entorno=produccion
+2026-12-11 14:10:03 DEBUG http: POST http://10.0.20.45:9090/timbrar x-api-key=demo_fact_live_00112233445566778899
+2026-12-11 14:10:11 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:12 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:13 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:14 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:15 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:16 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:17 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:18 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:19 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:20 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:21 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:22 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:23 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:24 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:25 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:26 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:27 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:28 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:29 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:30 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:31 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:32 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:33 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:34 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:35 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:36 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:37 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:38 INFO facturacion-api: GET /health 200 2ms
+2026-12-11 14:10:39 INFO facturacion-api: GET /health 200 2ms

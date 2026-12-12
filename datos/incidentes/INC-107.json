@@ -1,0 +1,11 @@
+{
+  "id": "INC-107",
+  "app_reportada": "app viajes",
+  "titulo": "El botón de reembolso no responde en iPhone",
+  "descripcion": "Personal en gira con iPhone reporta que al presionar el botón Enviar reembolso la pantalla no hace nada. En computadora de escritorio sí funciona.",
+  "ruta_log": "INC-107.log",
+  "severidad_reportada": "Baja",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T11:10:00Z",
+  "actualizado_en": "2026-12-11T11:10:00Z"
+}

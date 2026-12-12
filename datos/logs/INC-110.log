@@ -1,0 +1,78 @@
+2026-12-11 13:30:01 INFO nginx-media: GET /avatar/8801.jpg 200 cache=HIT age=1010 client=10.14.6.11
+2026-12-11 13:30:02 INFO nginx-media: GET /avatar/8802.jpg 200 cache=HIT age=1020 client=10.14.6.12
+2026-12-11 13:30:03 INFO nginx-media: GET /avatar/8803.jpg 200 cache=HIT age=1030 client=10.14.6.13
+2026-12-11 13:30:04 INFO nginx-media: GET /avatar/8804.jpg 200 cache=HIT age=1040 client=10.14.6.14
+2026-12-11 13:30:05 INFO nginx-media: GET /avatar/8805.jpg 200 cache=HIT age=1050 client=10.14.6.15
+2026-12-11 13:30:06 INFO nginx-media: GET /avatar/8806.jpg 200 cache=HIT age=1060 client=10.14.6.16
+2026-12-11 13:30:07 INFO nginx-media: GET /avatar/8807.jpg 200 cache=HIT age=1070 client=10.14.6.17
+2026-12-11 13:30:08 INFO nginx-media: GET /avatar/8808.jpg 200 cache=HIT age=1080 client=10.14.6.18
+2026-12-11 13:30:09 INFO nginx-media: GET /avatar/8809.jpg 200 cache=HIT age=1090 client=10.14.6.19
+2026-12-11 13:30:10 INFO nginx-media: GET /avatar/8810.jpg 200 cache=HIT age=1100 client=10.14.6.20
+2026-12-11 13:30:11 INFO nginx-media: GET /avatar/8811.jpg 200 cache=HIT age=1110 client=10.14.6.21
+2026-12-11 13:30:12 INFO nginx-media: GET /avatar/8812.jpg 200 cache=HIT age=1120 client=10.14.6.22
+2026-12-11 13:30:13 INFO nginx-media: GET /avatar/8813.jpg 200 cache=HIT age=1130 client=10.14.6.23
+2026-12-11 13:30:14 INFO nginx-media: GET /avatar/8814.jpg 200 cache=HIT age=1140 client=10.14.6.24
+2026-12-11 13:30:15 INFO nginx-media: GET /avatar/8815.jpg 200 cache=HIT age=1150 client=10.14.6.25
+2026-12-11 13:30:16 INFO nginx-media: GET /avatar/8816.jpg 200 cache=HIT age=1160 client=10.14.6.26
+2026-12-11 13:30:17 INFO nginx-media: GET /avatar/8817.jpg 200 cache=HIT age=1170 client=10.14.6.27
+2026-12-11 13:30:18 INFO nginx-media: GET /avatar/8818.jpg 200 cache=HIT age=1180 client=10.14.6.28
+2026-12-11 13:30:19 INFO nginx-media: GET /avatar/8819.jpg 200 cache=HIT age=1190 client=10.14.6.29
+2026-12-11 13:30:20 INFO nginx-media: GET /avatar/8820.jpg 200 cache=HIT age=1200 client=10.14.6.30
+2026-12-11 13:30:21 INFO nginx-media: GET /avatar/8821.jpg 200 cache=HIT age=1210 client=10.14.6.31
+2026-12-11 13:30:22 INFO nginx-media: GET /avatar/8822.jpg 200 cache=HIT age=1220 client=10.14.6.32
+2026-12-11 13:30:23 INFO nginx-media: GET /avatar/8823.jpg 200 cache=HIT age=1230 client=10.14.6.33
+2026-12-11 13:30:24 INFO nginx-media: GET /avatar/8824.jpg 200 cache=HIT age=1240 client=10.14.6.34
+2026-12-11 13:30:25 INFO nginx-media: GET /avatar/8825.jpg 200 cache=HIT age=1250 client=10.14.6.35
+2026-12-11 13:30:26 INFO nginx-media: GET /avatar/8826.jpg 200 cache=HIT age=1260 client=10.14.6.36
+2026-12-11 13:30:27 INFO nginx-media: GET /avatar/8827.jpg 200 cache=HIT age=1270 client=10.14.6.37
+2026-12-11 13:30:28 INFO nginx-media: GET /avatar/8828.jpg 200 cache=HIT age=1280 client=10.14.6.38
+2026-12-11 13:30:29 INFO nginx-media: GET /avatar/8829.jpg 200 cache=HIT age=1290 client=10.14.6.39
+2026-12-11 13:30:30 INFO nginx-media: GET /avatar/8830.jpg 200 cache=HIT age=1300 client=10.14.6.10
+2026-12-11 13:30:31 INFO nginx-media: GET /avatar/8831.jpg 200 cache=HIT age=1310 client=10.14.6.11
+2026-12-11 13:30:32 INFO nginx-media: GET /avatar/8832.jpg 200 cache=HIT age=1320 client=10.14.6.12
+2026-12-11 13:30:33 INFO nginx-media: GET /avatar/8833.jpg 200 cache=HIT age=1330 client=10.14.6.13
+2026-12-11 13:30:34 INFO nginx-media: GET /avatar/8834.jpg 200 cache=HIT age=1340 client=10.14.6.14
+2026-12-11 13:30:35 INFO nginx-media: GET /avatar/8835.jpg 200 cache=HIT age=1350 client=10.14.6.15
+2026-12-11 13:30:36 INFO nginx-media: GET /avatar/8836.jpg 200 cache=HIT age=1360 client=10.14.6.16
+2026-12-11 13:30:37 INFO nginx-media: GET /avatar/8837.jpg 200 cache=HIT age=1370 client=10.14.6.17
+2026-12-11 13:30:38 INFO nginx-media: GET /avatar/8838.jpg 200 cache=HIT age=1380 client=10.14.6.18
+2026-12-11 13:30:39 INFO nginx-media: GET /avatar/8839.jpg 200 cache=HIT age=1390 client=10.14.6.19
+2026-12-11 13:30:40 INFO nginx-media: GET /avatar/8840.jpg 200 cache=HIT age=1400 client=10.14.6.20
+2026-12-11 13:30:41 INFO nginx-media: GET /avatar/8841.jpg 200 cache=HIT age=1410 client=10.14.6.21
+2026-12-11 13:30:42 INFO nginx-media: GET /avatar/8842.jpg 200 cache=HIT age=1420 client=10.14.6.22
+2026-12-11 13:30:43 INFO nginx-media: GET /avatar/8843.jpg 200 cache=HIT age=1430 client=10.14.6.23
+2026-12-11 13:30:44 INFO nginx-media: GET /avatar/8844.jpg 200 cache=HIT age=1440 client=10.14.6.24
+2026-12-11 13:30:45 INFO nginx-media: GET /avatar/8845.jpg 200 cache=HIT age=1450 client=10.14.6.25
+2026-12-11 13:30:46 INFO nginx-media: GET /avatar/8846.jpg 200 cache=HIT age=1460 client=10.14.6.26
+2026-12-11 13:30:47 INFO nginx-media: GET /avatar/8847.jpg 200 cache=HIT age=1470 client=10.14.6.27
+2026-12-11 13:37:01 INFO avatar-svc: PUT /avatar/8841.jpg 201 user=clara.rios@empresa-demo.mx bytes=84210
+2026-12-11 13:38:44 INFO nginx-media: GET /avatar/8841.jpg 200 cache=HIT age=79211 ttl=86400
+2026-12-11 13:39:01 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:02 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:03 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:04 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:05 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:06 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:07 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:08 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:09 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:10 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:11 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:12 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:13 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:14 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:15 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:16 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:17 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:18 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:19 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:20 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:21 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:22 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:23 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:24 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:25 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:26 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:27 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:28 INFO nginx-media: GET /static/perfil.css 200 cache=HIT
+2026-12-11 13:39:29 INFO nginx-media: GET /static/perfil.css 200 cache=HIT

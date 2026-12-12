@@ -1,0 +1,11 @@
+{
+  "id": "INC-106",
+  "app_reportada": "sistema de nomina",
+  "titulo": "Recibos con fecha de pago incorrecta",
+  "descripcion": "Al revisar la dispersión matutina de la quincena se detectaron recibos duplicados con fecha de pago desfasada para 412 empleados.",
+  "ruta_log": "INC-106.log",
+  "severidad_reportada": "Alta",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T07:50:00Z",
+  "actualizado_en": "2026-12-11T07:50:00Z"
+}

@@ -1,0 +1,96 @@
+2026-12-11 09:10:01 INFO facturacion-api: datasource url=postgresql://svc_fact:PassDemoFact99!@10.0.20.11:5432/facturacion_demo pool=HikariPool-1
+2026-12-11 09:11:01 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 327ms folio=F-4001 client=10.20.4.11
+2026-12-11 09:11:02 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 334ms folio=F-4002 client=10.20.4.12
+2026-12-11 09:11:03 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 341ms folio=F-4003 client=10.20.4.13
+2026-12-11 09:11:04 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 348ms folio=F-4004 client=10.20.4.14
+2026-12-11 09:11:05 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 355ms folio=F-4005 client=10.20.4.15
+2026-12-11 09:11:06 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 362ms folio=F-4006 client=10.20.4.16
+2026-12-11 09:11:07 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 369ms folio=F-4007 client=10.20.4.17
+2026-12-11 09:11:08 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 376ms folio=F-4008 client=10.20.4.18
+2026-12-11 09:11:09 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 383ms folio=F-4009 client=10.20.4.19
+2026-12-11 09:11:10 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 390ms folio=F-4010 client=10.20.4.20
+2026-12-11 09:11:11 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 397ms folio=F-4011 client=10.20.4.21
+2026-12-11 09:11:12 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 404ms folio=F-4012 client=10.20.4.22
+2026-12-11 09:11:13 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 411ms folio=F-4013 client=10.20.4.23
+2026-12-11 09:11:14 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 418ms folio=F-4014 client=10.20.4.24
+2026-12-11 09:11:15 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 425ms folio=F-4015 client=10.20.4.25
+2026-12-11 09:11:16 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 432ms folio=F-4016 client=10.20.4.26
+2026-12-11 09:11:17 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 439ms folio=F-4017 client=10.20.4.27
+2026-12-11 09:11:18 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 446ms folio=F-4018 client=10.20.4.28
+2026-12-11 09:11:19 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 453ms folio=F-4019 client=10.20.4.29
+2026-12-11 09:11:20 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 460ms folio=F-4020 client=10.20.4.30
+2026-12-11 09:11:21 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 467ms folio=F-4021 client=10.20.4.31
+2026-12-11 09:11:22 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 474ms folio=F-4022 client=10.20.4.32
+2026-12-11 09:11:23 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 481ms folio=F-4023 client=10.20.4.33
+2026-12-11 09:11:24 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 488ms folio=F-4024 client=10.20.4.34
+2026-12-11 09:11:25 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 495ms folio=F-4025 client=10.20.4.35
+2026-12-11 09:11:26 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 322ms folio=F-4026 client=10.20.4.36
+2026-12-11 09:11:27 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 329ms folio=F-4027 client=10.20.4.37
+2026-12-11 09:11:28 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 336ms folio=F-4028 client=10.20.4.38
+2026-12-11 09:11:29 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 343ms folio=F-4029 client=10.20.4.39
+2026-12-11 09:11:30 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 350ms folio=F-4030 client=10.20.4.10
+2026-12-11 09:11:31 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 357ms folio=F-4031 client=10.20.4.11
+2026-12-11 09:11:32 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 364ms folio=F-4032 client=10.20.4.12
+2026-12-11 09:11:33 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 371ms folio=F-4033 client=10.20.4.13
+2026-12-11 09:11:34 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 378ms folio=F-4034 client=10.20.4.14
+2026-12-11 09:11:35 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 385ms folio=F-4035 client=10.20.4.15
+2026-12-11 09:11:36 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 392ms folio=F-4036 client=10.20.4.16
+2026-12-11 09:11:37 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 399ms folio=F-4037 client=10.20.4.17
+2026-12-11 09:11:38 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 406ms folio=F-4038 client=10.20.4.18
+2026-12-11 09:11:39 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 413ms folio=F-4039 client=10.20.4.19
+2026-12-11 09:11:40 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 420ms folio=F-4040 client=10.20.4.20
+2026-12-11 09:11:41 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 427ms folio=F-4041 client=10.20.4.21
+2026-12-11 09:11:42 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 434ms folio=F-4042 client=10.20.4.22
+2026-12-11 09:11:43 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 441ms folio=F-4043 client=10.20.4.23
+2026-12-11 09:11:44 INFO cfdi-controller: POST /api/v1/cfdi/timbrar 200 448ms folio=F-4044 client=10.20.4.24
+2026-12-11 09:13:01 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=11
+2026-12-11 09:13:02 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=12
+2026-12-11 09:13:03 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=13
+2026-12-11 09:13:04 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=14
+2026-12-11 09:13:05 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=15
+2026-12-11 09:13:06 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=16
+2026-12-11 09:13:07 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=17
+2026-12-11 09:13:08 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=18
+2026-12-11 09:13:09 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=19
+2026-12-11 09:13:10 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=20
+2026-12-11 09:13:11 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=21
+2026-12-11 09:13:12 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=22
+2026-12-11 09:13:13 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=23
+2026-12-11 09:13:14 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=24
+2026-12-11 09:13:15 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=25
+2026-12-11 09:13:16 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=26
+2026-12-11 09:13:17 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=27
+2026-12-11 09:13:18 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=28
+2026-12-11 09:13:19 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=29
+2026-12-11 09:13:20 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=30
+2026-12-11 09:13:21 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=31
+2026-12-11 09:13:22 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=32
+2026-12-11 09:13:23 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=33
+2026-12-11 09:13:24 WARN HikariPool-1: Pool stats total=20 active=20 idle=0 waiting=34
+2026-12-11 09:14:21 ERROR pac-client: ReadTimeout after 30000 ms operador=elena.soto@empresa-demo.mx endpoint=http://10.0.20.45:9090/timbrar
+2026-12-11 09:14:22 ERROR HikariPool-1: Connection is not available, request timed out after 30001ms (activas=20 en_espera=37)
+2026-12-11 09:14:22 ERROR cfdi-service: fallo timbrado folio=F-4119 api_key=demo_pac_key_7a8b9c0d1e2f3a4b5c6d activas=20 en_espera=37
+2026-12-11 09:14:24 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.21
+2026-12-11 09:14:25 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.22
+2026-12-11 09:14:26 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.23
+2026-12-11 09:14:27 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.24
+2026-12-11 09:14:28 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.25
+2026-12-11 09:14:29 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.26
+2026-12-11 09:14:30 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.27
+2026-12-11 09:14:31 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.28
+2026-12-11 09:14:32 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.29
+2026-12-11 09:14:33 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.30
+2026-12-11 09:14:34 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.31
+2026-12-11 09:14:35 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.32
+2026-12-11 09:14:36 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.33
+2026-12-11 09:14:37 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.34
+2026-12-11 09:14:38 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.35
+2026-12-11 09:14:39 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.36
+2026-12-11 09:14:40 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.37
+2026-12-11 09:14:41 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.38
+2026-12-11 09:14:42 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.39
+2026-12-11 09:14:43 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.40
+2026-12-11 09:14:44 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.41
+2026-12-11 09:14:45 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.42
+2026-12-11 09:14:46 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.43
+2026-12-11 09:14:47 WARN cfdi-controller: POST /api/v1/cfdi/timbrar 504 30012ms client=10.20.4.44

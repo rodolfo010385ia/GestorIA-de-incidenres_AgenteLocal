@@ -1,0 +1,98 @@
+2026-12-11 08:39:11 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.11 upstream=10.0.12.15:8443
+2026-12-11 08:39:12 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.12 upstream=10.0.12.15:8443
+2026-12-11 08:39:13 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.13 upstream=10.0.12.15:8443
+2026-12-11 08:39:14 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.14 upstream=10.0.12.15:8443
+2026-12-11 08:39:15 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.15 upstream=10.0.12.15:8443
+2026-12-11 08:39:16 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.16 upstream=10.0.12.15:8443
+2026-12-11 08:39:17 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.17 upstream=10.0.12.15:8443
+2026-12-11 08:39:18 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.18 upstream=10.0.12.15:8443
+2026-12-11 08:39:19 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.19 upstream=10.0.12.15:8443
+2026-12-11 08:39:20 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.20 upstream=10.0.12.15:8443
+2026-12-11 08:39:21 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.21 upstream=10.0.12.15:8443
+2026-12-11 08:39:22 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.22 upstream=10.0.12.15:8443
+2026-12-11 08:39:23 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.23 upstream=10.0.12.15:8443
+2026-12-11 08:39:24 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.24 upstream=10.0.12.15:8443
+2026-12-11 08:39:25 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.25 upstream=10.0.12.15:8443
+2026-12-11 08:39:26 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.26 upstream=10.0.12.15:8443
+2026-12-11 08:39:27 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.27 upstream=10.0.12.15:8443
+2026-12-11 08:39:28 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.28 upstream=10.0.12.15:8443
+2026-12-11 08:39:29 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.29 upstream=10.0.12.15:8443
+2026-12-11 08:39:30 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.10 upstream=10.0.12.15:8443
+2026-12-11 08:39:31 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.11 upstream=10.0.12.15:8443
+2026-12-11 08:39:32 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.12 upstream=10.0.12.15:8443
+2026-12-11 08:39:33 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.13 upstream=10.0.12.15:8443
+2026-12-11 08:39:34 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.14 upstream=10.0.12.15:8443
+2026-12-11 08:39:35 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.15 upstream=10.0.12.15:8443
+2026-12-11 08:39:36 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.16 upstream=10.0.12.15:8443
+2026-12-11 08:39:37 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.17 upstream=10.0.12.15:8443
+2026-12-11 08:39:38 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.18 upstream=10.0.12.15:8443
+2026-12-11 08:39:39 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.19 upstream=10.0.12.15:8443
+2026-12-11 08:39:40 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.20 upstream=10.0.12.15:8443
+2026-12-11 08:39:41 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.21 upstream=10.0.12.15:8443
+2026-12-11 08:39:42 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.22 upstream=10.0.12.15:8443
+2026-12-11 08:39:43 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.23 upstream=10.0.12.15:8443
+2026-12-11 08:39:44 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.24 upstream=10.0.12.15:8443
+2026-12-11 08:39:45 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.25 upstream=10.0.12.15:8443
+2026-12-11 08:39:46 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.26 upstream=10.0.12.15:8443
+2026-12-11 08:39:47 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.27 upstream=10.0.12.15:8443
+2026-12-11 08:39:48 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.28 upstream=10.0.12.15:8443
+2026-12-11 08:39:49 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.29 upstream=10.0.12.15:8443
+2026-12-11 08:39:50 INFO nginx-edge: GET /healthz 200 4ms client=10.14.2.10 upstream=10.0.12.15:8443
+2026-12-11 08:40:12 INFO auth-svc: loaded OAuth2 config db=postgresql://svc_prh:ClaveDemoRh2026!@10.0.12.21:5432/portal_rh_demo
+2026-12-11 08:40:16 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.31
+2026-12-11 08:40:17 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.32
+2026-12-11 08:40:18 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.33
+2026-12-11 08:40:19 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.34
+2026-12-11 08:40:20 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.35
+2026-12-11 08:40:21 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.36
+2026-12-11 08:40:22 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.37
+2026-12-11 08:40:23 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.38
+2026-12-11 08:40:24 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.39
+2026-12-11 08:40:25 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.40
+2026-12-11 08:40:26 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.41
+2026-12-11 08:40:27 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.42
+2026-12-11 08:40:28 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.43
+2026-12-11 08:40:29 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.44
+2026-12-11 08:40:30 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.45
+2026-12-11 08:40:31 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.46
+2026-12-11 08:40:32 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.47
+2026-12-11 08:40:33 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.48
+2026-12-11 08:40:34 INFO nginx-edge: GET /static/app.bundle.js 200 12ms client=10.14.5.49
+2026-12-11 08:41:07 ERROR nginx: upstream timed out (110) host=10.0.12.15 request="POST /oauth2/token HTTP/1.1" upstream="https://10.0.12.15:8443/token"
+2026-12-11 08:41:07 ERROR auth-svc: TLS handshake failed: certificate has expired (notAfter=2026-12-11T00:00:00Z subject=CN=auth-svc.interno.demo)
+2026-12-11 08:41:08 WARN auth-svc: usuario=raul.mendez@empresa-demo.mx intentos=4 origen=10.14.8.42 status=502
+2026-12-11 08:41:09 ERROR nginx: 502 Bad Gateway POST /login user=laura.vega@empresa-demo.mx upstream=10.0.12.15:8443
+2026-12-11 08:41:11 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.11 upstream=10.0.12.15:8443
+2026-12-11 08:41:12 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.12 upstream=10.0.12.15:8443
+2026-12-11 08:41:13 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.13 upstream=10.0.12.15:8443
+2026-12-11 08:41:14 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.14 upstream=10.0.12.15:8443
+2026-12-11 08:41:15 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.15 upstream=10.0.12.15:8443
+2026-12-11 08:41:16 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.16 upstream=10.0.12.15:8443
+2026-12-11 08:41:17 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.17 upstream=10.0.12.15:8443
+2026-12-11 08:41:18 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.18 upstream=10.0.12.15:8443
+2026-12-11 08:41:19 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.19 upstream=10.0.12.15:8443
+2026-12-11 08:41:20 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.20 upstream=10.0.12.15:8443
+2026-12-11 08:41:21 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.21 upstream=10.0.12.15:8443
+2026-12-11 08:41:22 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.22 upstream=10.0.12.15:8443
+2026-12-11 08:41:23 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.23 upstream=10.0.12.15:8443
+2026-12-11 08:41:24 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.24 upstream=10.0.12.15:8443
+2026-12-11 08:41:25 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.25 upstream=10.0.12.15:8443
+2026-12-11 08:41:26 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.26 upstream=10.0.12.15:8443
+2026-12-11 08:41:27 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.27 upstream=10.0.12.15:8443
+2026-12-11 08:41:28 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.28 upstream=10.0.12.15:8443
+2026-12-11 08:41:29 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.29 upstream=10.0.12.15:8443
+2026-12-11 08:41:30 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.30 upstream=10.0.12.15:8443
+2026-12-11 08:41:31 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.31 upstream=10.0.12.15:8443
+2026-12-11 08:41:32 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.32 upstream=10.0.12.15:8443
+2026-12-11 08:41:33 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.33 upstream=10.0.12.15:8443
+2026-12-11 08:41:34 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.34 upstream=10.0.12.15:8443
+2026-12-11 08:41:35 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.35 upstream=10.0.12.15:8443
+2026-12-11 08:41:36 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.36 upstream=10.0.12.15:8443
+2026-12-11 08:41:37 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.37 upstream=10.0.12.15:8443
+2026-12-11 08:41:38 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.38 upstream=10.0.12.15:8443
+2026-12-11 08:41:39 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.39 upstream=10.0.12.15:8443
+2026-12-11 08:41:40 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.40 upstream=10.0.12.15:8443
+2026-12-11 08:41:41 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.41 upstream=10.0.12.15:8443
+2026-12-11 08:41:42 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.42 upstream=10.0.12.15:8443
+2026-12-11 08:41:43 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.43 upstream=10.0.12.15:8443
+2026-12-11 08:41:44 WARN nginx-edge: POST /login 502 30004ms client=10.14.9.44 upstream=10.0.12.15:8443

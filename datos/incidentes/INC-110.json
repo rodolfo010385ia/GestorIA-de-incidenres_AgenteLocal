@@ -1,0 +1,11 @@
+{
+  "id": "INC-110",
+  "app_reportada": "Portal RH",
+  "titulo": "La foto de perfil no se actualiza",
+  "descripcion": "Una empleada subió una nueva foto de perfil en Portal RH hace dos horas, pero al recargar la página sigue apareciendo la imagen anterior.",
+  "ruta_log": "INC-110.log",
+  "severidad_reportada": "Baja",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T13:40:00Z",
+  "actualizado_en": "2026-12-11T13:40:00Z"
+}

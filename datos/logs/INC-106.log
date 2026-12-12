@@ -1,0 +1,80 @@
+2026-12-11 01:55:01 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:02 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:03 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:04 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:05 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:06 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:07 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:08 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:09 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:10 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:11 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:12 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:13 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:14 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:15 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:16 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:17 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:18 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:19 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:20 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:21 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:22 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:23 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:24 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:25 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:26 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:27 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:28 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:29 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:30 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:31 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:32 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:33 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:34 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:35 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:36 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:37 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:38 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:39 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:40 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:41 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 01:55:42 INFO quartz-scheduler: heartbeat node=nomina-01 ip=10.40.1.10 status=OK
+2026-12-11 01:55:43 INFO quartz-scheduler: heartbeat node=nomina-02 ip=10.40.1.11 status=OK
+2026-12-11 02:00:01 INFO quartz-scheduler: cron cierre_quincena started 02:00:01 pid=18422 node=nomina-01
+2026-12-11 02:00:03 ERROR quartz-scheduler: cron cierre_quincena started 02:00:03 (pid distinto pid=19104 node=nomina-02) recibos_generados=2 x 412
+2026-12-11 02:04:18 WARN nomina-batch: lote duplicado detectado notificar=nomina-ops@empresa-demo.mx db=oracle://svc_nom:ClaveNomDemo2026@10.40.1.20:1521/NOMINA
+2026-12-11 02:05:01 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:02 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:03 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:04 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:05 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:06 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:07 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:08 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:09 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:10 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:11 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:12 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:13 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:14 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:15 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:16 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:17 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:18 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:19 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:20 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:21 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:22 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:23 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:24 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:25 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:26 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:27 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:28 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:29 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:30 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:31 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:32 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:33 INFO nomina-api: GET /health 200 3ms node=nomina-01
+2026-12-11 02:05:34 INFO nomina-api: GET /health 200 3ms node=nomina-01

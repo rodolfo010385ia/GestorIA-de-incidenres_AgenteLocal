@@ -1,0 +1,77 @@
+2026-12-11 12:55:01 INFO sync-worker: ack msg=SKU-55701 delta=+2 broker=10.60.2.14:5672
+2026-12-11 12:55:02 INFO sync-worker: ack msg=SKU-55702 delta=+3 broker=10.60.2.14:5672
+2026-12-11 12:55:03 INFO sync-worker: ack msg=SKU-55703 delta=+4 broker=10.60.2.14:5672
+2026-12-11 12:55:04 INFO sync-worker: ack msg=SKU-55704 delta=+5 broker=10.60.2.14:5672
+2026-12-11 12:55:05 INFO sync-worker: ack msg=SKU-55705 delta=+6 broker=10.60.2.14:5672
+2026-12-11 12:55:06 INFO sync-worker: ack msg=SKU-55706 delta=+7 broker=10.60.2.14:5672
+2026-12-11 12:55:07 INFO sync-worker: ack msg=SKU-55707 delta=+8 broker=10.60.2.14:5672
+2026-12-11 12:55:08 INFO sync-worker: ack msg=SKU-55708 delta=+9 broker=10.60.2.14:5672
+2026-12-11 12:55:09 INFO sync-worker: ack msg=SKU-55709 delta=+10 broker=10.60.2.14:5672
+2026-12-11 12:55:10 INFO sync-worker: ack msg=SKU-55710 delta=+1 broker=10.60.2.14:5672
+2026-12-11 12:55:11 INFO sync-worker: ack msg=SKU-55711 delta=+2 broker=10.60.2.14:5672
+2026-12-11 12:55:12 INFO sync-worker: ack msg=SKU-55712 delta=+3 broker=10.60.2.14:5672
+2026-12-11 12:55:13 INFO sync-worker: ack msg=SKU-55713 delta=+4 broker=10.60.2.14:5672
+2026-12-11 12:55:14 INFO sync-worker: ack msg=SKU-55714 delta=+5 broker=10.60.2.14:5672
+2026-12-11 12:55:15 INFO sync-worker: ack msg=SKU-55715 delta=+6 broker=10.60.2.14:5672
+2026-12-11 12:55:16 INFO sync-worker: ack msg=SKU-55716 delta=+7 broker=10.60.2.14:5672
+2026-12-11 12:55:17 INFO sync-worker: ack msg=SKU-55717 delta=+8 broker=10.60.2.14:5672
+2026-12-11 12:55:18 INFO sync-worker: ack msg=SKU-55718 delta=+9 broker=10.60.2.14:5672
+2026-12-11 12:55:19 INFO sync-worker: ack msg=SKU-55719 delta=+10 broker=10.60.2.14:5672
+2026-12-11 12:55:20 INFO sync-worker: ack msg=SKU-55720 delta=+1 broker=10.60.2.14:5672
+2026-12-11 12:55:21 INFO sync-worker: ack msg=SKU-55721 delta=+2 broker=10.60.2.14:5672
+2026-12-11 12:55:22 INFO sync-worker: ack msg=SKU-55722 delta=+3 broker=10.60.2.14:5672
+2026-12-11 12:55:23 INFO sync-worker: ack msg=SKU-55723 delta=+4 broker=10.60.2.14:5672
+2026-12-11 12:55:24 INFO sync-worker: ack msg=SKU-55724 delta=+5 broker=10.60.2.14:5672
+2026-12-11 12:55:25 INFO sync-worker: ack msg=SKU-55725 delta=+6 broker=10.60.2.14:5672
+2026-12-11 12:55:26 INFO sync-worker: ack msg=SKU-55726 delta=+7 broker=10.60.2.14:5672
+2026-12-11 12:55:27 INFO sync-worker: ack msg=SKU-55727 delta=+8 broker=10.60.2.14:5672
+2026-12-11 12:55:28 INFO sync-worker: ack msg=SKU-55728 delta=+9 broker=10.60.2.14:5672
+2026-12-11 12:55:29 INFO sync-worker: ack msg=SKU-55729 delta=+10 broker=10.60.2.14:5672
+2026-12-11 12:55:30 INFO sync-worker: ack msg=SKU-55730 delta=+1 broker=10.60.2.14:5672
+2026-12-11 12:55:31 INFO sync-worker: ack msg=SKU-55731 delta=+2 broker=10.60.2.14:5672
+2026-12-11 12:55:32 INFO sync-worker: ack msg=SKU-55732 delta=+3 broker=10.60.2.14:5672
+2026-12-11 12:55:33 INFO sync-worker: ack msg=SKU-55733 delta=+4 broker=10.60.2.14:5672
+2026-12-11 12:55:34 INFO sync-worker: ack msg=SKU-55734 delta=+5 broker=10.60.2.14:5672
+2026-12-11 12:55:35 INFO sync-worker: ack msg=SKU-55735 delta=+6 broker=10.60.2.14:5672
+2026-12-11 12:55:36 INFO sync-worker: ack msg=SKU-55736 delta=+7 broker=10.60.2.14:5672
+2026-12-11 12:55:37 INFO sync-worker: ack msg=SKU-55737 delta=+8 broker=10.60.2.14:5672
+2026-12-11 12:55:38 INFO sync-worker: ack msg=SKU-55738 delta=+9 broker=10.60.2.14:5672
+2026-12-11 12:55:39 INFO sync-worker: ack msg=SKU-55739 delta=+10 broker=10.60.2.14:5672
+2026-12-11 12:55:40 INFO sync-worker: ack msg=SKU-55740 delta=+1 broker=10.60.2.14:5672
+2026-12-11 12:55:41 INFO sync-worker: ack msg=SKU-55741 delta=+2 broker=10.60.2.14:5672
+2026-12-11 12:55:42 INFO sync-worker: ack msg=SKU-55742 delta=+3 broker=10.60.2.14:5672
+2026-12-11 12:55:43 INFO sync-worker: ack msg=SKU-55743 delta=+4 broker=10.60.2.14:5672
+2026-12-11 12:55:44 INFO sync-worker: ack msg=SKU-55744 delta=+5 broker=10.60.2.14:5672
+2026-12-11 13:01:10 WARN sync-worker: ack timeout msg=SKU-55821 amqp=amqp://svc_inv:ClaveInvDemo2026@10.60.2.14:5672/inventario
+2026-12-11 13:01:12 WARN sync-worker: retry 1/3 msg=SKU-55821 delta=+40
+2026-12-11 13:01:15 ERROR sync-worker: retry 2/3 msg=SKU-55821 stock SKU-55821 +40 +40 (idempotency_key=missing)
+2026-12-11 13:01:16 INFO inventario-audit: alerta enviada a almacen@empresa-demo.mx
+2026-12-11 13:02:01 INFO sync-worker: ack msg=SKU-55901 delta=+5
+2026-12-11 13:02:02 INFO sync-worker: ack msg=SKU-55902 delta=+5
+2026-12-11 13:02:03 INFO sync-worker: ack msg=SKU-55903 delta=+5
+2026-12-11 13:02:04 INFO sync-worker: ack msg=SKU-55904 delta=+5
+2026-12-11 13:02:05 INFO sync-worker: ack msg=SKU-55905 delta=+5
+2026-12-11 13:02:06 INFO sync-worker: ack msg=SKU-55906 delta=+5
+2026-12-11 13:02:07 INFO sync-worker: ack msg=SKU-55907 delta=+5
+2026-12-11 13:02:08 INFO sync-worker: ack msg=SKU-55908 delta=+5
+2026-12-11 13:02:09 INFO sync-worker: ack msg=SKU-55909 delta=+5
+2026-12-11 13:02:10 INFO sync-worker: ack msg=SKU-55910 delta=+5
+2026-12-11 13:02:11 INFO sync-worker: ack msg=SKU-55911 delta=+5
+2026-12-11 13:02:12 INFO sync-worker: ack msg=SKU-55912 delta=+5
+2026-12-11 13:02:13 INFO sync-worker: ack msg=SKU-55913 delta=+5
+2026-12-11 13:02:14 INFO sync-worker: ack msg=SKU-55914 delta=+5
+2026-12-11 13:02:15 INFO sync-worker: ack msg=SKU-55915 delta=+5
+2026-12-11 13:02:16 INFO sync-worker: ack msg=SKU-55916 delta=+5
+2026-12-11 13:02:17 INFO sync-worker: ack msg=SKU-55917 delta=+5
+2026-12-11 13:02:18 INFO sync-worker: ack msg=SKU-55918 delta=+5
+2026-12-11 13:02:19 INFO sync-worker: ack msg=SKU-55919 delta=+5
+2026-12-11 13:02:20 INFO sync-worker: ack msg=SKU-55920 delta=+5
+2026-12-11 13:02:21 INFO sync-worker: ack msg=SKU-55921 delta=+5
+2026-12-11 13:02:22 INFO sync-worker: ack msg=SKU-55922 delta=+5
+2026-12-11 13:02:23 INFO sync-worker: ack msg=SKU-55923 delta=+5
+2026-12-11 13:02:24 INFO sync-worker: ack msg=SKU-55924 delta=+5
+2026-12-11 13:02:25 INFO sync-worker: ack msg=SKU-55925 delta=+5
+2026-12-11 13:02:26 INFO sync-worker: ack msg=SKU-55926 delta=+5
+2026-12-11 13:02:27 INFO sync-worker: ack msg=SKU-55927 delta=+5
+2026-12-11 13:02:28 INFO sync-worker: ack msg=SKU-55928 delta=+5
+2026-12-11 13:02:29 INFO sync-worker: ack msg=SKU-55929 delta=+5

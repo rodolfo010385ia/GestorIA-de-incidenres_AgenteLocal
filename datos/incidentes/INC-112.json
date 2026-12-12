@@ -1,0 +1,11 @@
+{
+  "id": "INC-112",
+  "app_reportada": "Intranet",
+  "titulo": "La búsqueda devuelve documentos viejos",
+  "descripcion": "Al buscar circulares publicadas esta semana en el buscador interno solo aparecen versiones de noviembre y principios de diciembre.",
+  "ruta_log": "INC-112.log",
+  "severidad_reportada": "Media",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T15:00:00Z",
+  "actualizado_en": "2026-12-11T15:00:00Z"
+}

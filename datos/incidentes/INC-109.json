@@ -1,0 +1,11 @@
+{
+  "id": "INC-109",
+  "app_reportada": "sistema de inventario",
+  "titulo": "Existencias duplicadas tras sincronizar",
+  "descripcion": "Almacén reporta que tras la sincronización de entradas del mediodía el producto SKU-55821 apareció con el doble de piezas agregadas.",
+  "ruta_log": "INC-109.log",
+  "severidad_reportada": "Media",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T13:05:00Z",
+  "actualizado_en": "2026-12-11T13:05:00Z"
+}

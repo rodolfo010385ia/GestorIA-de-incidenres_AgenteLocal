@@ -1,0 +1,11 @@
+{
+  "id": "INC-101",
+  "app_reportada": "portal de rh",
+  "titulo": "Error 502 al iniciar sesión",
+  "descripcion": "Varios colaboradores reportan error 502 Bad Gateway al intentar entrar al portal de recursos humanos desde las 08:40. El fallo ocurre justo después de enviar usuario y contraseña.",
+  "ruta_log": "INC-101.log",
+  "severidad_reportada": "Alta",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T08:42:10Z",
+  "actualizado_en": "2026-12-11T08:42:10Z"
+}

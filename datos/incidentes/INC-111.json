@@ -1,0 +1,11 @@
+{
+  "id": "INC-111",
+  "app_reportada": "facturacion cfdi",
+  "titulo": "Token de API visible en el log",
+  "descripcion": "Durante una revisión rutinaria del log de producción del servicio de facturación se detectó un encabezado Authorization con token Bearer escrito en texto claro.",
+  "ruta_log": "INC-111.log",
+  "severidad_reportada": "Alta",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T14:12:00Z",
+  "actualizado_en": "2026-12-11T14:12:00Z"
+}

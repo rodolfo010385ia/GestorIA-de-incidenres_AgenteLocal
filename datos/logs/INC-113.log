@@ -1,0 +1,77 @@
+2026-12-11 15:28:01 INFO express: GET /api/agenda 200 16ms ip=192.168.12.11
+2026-12-11 15:28:02 INFO express: GET /api/agenda 200 16ms ip=192.168.12.12
+2026-12-11 15:28:03 INFO express: GET /api/agenda 200 16ms ip=192.168.12.13
+2026-12-11 15:28:04 INFO express: GET /api/agenda 200 16ms ip=192.168.12.14
+2026-12-11 15:28:05 INFO express: GET /api/agenda 200 16ms ip=192.168.12.15
+2026-12-11 15:28:06 INFO express: GET /api/agenda 200 16ms ip=192.168.12.16
+2026-12-11 15:28:07 INFO express: GET /api/agenda 200 16ms ip=192.168.12.17
+2026-12-11 15:28:08 INFO express: GET /api/agenda 200 16ms ip=192.168.12.18
+2026-12-11 15:28:09 INFO express: GET /api/agenda 200 16ms ip=192.168.12.19
+2026-12-11 15:28:10 INFO express: GET /api/agenda 200 16ms ip=192.168.12.20
+2026-12-11 15:28:11 INFO express: GET /api/agenda 200 16ms ip=192.168.12.21
+2026-12-11 15:28:12 INFO express: GET /api/agenda 200 16ms ip=192.168.12.22
+2026-12-11 15:28:13 INFO express: GET /api/agenda 200 16ms ip=192.168.12.23
+2026-12-11 15:28:14 INFO express: GET /api/agenda 200 16ms ip=192.168.12.24
+2026-12-11 15:28:15 INFO express: GET /api/agenda 200 16ms ip=192.168.12.25
+2026-12-11 15:28:16 INFO express: GET /api/agenda 200 16ms ip=192.168.12.26
+2026-12-11 15:28:17 INFO express: GET /api/agenda 200 16ms ip=192.168.12.27
+2026-12-11 15:28:18 INFO express: GET /api/agenda 200 16ms ip=192.168.12.28
+2026-12-11 15:28:19 INFO express: GET /api/agenda 200 16ms ip=192.168.12.29
+2026-12-11 15:28:20 INFO express: GET /api/agenda 200 16ms ip=192.168.12.30
+2026-12-11 15:28:21 INFO express: GET /api/agenda 200 16ms ip=192.168.12.31
+2026-12-11 15:28:22 INFO express: GET /api/agenda 200 16ms ip=192.168.12.32
+2026-12-11 15:28:23 INFO express: GET /api/agenda 200 16ms ip=192.168.12.33
+2026-12-11 15:28:24 INFO express: GET /api/agenda 200 16ms ip=192.168.12.34
+2026-12-11 15:28:25 INFO express: GET /api/agenda 200 16ms ip=192.168.12.35
+2026-12-11 15:28:26 INFO express: GET /api/agenda 200 16ms ip=192.168.12.36
+2026-12-11 15:28:27 INFO express: GET /api/agenda 200 16ms ip=192.168.12.37
+2026-12-11 15:28:28 INFO express: GET /api/agenda 200 16ms ip=192.168.12.38
+2026-12-11 15:28:29 INFO express: GET /api/agenda 200 16ms ip=192.168.12.39
+2026-12-11 15:28:30 INFO express: GET /api/agenda 200 16ms ip=192.168.12.40
+2026-12-11 15:28:31 INFO express: GET /api/agenda 200 16ms ip=192.168.12.41
+2026-12-11 15:28:32 INFO express: GET /api/agenda 200 16ms ip=192.168.12.42
+2026-12-11 15:28:33 INFO express: GET /api/agenda 200 16ms ip=192.168.12.43
+2026-12-11 15:28:34 INFO express: GET /api/agenda 200 16ms ip=192.168.12.44
+2026-12-11 15:28:35 INFO express: GET /api/agenda 200 16ms ip=192.168.12.45
+2026-12-11 15:28:36 INFO express: GET /api/agenda 200 16ms ip=192.168.12.46
+2026-12-11 15:28:37 INFO express: GET /api/agenda 200 16ms ip=192.168.12.47
+2026-12-11 15:28:38 INFO express: GET /api/agenda 200 16ms ip=192.168.12.48
+2026-12-11 15:28:39 INFO express: GET /api/agenda 200 16ms ip=192.168.12.49
+2026-12-11 15:28:40 INFO express: GET /api/agenda 200 16ms ip=192.168.12.10
+2026-12-11 15:28:41 INFO express: GET /api/agenda 200 16ms ip=192.168.12.11
+2026-12-11 15:28:42 INFO express: GET /api/agenda 200 16ms ip=192.168.12.12
+2026-12-11 15:28:43 INFO express: GET /api/agenda 200 16ms ip=192.168.12.13
+2026-12-11 15:28:44 INFO express: GET /api/agenda 200 16ms ip=192.168.12.14
+2026-12-11 15:28:45 INFO express: GET /api/agenda 200 16ms ip=192.168.12.15
+2026-12-11 15:32:01 WARN auth: failed_login user=jorge.salas@empresa-demo.mx ip=192.168.12.74 intentos=1
+2026-12-11 15:32:18 WARN auth: failed_login user=jorge.salas@empresa-demo.mx ip=192.168.12.74 intentos=2
+2026-12-11 15:32:31 WARN auth: lockout user=jorge.salas@empresa-demo.mx ip=192.168.12.74 intentos=3 policy=max_3_attempts
+2026-12-11 15:33:01 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:02 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:03 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:04 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:05 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:06 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:07 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:08 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:09 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:10 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:11 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:12 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:13 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:14 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:15 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:16 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:17 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:18 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:19 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:20 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:21 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:22 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:23 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:24 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:25 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:26 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:27 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:28 INFO express: GET /api/dashboard 200 22ms
+2026-12-11 15:33:29 INFO express: GET /api/dashboard 200 22ms

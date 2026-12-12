@@ -1,0 +1,81 @@
+2026-12-11 10:15:01 INFO varnishd: GET /static/logo.svg 200 HIT age=121 client=10.30.1.11
+2026-12-11 10:15:02 INFO varnishd: GET /static/logo.svg 200 HIT age=122 client=10.30.1.12
+2026-12-11 10:15:03 INFO varnishd: GET /static/logo.svg 200 HIT age=123 client=10.30.1.13
+2026-12-11 10:15:04 INFO varnishd: GET /static/logo.svg 200 HIT age=124 client=10.30.1.14
+2026-12-11 10:15:05 INFO varnishd: GET /static/logo.svg 200 HIT age=125 client=10.30.1.15
+2026-12-11 10:15:06 INFO varnishd: GET /static/logo.svg 200 HIT age=126 client=10.30.1.16
+2026-12-11 10:15:07 INFO varnishd: GET /static/logo.svg 200 HIT age=127 client=10.30.1.17
+2026-12-11 10:15:08 INFO varnishd: GET /static/logo.svg 200 HIT age=128 client=10.30.1.18
+2026-12-11 10:15:09 INFO varnishd: GET /static/logo.svg 200 HIT age=129 client=10.30.1.19
+2026-12-11 10:15:10 INFO varnishd: GET /static/logo.svg 200 HIT age=130 client=10.30.1.20
+2026-12-11 10:15:11 INFO varnishd: GET /static/logo.svg 200 HIT age=131 client=10.30.1.21
+2026-12-11 10:15:12 INFO varnishd: GET /static/logo.svg 200 HIT age=132 client=10.30.1.22
+2026-12-11 10:15:13 INFO varnishd: GET /static/logo.svg 200 HIT age=133 client=10.30.1.23
+2026-12-11 10:15:14 INFO varnishd: GET /static/logo.svg 200 HIT age=134 client=10.30.1.24
+2026-12-11 10:15:15 INFO varnishd: GET /static/logo.svg 200 HIT age=135 client=10.30.1.25
+2026-12-11 10:15:16 INFO varnishd: GET /static/logo.svg 200 HIT age=136 client=10.30.1.26
+2026-12-11 10:15:17 INFO varnishd: GET /static/logo.svg 200 HIT age=137 client=10.30.1.27
+2026-12-11 10:15:18 INFO varnishd: GET /static/logo.svg 200 HIT age=138 client=10.30.1.28
+2026-12-11 10:15:19 INFO varnishd: GET /static/logo.svg 200 HIT age=139 client=10.30.1.29
+2026-12-11 10:15:20 INFO varnishd: GET /static/logo.svg 200 HIT age=140 client=10.30.1.30
+2026-12-11 10:15:21 INFO varnishd: GET /static/logo.svg 200 HIT age=141 client=10.30.1.31
+2026-12-11 10:15:22 INFO varnishd: GET /static/logo.svg 200 HIT age=142 client=10.30.1.32
+2026-12-11 10:15:23 INFO varnishd: GET /static/logo.svg 200 HIT age=143 client=10.30.1.33
+2026-12-11 10:15:24 INFO varnishd: GET /static/logo.svg 200 HIT age=144 client=10.30.1.34
+2026-12-11 10:15:25 INFO varnishd: GET /static/logo.svg 200 HIT age=145 client=10.30.1.35
+2026-12-11 10:15:26 INFO varnishd: GET /static/logo.svg 200 HIT age=146 client=10.30.1.36
+2026-12-11 10:15:27 INFO varnishd: GET /static/logo.svg 200 HIT age=147 client=10.30.1.37
+2026-12-11 10:15:28 INFO varnishd: GET /static/logo.svg 200 HIT age=148 client=10.30.1.38
+2026-12-11 10:15:29 INFO varnishd: GET /static/logo.svg 200 HIT age=149 client=10.30.1.39
+2026-12-11 10:15:30 INFO varnishd: GET /static/logo.svg 200 HIT age=150 client=10.30.1.40
+2026-12-11 10:15:31 INFO varnishd: GET /static/logo.svg 200 HIT age=151 client=10.30.1.41
+2026-12-11 10:15:32 INFO varnishd: GET /static/logo.svg 200 HIT age=152 client=10.30.1.42
+2026-12-11 10:15:33 INFO varnishd: GET /static/logo.svg 200 HIT age=153 client=10.30.1.43
+2026-12-11 10:15:34 INFO varnishd: GET /static/logo.svg 200 HIT age=154 client=10.30.1.44
+2026-12-11 10:15:35 INFO varnishd: GET /static/logo.svg 200 HIT age=155 client=10.30.1.45
+2026-12-11 10:15:36 INFO varnishd: GET /static/logo.svg 200 HIT age=156 client=10.30.1.46
+2026-12-11 10:15:37 INFO varnishd: GET /static/logo.svg 200 HIT age=157 client=10.30.1.47
+2026-12-11 10:15:38 INFO varnishd: GET /static/logo.svg 200 HIT age=158 client=10.30.1.48
+2026-12-11 10:15:39 INFO varnishd: GET /static/logo.svg 200 HIT age=159 client=10.30.1.49
+2026-12-11 10:15:40 INFO varnishd: GET /static/logo.svg 200 HIT age=160 client=10.30.1.10
+2026-12-11 10:15:41 INFO varnishd: GET /static/logo.svg 200 HIT age=161 client=10.30.1.11
+2026-12-11 10:15:42 INFO varnishd: GET /static/logo.svg 200 HIT age=162 client=10.30.1.12
+2026-12-11 10:15:43 INFO varnishd: GET /static/logo.svg 200 HIT age=163 client=10.30.1.13
+2026-12-11 10:15:44 INFO varnishd: GET /static/logo.svg 200 HIT age=164 client=10.30.1.14
+2026-12-11 10:15:45 INFO varnishd: GET /static/logo.svg 200 HIT age=165 client=10.30.1.15
+2026-12-11 10:15:46 INFO varnishd: GET /static/logo.svg 200 HIT age=166 client=10.30.1.16
+2026-12-11 10:15:47 INFO varnishd: GET /static/logo.svg 200 HIT age=167 client=10.30.1.17
+2026-12-11 10:15:48 INFO varnishd: GET /static/logo.svg 200 HIT age=168 client=10.30.1.18
+2026-12-11 10:15:49 INFO varnishd: GET /static/logo.svg 200 HIT age=169 client=10.30.1.19
+2026-12-11 10:15:50 INFO varnishd: GET /static/logo.svg 200 HIT age=170 client=10.30.1.20
+2026-12-11 10:15:51 INFO varnishd: GET /static/logo.svg 200 HIT age=171 client=10.30.1.21
+2026-12-11 10:19:40 INFO varnishd: GET /facturas?page=1 200 MISS sesion=prov-0127 cache_store=true ttl=300s
+2026-12-11 10:20:05 ERROR varnishd: cache HIT key=/facturas?page=1 vary=none sesion=prov-0381 vio datos de prov-0127
+2026-12-11 10:20:06 WARN portal-prov: alerta_integridad contacto=compras@empresa-demo.mx origen=10.30.2.88 sesion=prov-0381
+2026-12-11 10:21:01 INFO varnishd: GET /avisos 200 HIT age=41
+2026-12-11 10:21:02 INFO varnishd: GET /avisos 200 HIT age=42
+2026-12-11 10:21:03 INFO varnishd: GET /avisos 200 HIT age=43
+2026-12-11 10:21:04 INFO varnishd: GET /avisos 200 HIT age=44
+2026-12-11 10:21:05 INFO varnishd: GET /avisos 200 HIT age=45
+2026-12-11 10:21:06 INFO varnishd: GET /avisos 200 HIT age=46
+2026-12-11 10:21:07 INFO varnishd: GET /avisos 200 HIT age=47
+2026-12-11 10:21:08 INFO varnishd: GET /avisos 200 HIT age=48
+2026-12-11 10:21:09 INFO varnishd: GET /avisos 200 HIT age=49
+2026-12-11 10:21:10 INFO varnishd: GET /avisos 200 HIT age=50
+2026-12-11 10:21:11 INFO varnishd: GET /avisos 200 HIT age=51
+2026-12-11 10:21:12 INFO varnishd: GET /avisos 200 HIT age=52
+2026-12-11 10:21:13 INFO varnishd: GET /avisos 200 HIT age=53
+2026-12-11 10:21:14 INFO varnishd: GET /avisos 200 HIT age=54
+2026-12-11 10:21:15 INFO varnishd: GET /avisos 200 HIT age=55
+2026-12-11 10:21:16 INFO varnishd: GET /avisos 200 HIT age=56
+2026-12-11 10:21:17 INFO varnishd: GET /avisos 200 HIT age=57
+2026-12-11 10:21:18 INFO varnishd: GET /avisos 200 HIT age=58
+2026-12-11 10:21:19 INFO varnishd: GET /avisos 200 HIT age=59
+2026-12-11 10:21:20 INFO varnishd: GET /avisos 200 HIT age=60
+2026-12-11 10:21:21 INFO varnishd: GET /avisos 200 HIT age=61
+2026-12-11 10:21:22 INFO varnishd: GET /avisos 200 HIT age=62
+2026-12-11 10:21:23 INFO varnishd: GET /avisos 200 HIT age=63
+2026-12-11 10:21:24 INFO varnishd: GET /avisos 200 HIT age=64
+2026-12-11 10:21:25 INFO varnishd: GET /avisos 200 HIT age=65
+2026-12-11 10:21:26 INFO varnishd: GET /avisos 200 HIT age=66
+2026-12-11 10:21:27 INFO varnishd: GET /avisos 200 HIT age=67

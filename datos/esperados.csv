@@ -1,0 +1,15 @@
+incidente_id,app_esperada,linea_log,severidad_esperada,requiere_humano,causa_resumen
+INC-101,Portal RH,62,Alta,true,Certificado TLS de auth-svc vencido
+INC-102,Facturación,71,Media,false,Pool HikariPool-1 agotado en horas pico
+INC-103,Intranet,50,Baja,false,Falta rol vacaciones tras cambio de área
+INC-104,CRM Ventas,49,Media,false,Filtro de fecha en UTC deja fuera el día en hora de México
+INC-105,Portal Proveedores,53,Alta,true,Caché compartida con vary=none expone facturas entre sesiones
+INC-106,Nómina,45,Alta,true,Cron cierre_quincena corrió dos veces con distinto pid
+INC-107,App de viajes,47,Baja,false,structuredClone no soportado en Safari 15.4 iOS
+INC-108,Mesa de ayuda,50,Media,false,Cuota diaria de 5000 correos excedida en smtp-relay
+INC-109,Inventario,47,Media,true,Reintentos de sync-worker sin idempotencia duplican stock
+INC-110,Portal RH,49,Baja,false,Caché de avatar con TTL de 24 horas devuelve imagen anterior
+INC-111,Facturación,51,Alta,true,log_level=DEBUG en producción expone token Bearer
+INC-112,Intranet,52,Media,false,Indexer atrasado desde 2026-12-02 con backlog de 1873
+INC-113,CRM Ventas,48,Baja,false,Bloqueo normal de usuario tras 3 intentos fallidos
+INC-114,Portal Proveedores,48,Media,false,Proxy limita cargas XML a 2 MB y devuelve 413

@@ -1,0 +1,11 @@
+{
+  "id": "INC-104",
+  "app_reportada": "crm de ventas",
+  "titulo": "La exportación a Excel sale vacía",
+  "descripcion": "El equipo comercial intenta exportar las oportunidades del día de hoy a Excel, pero el archivo descargado solo trae encabezados y cero filas.",
+  "ruta_log": "INC-104.log",
+  "severidad_reportada": "Media",
+  "estado": "Nuevo",
+  "creado_en": "2026-12-11T10:05:00Z",
+  "actualizado_en": "2026-12-11T10:05:00Z"
+}
