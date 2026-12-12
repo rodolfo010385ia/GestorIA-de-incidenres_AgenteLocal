@@ -175,7 +175,7 @@ Solo deben aparecer `127.0.0.1:8000` y `127.0.0.1:8501`.
 Los manifiestos de dependencias se encuentran en `sbom/`:
 
 - [`sbom/python.cdx.json`](sbom/python.cdx.json): generado con `cyclonedx-py` **9.0.2** (`cyclonedx-bom==9.0.2`).
-- [`sbom/ovms.cdx.json`](sbom/ovms.cdx.json): generado con `syft` sobre `openvino/model_server:2026.5.0`.
+- [`sbom/ovms.cdx.json`](sbom/ovms.cdx.json): generado con `syft` **1.57.2** sobre `openvino/model_server:2026.5.0`.
 
 Para regenerarlos:
 
