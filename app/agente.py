@@ -4,6 +4,7 @@ import json
 import logging
 import re
 import sqlite3
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -149,12 +150,18 @@ def _diagnosticar(
     historial: list[_Observacion] = []
     vistas: set[int] = set()
     pasos = 0
+
+    def ejecutar(nombre: str, argumentos: dict | str) -> tuple[dict, bool]:
+        nonlocal pasos
+        res, paso = herramientas.ejecutar(con, ej.id, nombre, argumentos, politicas)
+        pasos = paso.n
+        if res.get("error") == "La herramienta falló":
+            raise RuntimeError("Fallo interno de herramienta")
+        return res, paso.permitido
+
     for nombre in _LECTURAS:
         if nombre in politicas.herramientas and pasos < politicas.max_pasos - 1:
-            res, paso = herramientas.ejecutar(
-                con, ej.id, nombre, {"incidente_id": ej.incidente_id}, politicas
-            )
-            pasos = paso.n
+            res, _ = ejecutar(nombre, {"incidente_id": ej.incidente_id})
             historial.append(_resumir(nombre, res))
 
     reintento = False
@@ -187,11 +194,8 @@ def _diagnosticar(
         for llamada in respuesta["tool_calls"]:
             funcion = llamada["function"]
             nombre = funcion["name"]
-            res, paso = herramientas.ejecutar(
-                con, ej.id, nombre, _argumentos(funcion, ej.incidente_id), politicas
-            )
-            pasos = paso.n
-            if nombre == _PROPONER and paso.permitido:
+            res, permitido = ejecutar(nombre, _argumentos(funcion, ej.incidente_id))
+            if nombre == _PROPONER and permitido:
                 if "error" not in res:
                     return Dictamen.model_validate(res), vistas
                 if reintento or pasos == politicas.max_pasos:
@@ -207,8 +211,44 @@ def _diagnosticar(
     raise _SinPropuesta
 
 
-def run_incidente(
+class _EscriturasPendientes(nullcontext):
+    """Las escrituras de db usan `with con`; el cierre las confirma juntas al cambiar el estado."""
+
+    def __init__(self, con: sqlite3.Connection) -> None:
+        super().__init__(con)
+        self.execute = con.execute
+
+
+def _finalizar(
     con: sqlite3.Connection,
+    ej: Ejecucion,
+    estado: Estado,
+    d: Dictamen | None,
+    revision: ResultadoRevision,
+    inicio: float,
+) -> None:
+    # Un fallo en métricas o transición revierte también el dictamen. cambiar_estado usa
+    # la conexión real para confirmar toda la transacción antes de auditarla.
+    with con:
+        pendientes = _EscriturasPendientes(con)
+        if d is not None:
+            db.guardar_dictamen(pendientes, ej.id, d, revision)
+        if ej.id is not None:
+            db.cerrar_ejecucion(
+                pendientes,
+                ej.id,
+                estado=estado,
+                ttft_ms=ej.ttft_ms,
+                tokens_generados=ej.tokens_generados,
+                tokens_por_s=ej.tokens_por_s,
+                latencia_ms=round((perf_counter() - inicio) * 1000),
+                json_valido=d is not None,
+            )
+        db.cambiar_estado(con, ej.incidente_id, estado, "agente", revision.motivo or "")
+
+
+def run_incidente(
+    con,
     incidente_id: str,
     cliente: ClienteLLM,
     politicas: Politicas,
@@ -225,26 +265,13 @@ def run_incidente(
         inc = db.obtener_incidente(con, incidente_id)
         d, vistas = _diagnosticar(con, ej, cliente, politicas)
         revision = revisar(d, inc, politicas, vistas)
-        if d is not None:
-            db.guardar_dictamen(con, ej.id, d, revision)
         estado = Estado.REQUIERE_HUMANO if revision.requiere_humano else Estado.DIAGNOSTICADO
-        db.cambiar_estado(con, incidente_id, estado, "agente", revision.motivo or "")
+        _finalizar(con, ej, estado, d, revision, inicio)
     except Exception as exc:
         # Las excepciones del cliente pueden incluir el prompt. Registra solo su tipo.
         _log.warning("No se completó el triage (%s)", type(exc).__name__)
         d = None
         estado = Estado.ERROR
         revision = ResultadoRevision(requiere_humano=True, motivo="error")
-        db.cambiar_estado(con, incidente_id, estado, "agente", revision.motivo)
-    if ej.id is not None:
-        db.cerrar_ejecucion(
-            con,
-            ej.id,
-            estado=estado,
-            ttft_ms=ej.ttft_ms,
-            tokens_generados=ej.tokens_generados,
-            tokens_por_s=ej.tokens_por_s,
-            latencia_ms=round((perf_counter() - inicio) * 1000),
-            json_valido=d is not None,
-        )
+        _finalizar(con, ej, estado, d, revision, inicio)
     return d, revision
