@@ -162,3 +162,24 @@ def test_perfil_maquina_lee_json_y_es_tolerante(tmp_repo: Path) -> None:
     perfil = {"maquina": "MacBookPro16,1", "cpu": "Intel Core i9-9880H", "npu": "ninguna"}
     (salidas / "perfil_maquina.json").write_text(json.dumps(perfil), encoding="utf-8")
     assert metricas.perfil_maquina() == perfil
+
+
+def test_instantanea_con_docker_lento_usa_la_ultima_lectura(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """`docker stats` tarda ~2 s en la Mac: la llamada no espera de más y la siguiente lo ve."""
+    salida_docker = json.dumps({"CPUPerc": "50.00%", "MemUsage": "3.5GiB / 8GiB"})
+
+    def _lento(*args, **kwargs):
+        time.sleep(0.3)
+        return SimpleNamespace(returncode=0, stdout=salida_docker + "\n", stderr="")
+
+    monkeypatch.setattr(metricas, "_ESPERA_S", 0.05)
+    monkeypatch.setattr(metricas, "_ovms_ultima", None)
+    monkeypatch.setattr(metricas.subprocess, "run", _lento)
+
+    inicio = time.perf_counter()
+    assert metricas.instantanea()["ovms"] is None
+    assert time.perf_counter() - inicio < 0.3
+    time.sleep(0.4)
+    assert metricas.instantanea()["ovms"] == {"cpu_pct": 50.0, "ram_mb": 3584.0}

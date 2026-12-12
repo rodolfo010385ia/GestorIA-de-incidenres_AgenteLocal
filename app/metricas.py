@@ -3,6 +3,7 @@
 import json
 import re
 import subprocess
+import threading
 from pathlib import Path
 
 import psutil
@@ -47,6 +48,15 @@ def _a_pct(texto: str) -> float | None:
         return None
 
 
+# `docker stats --no-stream` tarda ~2 s en esta Mac (espera dos muestras). Se consulta en un
+# hilo con más margen y `instantanea` espera poco: si no llega, usa la última lectura (G-B).
+_DOCKER_TIMEOUT_S = 5.0
+_ESPERA_S = 1.0
+_ovms_ultima: dict[str, float] | None = None
+_ovms_hilo: threading.Thread | None = None
+_ovms_lock = threading.Lock()
+
+
 def _leer_ovms_docker() -> dict[str, float] | None:
     """Consulta `docker stats ovms` de forma tolerante si Docker no está disponible."""
     try:
@@ -54,7 +64,7 @@ def _leer_ovms_docker() -> dict[str, float] | None:
             ["docker", "stats", "ovms", "--no-stream", "--format", "json"],
             capture_output=True,
             text=True,
-            timeout=1.0,
+            timeout=_DOCKER_TIMEOUT_S,
             check=False,
         )
     except (FileNotFoundError, subprocess.TimeoutExpired, OSError):
@@ -79,6 +89,26 @@ def _leer_ovms_docker() -> dict[str, float] | None:
     return {"cpu_pct": cpu_pct, "ram_mb": ram_mb}
 
 
+def _refrescar_ovms() -> None:
+    global _ovms_ultima
+    valor = _leer_ovms_docker()
+    with _ovms_lock:
+        _ovms_ultima = valor
+
+
+def _ovms() -> dict[str, float] | None:
+    """Lanza una lectura si no hay otra en curso y espera hasta `_ESPERA_S` por ella."""
+    global _ovms_hilo
+    with _ovms_lock:
+        if _ovms_hilo is None or not _ovms_hilo.is_alive():
+            _ovms_hilo = threading.Thread(target=_refrescar_ovms, daemon=True)
+            _ovms_hilo.start()
+        hilo = _ovms_hilo
+    hilo.join(timeout=_ESPERA_S)
+    with _ovms_lock:
+        return _ovms_ultima
+
+
 def instantanea() -> dict:
     """Devuelve una fotografía rápida del uso de máquina, OVMS y configuración activa."""
     mem = psutil.virtual_memory()
@@ -87,7 +117,7 @@ def instantanea() -> dict:
         "cpu_pct": round(float(psutil.cpu_percent(interval=None)), 1),
         "ram_usada_gb": round(mem.used / (1024**3), 2),
         "ram_total_gb": round(mem.total / (1024**3), 2),
-        "ovms": _leer_ovms_docker(),
+        "ovms": _ovms(),
         "gpu": "no usada",
         "npu": "no disponible",
         "modelo": cfg["MODELO"],
