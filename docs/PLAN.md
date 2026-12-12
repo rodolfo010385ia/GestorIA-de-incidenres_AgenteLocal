@@ -14,6 +14,8 @@ Las etiquetas son las que se usan en `MEMORY.md` y en la línea `Agente:` de los
 
 Formato de etiqueta: `Proveedor/Modelo/esfuerzo`, por ejemplo `OpenAI/Sol/alto`.
 
+Excepción: T17 corre en el canal `video-entregable-5` de Claude Duet, donde no se elige modelo ni esfuerzo. Su etiqueta es `Claude/Duet`.
+
 > Supuesto a confirmar: el orden de capacidad de los modelos de OpenAI y Gemini se tomó del orden en que los listaste. Si alguno es distinto, basta con cambiar esta tabla y la de asignación; las specs no dependen del nombre.
 
 "Esfuerzo" es el nivel de razonamiento que eliges en la herramienta: **bajo** para tareas mecánicas, **medio** para código con contrato claro, **alto** para diseño, seguridad o integración difícil.
@@ -47,6 +49,8 @@ Criterio: el modelo más capaz va donde un error cuesta más (seguridad, núcleo
 | T14 | **Compuerta C** | Claude/Opus/alto | OpenAI/Astra/alto | Tu Mac | Verificar todo contra la rúbrica antes de empaquetar |
 | T15 | F-11 Entrega y soberanía | Gemini/Neon/medio | OpenAI/Tierra/medio | Tu Mac | SBOM, paquete, README, SOVEREIGNTY y RISKS |
 | T16 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | Claude/Haiku/medio | Cualquier lugar | Documento a partir de lo ya construido |
+| T17 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | Gemini/Neon/medio | Claude Duet (canal `video-entregable-5`) | Ahí está el guion de trabajo (Claude Doc) y ese Claude lee el repositorio; el alterno, documento largo |
+| T18 | F-14 Script de grabación y narración | OpenAI/Sol/alto | Claude/Sonnet/alto | **Tu Mac** para ensayar y grabar | Scripts y automatización (Playwright, Terminal, Docker, Wi-Fi, ffmpeg) donde un error arruina la toma |
 
 Entre cada turno hay un paso de integración del orquestador (Claude/Sonnet/medio), corto.
 
@@ -54,8 +58,8 @@ Entre cada turno hay un paso de integración del orquestador (Claude/Sonnet/medi
 
 | Proveedor | Turnos de implementación | Esfuerzo alto | Además |
 | --- | --- | --- | --- |
-| Claude | 3 (F-02, F-04, F-05) | 2 | Orquestador en cada cambio de turno y 3 compuertas |
-| OpenAI | 5 (F-00, F-03, F-06, F-08, F-10) | 3 | |
+| Claude | 3 (F-02, F-04, F-05) | 2 | Orquestador en cada cambio de turno, 3 compuertas y F-13 en Claude Duet |
+| OpenAI | 6 (F-00, F-03, F-06, F-08, F-10, F-14) | 4 | |
 | Gemini | 5 (F-01, F-07, F-09, F-11, F-12) | 1 | |
 
 Claude carga la orquestación, así que recibe menos features.
@@ -94,6 +98,8 @@ flowchart LR
   F10 --> GC{{Compuerta C}}
   GC --> F11[F-11 Entrega]
   F11 --> F12[F-12 Guion y evidencias]
+  F12 --> F13[F-13 Ajuste del guion]
+  F13 --> F14[F-14 Grabación y narración]
 ```
 
 Aunque F-03 y F-04 no dependen entre sí, van en turnos separados: un solo worktree, un agente a la vez.
@@ -112,8 +118,9 @@ Si un agente deja el turno roto, el orquestador hace `git revert` de sus commits
 
 | Sección | Puntos | Features que la cubren |
 | --- | --- | --- |
-| 1 Problema | 15 | F-01, F-03 (perfil de la Mac), F-12 |
-| 2 Diseño | 20 | F-03 (conversión, HARDWARE_PLAN), docs/ARCHITECTURE.md, F-12 |
-| 3 Demo | 25 | F-06, F-08, F-09, F-11 (instalación desde README), F-12 |
-| 4 Evidencia | 20 | F-04 (guardia), F-07 (auditoría, métricas), F-10 (tabla de pruebas, caso fallido) |
+| 1 Problema | 15 | F-01, F-03 (perfil de la Mac), F-12, F-13 |
+| 2 Diseño | 20 | F-03 (conversión, HARDWARE_PLAN), docs/ARCHITECTURE.md, F-12, F-13 |
+| 3 Demo | 25 | F-06, F-08, F-09, F-11 (instalación desde README), F-12, F-13 (guion final), F-14 (toma a tiempo) |
+| 4 Evidencia | 20 | F-04 (guardia), F-07 (auditoría, métricas), F-10 (tabla de pruebas, caso fallido), F-14 (puertos y Wi-Fi apagado en la toma) |
 | 5 Riesgos | 20 | F-04 (mitigación y políticas), F-10 (antes y después), F-11 (SBOM, paquete, SOVEREIGNTY) |
+| Requisitos del video | — | F-13 (5 a 8 minutos, en orden), F-14 (video final con narración) |

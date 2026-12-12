@@ -20,6 +20,8 @@ Cada archivo es una spec que se le pasa a un solo agente en su turno. El orden y
 | T14 | [G-C Compuerta C: revisión contra la rúbrica](G-C-compuerta-c.md) | Claude/Opus/alto | OpenAI/Astra/alto | F-10 |
 | T15 | [F-11 Entrega y soberanía](F-11-entrega.md) | Gemini/Neon/medio | OpenAI/Tierra/medio | Compuerta C |
 | T16 | [F-12 Guion del video y evidencias](F-12-guion-video.md) | Gemini/Carbon/medio | Claude/Haiku/medio | F-11 |
+| T17 | [F-13 Ajuste del guion al desarrollo terminado](F-13-ajuste-guion.md) | Claude/Duet | Gemini/Neon/medio | F-12 |
+| T18 | [F-14 Script de grabación y narración](F-14-grabacion-narracion.md) | OpenAI/Sol/alto | Claude/Sonnet/alto | F-13 |
 
 ## Formato de una spec
 

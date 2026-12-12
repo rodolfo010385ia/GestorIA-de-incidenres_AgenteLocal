@@ -20,8 +20,12 @@ Un prompt con formato ROC (Rol, Objetivo, Contexto) por turno, con sus skills. A
 | T14 | [G-C Compuerta C: revisión contra la rúbrica](T14-G-C-compuerta-c.md) | Claude Code · Opus · alto | Codex (ChatGPT) · Astra · alto | `orquestador-turno`, `evidencia-rubrica`, `seguridad-local` |
 | T15 | [F-11 Entrega y soberanía](T15-F-11-entrega.md) | Antigravity · Neon · medio | Codex (ChatGPT) · Tierra · medio | `sbom-empaquetado` |
 | T16 | [F-12 Guion del video y evidencias](T16-F-12-guion-video.md) | Antigravity · Carbon · medio | Claude Code · Haiku · medio | `evidencia-rubrica` |
+| T17 | [F-13 Ajuste del guion al desarrollo terminado](T17-F-13-ajuste-guion.md) | Claude Duet · canal `video-entregable-5` | Antigravity · Neon · medio | `evidencia-rubrica` |
+| T18 | [F-14 Script de grabación y narración](T18-F-14-grabacion-narracion.md) | Codex (ChatGPT) · Sol · alto | Claude Code · Sonnet · alto | `evidencia-rubrica`, `ovms-modelo` |
 
 El alterno es de otro proveedor, para que una sola suscripción agotada no detenga el turno. El mismo prompt sirve para los dos.
+
+T17 es el único turno que no corre en una herramienta de código: se pega en el canal `video-entregable-5` de Claude Duet, donde está el guion de trabajo, y ese Claude lee y escribe el repositorio en GitHub.
 
 Entre turnos, el orquestador usa `prompts/INTEGRAR.md` con Claude Code, Sonnet, medio (alterno: Codex, Sol, medio). Las compuertas ya incluyen la integración.
 

@@ -52,6 +52,8 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | Compuerta C | Claude/Opus/alto | pendiente |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | pendiente |
 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | pendiente |
+| F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | pendiente |
+| F-14 Script de grabación y narración | OpenAI/Sol/alto | pendiente |
 
 Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 

@@ -78,7 +78,8 @@ scripts/
   empaquetar.sh               (F-11)
 pruebas/    conftest.py  dobles.py (F-00)  test_<modulo>.py (cada feature)  test_casos.py (F-10)
 sbom/       (F-11)
-docs/       SDD.md  ARCHITECTURE.md  PLAN.md  maqueta/  RESULTADOS.md (F-10)  GUION_VIDEO.md  EVIDENCIAS.md (F-12)
+docs/       SDD.md  ARCHITECTURE.md  PLAN.md  maqueta/  RESULTADOS.md (F-10)  GUION_VIDEO.md  EVIDENCIAS.md (F-12, final en F-13)
+video/      acciones.yaml  grabar.py  montar.py  README.md  requirements-video.txt  (F-14; salida/ y narracion/ fuera de git)
 features/   specs por feature
 skills/     skills compartidas (.claude/skills apunta aquí)
 (fuera de git: modelos/  estado.db  logs/  salidas/  .env  dist/)
