@@ -27,6 +27,6 @@ El alterno es de otro proveedor, para que una sola suscripción agotada no deten
 
 T17 es el único turno que no corre en una herramienta de código: se pega en el canal `video-entregable-5` de Claude Duet, donde está el guion de trabajo, y ese Claude lee y escribe el repositorio en GitHub.
 
-Al cerrar, cada agente te entrega ya llenado el prompt del orquestador (o, antes de una compuerta, el siguiente turno). Cópialo tal cual. Entre turnos, el orquestador usa ese prompt o, como respaldo, `prompts/INTEGRAR.md` con Claude Code, Sonnet, medio (alterno: Codex, Sol, medio). Las compuertas ya incluyen la integración.
+Al cerrar, cada agente te entrega ya llenado el prompt del orquestador (o, antes de una compuerta, el siguiente turno). Cópialo tal cual. El orquestador y las compuertas, a su vez, te entregan el prompt completo del siguiente turno, así no tienes que abrir el archivo. Entre turnos, el orquestador usa ese prompt o, como respaldo, `prompts/INTEGRAR.md` con Claude Code, Sonnet, medio (alterno: Codex, Sol, medio). Las compuertas ya incluyen la integración.
 
 Si cambias el agente o el alterno de un turno en `docs/PLAN.md`, cambia también la tabla de su prompt.

@@ -76,7 +76,7 @@ Resumen del agente: <qué quedó hecho, qué quedó pendiente y qué hay que pro
 2. Sigue la sección "Si eres el orquestador (integración)" de esa skill: revisa el diff del turno T15 contra features/F-11-entrega.md y los contratos, busca secretos y salidas a la red, corre make check y resuelve los pendientes.
 3. Si todo está bien, marca F-11 como integrada, abre el siguiente turno, T16 F-12 Guion del video y evidencias (Antigravity con Carbon y esfuerzo medio; alterno: Claude Code con Haiku y esfuerzo medio), con el archivo `prompts/turnos/T16-F-12-guion-video.md`, haz commit y push.
 4. Si algo no está bien y no es menor, revierte con git revert y reabre F-11 con notas claras.
-5. Al final dame: resultado de la integración, el siguiente turno (feature, herramienta, modelo, esfuerzo y alterno) y qué archivo de prompts/turnos/ hay que pegar.
+5. Al final dame el resultado de la integración. Si todo salió bien, termina con el prompt completo del siguiente turno, listo para copiar: primero una línea con dónde pegarlo (herramienta, modelo, esfuerzo y alterno, de la tabla de su archivo) y luego, tal cual, todo el texto que está dentro del bloque ````markdown de su archivo de prompts/turnos/. Si reabriste F-11, dame en su lugar el prompt completo de ese mismo turno, con tus notas de lo que hay que corregir al principio.
 ```
 ````
 

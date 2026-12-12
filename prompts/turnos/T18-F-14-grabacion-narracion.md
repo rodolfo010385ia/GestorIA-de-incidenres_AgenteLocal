@@ -88,7 +88,7 @@ Resumen del agente: <qué quedó hecho, qué quedó pendiente y qué hay que pro
 2. Sigue la sección "Si eres el orquestador (integración)" de esa skill: revisa el diff del turno T18 contra features/F-14-grabacion-narracion.md y los contratos, busca secretos y salidas a la red, corre make check y resuelve los pendientes.
 3. Si todo está bien, marca F-14 como integrada; es el último turno, así que deja MEMORY.md con el proyecto listo para ensayar, grabar y entregar, haz commit y push.
 4. Si algo no está bien y no es menor, revierte con git revert y reabre F-14 con notas claras.
-5. Al final dame: resultado de la integración, el siguiente turno (feature, herramienta, modelo, esfuerzo y alterno) y qué archivo de prompts/turnos/ hay que pegar.
+5. Al final dame el resultado de la integración y la lista de lo que falta para ensayar, grabar y entregar.
 ```
 ````
 

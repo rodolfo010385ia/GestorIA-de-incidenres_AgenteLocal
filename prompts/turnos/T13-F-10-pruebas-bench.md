@@ -64,7 +64,7 @@ Lee en este orden antes de editar:
 1. Sigue la lista de cierre de `AGENTS.md`: `make check` en verde, spec en `en revisión`, `MEMORY.md` actualizado.
 2. Commits con el prefijo `F-10:` y la línea `Agente:` con tu etiqueta (`OpenAI/Sol/alto` o `Gemini/Hidrogen/alto`), y push a `main`. Haz commits pequeños durante el turno para que, si te quedas sin capacidad, el alterno pueda seguir.
 3. Responde con: qué hiciste, qué quedó pendiente, qué hay que probar en la Mac y riesgos.
-4. Como paso final, termina tu respuesta con este bloque ya llenado (cambia solo lo que está entre `< >`). El siguiente turno es una compuerta, que también integra tu trabajo:
+4. Como paso final, termina tu respuesta con este bloque ya llenado (cambia solo lo que está entre `< >`). El siguiente turno es una compuerta, que también integra tu trabajo. Justo después del bloque, copia tal cual todo el texto que está dentro del bloque ````markdown del archivo de la compuerta, para que el dueño del repositorio lo pegue directo:
 
 ```text
 Turno cerrado: T13 F-10 Pruebas, benchmark y mitigación, hecho por <tu etiqueta>.
@@ -76,4 +76,4 @@ La compuerta integra este turno; no hace falta pegar prompts/INTEGRAR.md.
 
 ## Después del turno
 
-El agente te entrega al final un bloque con el siguiente turno, que es una compuerta y también integra este trabajo.
+El agente te entrega al final el prompt completo de la compuerta, que también integra este trabajo, listo para copiar.

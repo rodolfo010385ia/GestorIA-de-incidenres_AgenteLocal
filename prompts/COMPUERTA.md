@@ -12,4 +12,4 @@ Eres el revisor de la **Compuerta X** del proyecto Gestor IA de Incidentes.
 4. Sigue las tareas de la compuerta. Busca activamente cómo romper lo construido: rutas, secretos, red, estados, contratos.
 5. Corrige lo menor tú mismo; lo mayor va a `MEMORY.md` como pendiente con la feature responsable.
 6. Pon el tag `compuerta-x` (en minúsculas), haz push con `--tags` y abre el siguiente turno.
-7. Dame un informe corto: qué revisaste, hallazgos con su estado, avance contra la rúbrica y el siguiente turno con el archivo de `prompts/turnos/` que hay que pegar.
+7. Dame un informe corto: qué revisaste, hallazgos con su estado, avance contra la rúbrica y, si la compuerta pasó, el prompt completo del siguiente turno, listo para copiar: una línea con dónde pegarlo (herramienta, modelo, esfuerzo y alterno) y luego, tal cual, todo el texto que está dentro del bloque ````markdown de su archivo de `prompts/turnos/`.
