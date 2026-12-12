@@ -101,7 +101,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 | 5 | Política como configuración (bloqueada y ajustable) | 15 | `politicas/*.yaml` |
 | 5 | `SOVEREIGNTY.md` con decisión de liberación | 16 | Decisión y evidencia |
 | 5 | 2 aprendizajes y 1 limitación | 17 | `RISKS.md` > Cierre |
-| Video | 5 a 8 minutos, en orden | Todas | 7:30 planeado (toma de 3:30); lectura de 6:48 |
+| Video | 5 a 8 minutos, en orden | Todas | 7:30 planeado (toma de 3:30); lectura de 6:49 |
 
 ## 3. Preparación antes de grabar
 
@@ -120,7 +120,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 - [ ] Contenedores de otros proyectos detenidos (Supabase y demás) para que la latencia y la RAM sean las de la demo (HC-02, HC-03) y `lsof` no muestre puertos ajenos (HC-04).
 - [ ] Receptor AirPlay y Handoff apagados (Control Center 5000/7000 y `rapportd`); apps que escuchan en loopback cerradas (Ollama, editores).
 - [ ] Repetir `lsof -nP -iTCP -sTCP:LISTEN` y confirmar que, con el gestor arriba, solo salen `127.0.0.1:8000` y `127.0.0.1:8501`.
-- [ ] Imagen `openvino/model_server:2026.5.0` ya descargada y modelo convertido en `modelos/` (nada se descarga en la toma).
+- [ ] Imagen `openvino/model_server:2026.5.0` ya descargada y modelo convertido en `modelos/` (la imagen y el modelo no se descargan en la toma; `make setup` sí consulta PyPI, antes de apagar el Wi-Fi).
 - [ ] Ningún contenedor llamado `ovms` corriendo antes de la toma (`docker stop ovms`).
 - [ ] Caché de pip caliente: una instalación previa en otra carpeta; medir cuánto tarda `make setup`.
 - [ ] Si la Mac usa cable de red, desconectarlo en la escena 11; si no, el `ping` no falla.

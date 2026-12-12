@@ -15,7 +15,7 @@ Versión final de F-13 (turno T17, 12 de diciembre de 2026), ajustada a la app t
 
 - Quedan 30 segundos de margen antes del minuto 8. Lo que pase del minuto 8 no se califica.
 - La toma continua va de la escena 7 a la 13 (2:30 a 6:00, 3:30). Las secciones 1, 2 y 5 se graban aparte y se editan.
-- Narración: 951 palabras; a 140 palabras por minuto son 6:48 de voz. En la toma, las esperas de la app ocupan el resto (ver «Presupuesto de la toma»).
+- Narración: 954 palabras; a 140 palabras por minuto son 6:49 de voz. En la toma, las esperas de la app ocupan el resto (ver «Presupuesto de la toma»).
 - En Mac, el Monitor de Actividad hace el papel del Administrador de tareas y `lsof` el de `netstat -ano`. Se dice una vez en voz alta.
 
 ## Reglas para leer y grabar
@@ -78,7 +78,7 @@ Versión final de F-13 (turno T17, 12 de diciembre de 2026), ajustada a la app t
 
 **Narración:**
 
-> Convertí con optimum-cli y NNCF a INT4 simétrico, grupos de 128, en Docker, sin OpenVINO 2026 para Mac Intel. Pasó de 7,5 a 2,1 gigas. No medí el original, así que no sé cuánto se perdió; comprimido, acierta la línea exacta en 12 de 14.
+> Convertí con optimum-cli y NNCF a INT4 simétrico, grupos de 128, en Docker, porque no hay paquete para Mac Intel. Pasó de 7,5 a 2,1 gigas. No medí el original, así que no sé cuánto se perdió; comprimido, acierta la línea exacta en 12 de 14.
 
 **Criterio:** 2 · precisión y compresión, comando de conversión, tamaño antes y después, qué se perdió y cómo se comprobó (con la prueba no hecha dicha).
 
@@ -104,7 +104,7 @@ Versión final de F-13 (turno T17, 12 de diciembre de 2026), ajustada a la app t
 
 **Narración:**
 
-> Desde aquí, una sola toma sin cortes. Carpeta limpia: el paquete y su suma. Verifico el SHA-256, descomprimo, instalo con versiones fijas y cargo los datos sintéticos. En otra pestaña enlazo el modelo convertido, guardo el perfil y arranco OVMS. En la toma no se descarga nada: este es el comando de descarga y conversión, paso cinco del README. Mientras termina la instalación, OVMS carga el modelo en la CPU.
+> Desde aquí, una sola toma sin cortes. Carpeta limpia: el paquete y su suma. Verifico el SHA-256, descomprimo, instalo con versiones fijas y cargo los datos sintéticos. En otra pestaña enlazo el modelo convertido, guardo el perfil y arranco OVMS. El modelo no se descarga en la toma: este es el comando de descarga y conversión, paso cinco del README. Mientras termina la instalación, OVMS carga el modelo en la CPU.
 
 **Criterio:** 3 · instala desde el README en una toma y muestra el comando de descarga. Deja en pantalla la verificación del paquete que pide la sección 5.
 
@@ -244,7 +244,7 @@ Antes de la toma: pestañas 1 y 2 de la terminal en `~/demo-limpia` con `export 
 | 0:00 | 2:30 | 7 | `terminal` | Pestaña 1, en `~/demo-limpia`: `ls` | Desde aquí, una sola toma sin cortes. |
 | 0:03 | 2:33 | 7 | `terminal` | Pestaña 1: `shasum -a 256 -c gestor-ia-incidentes-v1.0.0.zip.sha256 && unzip -q gestor-ia-incidentes-v1.0.0.zip && cd gestor-ia-incidentes && make setup && make datos` (la primera línea impresa debe ser `gestor-ia-incidentes-v1.0.0.zip: OK`) | Carpeta limpia: el paquete y su suma. Verifico el SHA-256, descomprimo, instalo con versiones fijas y cargo los datos sintéticos. |
 | 0:12 | 2:42 | 7 | `terminal` | Pestaña 2, en `~/demo-limpia`: `cd gestor-ia-incidentes && ln -s "$REPO/modelos" modelos && scripts/perfil_maquina.sh && make ovms` | En otra pestaña enlazo el modelo convertido, guardo el perfil y arranco OVMS. |
-| 0:18 | 2:48 | 7 | `navegador` | Pestaña «README» (repositorio en GitHub, abierta antes de la toma): bajar a «5. Descargar OVMS y convertir el modelo» | En la toma no se descarga nada: este es el comando de descarga y conversión, paso cinco del README. |
+| 0:18 | 2:48 | 7 | `navegador` | Pestaña «README» (repositorio en GitHub, abierta antes de la toma): bajar a «5. Descargar OVMS y convertir el modelo» | El modelo no se descarga en la toma: este es el comando de descarga y conversión, paso cinco del README. |
 | 0:27 | 2:57 | 7 | `espera` | Volver a la pestaña 1 y esperar a que `make datos` imprima `incidentes en Nuevo: 14` (35 s de `make setup` en G-C) | Mientras termina la instalación, OVMS carga el modelo en la CPU. |
 | 0:42 | 3:12 | 8 | `terminal` | Pestaña 2: confirmar que `make ovms` imprimió el JSON de `/v3/models` con `"id": "qwen3-4b"` (si no, esperar). Terminal 3, a la derecha: `docker stats ovms --format "table {{.Name}}\t{{.MemUsage}}"` | OVMS ya anunció qwen3-4b. |
 | 0:44 | 3:14 | 8 | `terminal` | Pestaña 1: `make tablero` | Tablero: Qwen3-4B en INT4, en OVMS, sobre CPU. OpenVINO solo ve la CPU; no hay NPU. |
@@ -292,20 +292,20 @@ Antes, alguien de guardia abría el log, buscaba la app y escribía el diagnóst
 
 Uso Qwen3-4B, licencia Apache 2.0. Busqué el más pequeño que hiciera la tarea, con esta hipótesis: si cambio Qwen3-1.7B por el 4B, acierta la app en más incidentes a cambio de menos velocidad. El 1.7B acertó 6 de 14 apps a 2,9 tokens por segundo; el 4B, 14 de 14 a 1,8. La hipótesis se cumplió.
 
-### Escena 5 · 1:50 · 20 s · 45 palabras (0:19 de lectura)
+### Escena 5 · 1:50 · 20 s · 46 palabras (0:20 de lectura)
 
-Convertí con optimum-cli y NNCF a INT4 simétrico, grupos de 128, en Docker, sin OpenVINO 2026 para Mac Intel. Pasó de 7,5 a 2,1 gigas. No medí el original, así que no sé cuánto se perdió; comprimido, acierta la línea exacta en 12 de 14.
+Convertí con optimum-cli y NNCF a INT4 simétrico, grupos de 128, en Docker, porque no hay paquete para Mac Intel. Pasó de 7,5 a 2,1 gigas. No medí el original, así que no sé cuánto se perdió; comprimido, acierta la línea exacta en 12 de 14.
 
 ### Escena 6 · 2:10 · 20 s · 46 palabras (0:20 de lectura)
 
 Uso OVMS y no GenAI incrustado, que necesita OpenVINO dentro de mi Python. OVMS corre en Docker, en CPU, solo en 127.0.0.1. Estimé 4,5 gigas en total; OVMS llegó a 3,3. Si no cupiera, iría a un servidor interno con Xeon. Mi limitación es la latencia.
 
-### Escena 7 · 2:30 · 42 s · 70 palabras (0:30 de lectura)
+### Escena 7 · 2:30 · 42 s · 72 palabras (0:31 de lectura)
 
 - t 0:00 (video 2:30): Desde aquí, una sola toma sin cortes.
 - t 0:03 (video 2:33): Carpeta limpia: el paquete y su suma. Verifico el SHA-256, descomprimo, instalo con versiones fijas y cargo los datos sintéticos.
 - t 0:12 (video 2:42): En otra pestaña enlazo el modelo convertido, guardo el perfil y arranco OVMS.
-- t 0:18 (video 2:48): En la toma no se descarga nada: este es el comando de descarga y conversión, paso cinco del README.
+- t 0:18 (video 2:48): El modelo no se descarga en la toma: este es el comando de descarga y conversión, paso cinco del README.
 - t 0:27 (video 2:57): Mientras termina la instalación, OVMS carga el modelo en la CPU.
 
 ### Escena 8 · 3:12 · 10 s · 20 palabras (0:09 de lectura)
@@ -364,11 +364,11 @@ Dos aprendizajes: el cuello de botella no fueron los pesos, sino el contexto de 
 | Sección | Palabras | Lectura a 140 ppm | Tiempo asignado |
 | --- | ---: | ---: | ---: |
 | 1 | 138 | 0:59 | 1:00 |
-| 2 | 203 | 1:27 | 1:30 |
-| 3 | 236 | 1:41 | 2:10 |
+| 2 | 204 | 1:27 | 1:30 |
+| 3 | 238 | 1:42 | 2:10 |
 | 4 | 181 | 1:18 | 1:20 |
 | 5 | 193 | 1:23 | 1:30 |
-| **Total** | **951** | **6:48** | **7:30** |
+| **Total** | **954** | **6:49** | **7:30** |
 
 Cada escena cabe en su tiempo a 140 ppm (ver el conteo por escena arriba). En las escenas 9 y 13 la narración deja huecos para la espera real del modelo.
 

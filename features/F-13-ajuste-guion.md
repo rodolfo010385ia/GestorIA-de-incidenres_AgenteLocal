@@ -10,7 +10,7 @@
 | Depende de | F-12 |
 | Skills | `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Las 5 secciones del video, en orden, de 5 a 8 minutos |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
@@ -43,7 +43,7 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 - [x] Cada comando de la línea de tiempo existe en el repositorio o es un comando del sistema (`lsof`, `ping`, `shasum`, `docker stats`).
 - [x] Cada punto de "Excelente" de la rúbrica sigue en el guion o en `docs/EVIDENCIAS.md`.
 - [x] El Claude Doc y `docs/GUION_VIDEO.md` dicen lo mismo.
-- [ ] `make check` en verde. En T17 dio 470 de 471: falla solo `test_connect_directo_a_ip_bloqueado[2606:4700::1111]` porque el contenedor de Claude Duet no tiene IPv6, igual que en T16; solo cambiaron documentos. Falta confirmarlo en la Mac.
+- [x] `make check` en verde. ORQ-14: 471 en la Mac. En T17 dio 470 de 471: falla solo `test_connect_directo_a_ip_bloqueado[2606:4700::1111]` porque el contenedor de Claude Duet no tiene IPv6, igual que en T16; solo cambiaron documentos. Falta confirmarlo en la Mac.
 - [x] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
 
 ## Referencias
