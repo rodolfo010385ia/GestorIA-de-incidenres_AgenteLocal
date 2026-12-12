@@ -40,7 +40,7 @@ Depende de: F-06, F-07. Cubre: Control de calidad; ensayo de las secciones 3 y 4
 Lee en este orden antes de editar:
 
 1. `AGENTS.md` completo (reglas de turnos, del producto y lista de cierre).
-2. `MEMORY.md`: confirma que "Turno actual" dice G-B y `listo para iniciar`; si no, detente y dímelo. Lee las notas para el siguiente turno.
+2. `MEMORY.md`: "Turno actual" debe decir G-B y `listo para iniciar`, o F-07 (T09) y `esperando orquestador`. En el segundo caso, integra primero F-07 como dice `orquestador-turno` > "Si eres el orquestador (integración)", márcala `integrada`, pon "Turno actual" en G-B y `en curso`, y sigue. En cualquier otro caso, detente y dímelo. Lee las notas para el siguiente turno.
 3. Tu spec: `features/G-B-compuerta-b.md` (tareas, archivos permitidos y criterios).
 4. `docs/ARCHITECTURE.md` > Contratos.
 5. Las skills de abajo.

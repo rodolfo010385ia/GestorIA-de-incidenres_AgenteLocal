@@ -39,7 +39,7 @@ Depende de: F-10. Cubre: Las 5 secciones.
 Lee en este orden antes de editar:
 
 1. `AGENTS.md` completo (reglas de turnos, del producto y lista de cierre).
-2. `MEMORY.md`: confirma que "Turno actual" dice G-C y `listo para iniciar`; si no, detente y dímelo. Lee las notas para el siguiente turno.
+2. `MEMORY.md`: "Turno actual" debe decir G-C y `listo para iniciar`, o F-10 (T13) y `esperando orquestador`. En el segundo caso, integra primero F-10 como dice `orquestador-turno` > "Si eres el orquestador (integración)", márcala `integrada`, pon "Turno actual" en G-C y `en curso`, y sigue. En cualquier otro caso, detente y dímelo. Lee las notas para el siguiente turno.
 3. Tu spec: `features/G-C-compuerta-c.md` (tareas, archivos permitidos y criterios).
 4. `docs/ARCHITECTURE.md` > Contratos.
 5. Las skills de abajo.
