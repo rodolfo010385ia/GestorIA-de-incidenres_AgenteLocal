@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T08 |
 | Feature | F-06 Núcleo del agente |
 | Agente | OpenAI/Astra/alto (alterno: Claude/Opus/alto) |
-| Estado | en curso |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | compuerta-a |
 
@@ -43,7 +43,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-04 Seguridad local | Claude/Opus/alto | integrada |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | integrada |
 | Compuerta A | Claude/Opus/alto | integrada |
-| F-06 Núcleo del agente | OpenAI/Astra/alto | en curso |
+| F-06 Núcleo del agente | OpenAI/Astra/alto | en revisión |
 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | pendiente |
 | Compuerta B | Claude/Opus/alto | pendiente |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | pendiente |
@@ -75,6 +75,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T06 | 2026-12-12 | F-05 Herramientas del agente | Claude/Sonnet/medio | Completada y en revisión: 5 herramientas, `ESQUEMAS` y `ejecutar` con lista cerrada en `app/herramientas.py`; 54 pruebas nuevas en `pruebas/test_herramientas.py` (376 en total, `make check` en verde) | ver git log |
 | ORQ-06 | 2026-12-12 | Integración de F-05 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin red ni secretos; `make check` en verde (376 pruebas); rutas fuera del sandbox, herramienta desconocida y argumento `redactar_texto` rechazados | ver git log |
 | T07 | 2026-12-12 | Compuerta A | Claude/Opus/alto | Pasó: 12 hallazgos (ver "Hallazgos de la Compuerta A"), 4 de seguridad corregidos y 2 aceptados como límite; ninguno de seguridad abierto. `make datos` y `make check` en un clon limpio; 29 pruebas nuevas (405 en total, en verde); medición de redacción sigue en 821 → 0; prueba OVMS en vivo pasa. Tag `compuerta-a`; abre T08 (F-06) | ver git log |
+| T08 | 2026-12-12 | F-06 Núcleo del agente | OpenAI/Astra/alto | En revisión. Bucle de herramientas, evidencia redactada y acotada, validación, revisión humana y cierre transaccional con métricas. `make check` pasó con 428 pruebas. En OVMS local, INC-101 identificó Portal RH y citó la línea 62. Dictamen válido, estado `Requiere humano` por `severidad`. | b0584c1, 373bd53 |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -97,11 +98,18 @@ Estados: `corregido` (con commit y pruebas), `aceptado` (límite conocido, con s
 
 ## Pendientes para el orquestador
 
-- Ninguno abierto. Resueltos en ORQ-05: la guardia se activa en `app/__init__.py` (siempre, sin leer políticas, para no quedar apagada por un YAML ausente) y en `pruebas/conftest.py`; se confirma `acciones_bloqueadas`; se aceptan los validadores de `Politicas` y `guardia_activa()`.
+- T08 → F-07. Cuando falta dictamen, el contrato de SQLite guarda el estado y `json_valido=False`. El motivo se devuelve al llamador y viaja en `nota` del evento `transicion`. Verificar en F-07 que el tablero pueda recuperar esa nota de la auditoría para distinguir `json_invalido` de `error`.
+
+- Resueltos en ORQ-05: la guardia se activa en `app/__init__.py` (siempre, sin leer políticas, para no quedar apagada por un YAML ausente) y en `pruebas/conftest.py`; se confirma `acciones_bloqueadas`; se aceptan los validadores de `Politicas` y `guardia_activa()`.
 - Resueltos en ORQ-04: `make ovms` ejecuta `scripts/iniciar_ovms.sh $(MODELO)`; `httpx2==2.18.1` queda fijado en `requirements.txt` (`app/llm.py` lo importa directo; antes solo llegaba como dependencia de `openai`).
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- T08. Se precargan el ticket y el log mediante el despachador y se deja al menos un paso para proponer. Para decidir si una cita existe se usa la unión de las líneas realmente enviadas al modelo. Una lectura pedida en la misma respuesta que la propuesta aún no cuenta. Se priorizan errores y excepciones con sus vecinos antes de las advertencias repetidas.
+- T08. Si la severidad reportada o la propuesta es Alta, corresponde revisión humana. Una propuesta inválida admite una corrección dentro del límite global de herramientas. Si la primera propuesta inválida ocupa el último paso, se devuelve `json_invalido`.
+- T08 → F-07/F-10. `ttft_ms` corresponde a la primera llamada, `tokens_generados` es la suma, `tokens_por_s` usa el tiempo agregado de las llamadas al modelo y `latencia_ms` mide el recorrido. El dictamen, el estado y las métricas se confirman en la misma transacción. El detector independiente de F-04 no encontró secretos en los 42 mensajes de usuario de los 14 recorridos con dobles ni en sus prompts de sistema.
+- T08 → demo. En dos corridas medidas con el 4B, INC-101 tomó 89,9 s y 77,9 s y citó la línea 62 después de `leer_incidente` y `revisar_logs`. El modelo llamó directamente a `proponer_accion`; la consulta del runbook depende de la elección del modelo.
 
 - F-06 (T08): **ningún log cabe en el contexto** (INC-101 completo = 6,792 tokens; límite 4,096 entre prompt y respuesta). No mandes el resultado crudo de `revisar_logs`: compáctalo según `docs/ARCHITECTURE.md` > `app/agente.py` > Presupuesto de contexto (prompt ≤ 3,000 tokens, `max_tokens` ≤ 512) y usa como `lineas_log` solo las líneas que el modelo vio.
 - F-06 (T08): `motivo` va en el orden `json_invalido`, `severidad`, `accion_bloqueada`, `cita_invalida`, `confianza`; falla de modelo o pasos agotados sin `proponer_accion` → `Error` con `motivo="error"`. Fija `dictamen.incidente = incidente_id` antes de validar.
