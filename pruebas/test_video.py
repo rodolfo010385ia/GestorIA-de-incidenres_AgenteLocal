@@ -68,12 +68,12 @@ def test_espera_desplaza_las_acciones_y_las_marcas_de_montaje(tmp_path: Path) ->
     assert memoria["segundo_real"] == "42.000"
     assert memoria["segundo_visible"] == "48.250"
     assert memoria["desfase"] == "6.250"
-    assert tablero["segundo_real"] == "48.250"
-    assert tablero["desfase"] == "4.250"
+    assert tablero["segundo_real"] == "50.250"
+    assert tablero["desfase"] == "6.250"
     marcas = montar.leer_marcas(registro, Decimal(150))
     assert marcas[7] == Decimal(150)
     assert marcas[8] == Decimal("198.250")
-    assert marcas[14] == Decimal("364.250")
+    assert marcas[14] == Decimal("366.250")
 
 
 def test_ensayo_desde_escena_prepara_el_contexto(tmp_path: Path) -> None:
@@ -193,9 +193,77 @@ def test_terminal_configura_pip_con_uri_local(
 
     monkeypatch.setattr(grabar, "osascript", osascript)
     ruedas = tmp_path / "ruedas de demo"
-    grabar.Terminal(tmp_path, ruedas, tmp_path, "unix:///tmp/docker.sock")
+    terminal = grabar.Terminal(tmp_path, ruedas, tmp_path, "unix:///tmp/docker.sock")
     assert "PIP_NO_INDEX=1" in invocaciones[0][1]
     assert f"PIP_FIND_LINKS={ruedas.as_uri()}" in invocaciones[0][1]
+    terminal.lanzar(1, "ls")
+    assert '"$VIDEO_MARCAS/1.rc"' in invocaciones[-1][-1]
+    assert str(tmp_path) not in invocaciones[-1][-1]
+
+
+def test_comandos_visibles_eligen_la_orden_del_guion(tmp_path: Path) -> None:
+    class TerminalFalsa:
+        def __init__(self) -> None:
+            self.comandos = []
+
+        def lanzar(self, pestana: int, orden: str) -> Path:
+            self.comandos.append((pestana, orden))
+            return tmp_path
+
+        def esperar(self, _marca: Path, _limite: float) -> None:
+            pass
+
+    toma = grabar.Toma.__new__(grabar.Toma)
+    toma.term = TerminalFalsa()
+    toma.proyecto = tmp_path
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "scripts/iniciar_ovms.sh").touch()
+    acciones = dict(zip(grabar.IDS, grabar.cargar_acciones(), strict=True))
+    for clave in ("listar", "instalar", "ovms", "memoria"):
+        toma.actuar(clave, acciones[clave])
+    listado, instalacion, arranque, memoria = toma.term.comandos
+    assert listado == (1, "ls")
+    assert instalacion[0] == 1 and instalacion[1].endswith("make setup && make datos")
+    assert arranque[0] == 2 and arranque[1].endswith("scripts/perfil_maquina.sh && make ovms")
+    assert memoria[0] == 3 and memoria[1].startswith("docker stats ovms")
+
+
+def test_reintenta_el_clic_si_streamlit_conserva_el_caso_pendiente(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    proyecto = tmp_path / "gestor-ia-incidentes"
+    salida = proyecto / "salidas/INC-101.json"
+    salida.parent.mkdir(parents=True)
+    clics = []
+
+    class Boton:
+        def click(self) -> None:
+            clics.append("Aprobar")
+            if len(clics) == 2:
+                salida.write_text("{}")
+
+        def is_visible(self) -> bool:
+            return True
+
+        def is_enabled(self) -> bool:
+            return True
+
+    class Pagina:
+        def bring_to_front(self) -> None:
+            pass
+
+    def esperar(condicion, _limite: float, mensaje: str) -> None:
+        if not condicion():
+            raise RuntimeError(mensaje)
+
+    toma = grabar.Toma.__new__(grabar.Toma)
+    toma.tablero = Pagina()
+    toma.proyecto = proyecto
+    monkeypatch.setattr(toma, "_revision", lambda: Boton())
+    monkeypatch.setattr(grabar, "esperar", esperar)
+    toma._aprobar()
+    assert clics == ["Aprobar", "Aprobar"]
 
 
 @pytest.mark.parametrize(

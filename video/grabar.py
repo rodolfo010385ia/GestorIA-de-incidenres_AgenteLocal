@@ -37,6 +37,7 @@ MODELO = "qwen3-4b"
 IMAGEN = "openvino/model_server:2026.5.0"
 TABLERO = "http://127.0.0.1:8501"
 RESOLUCION = "1920 x 1080"
+ESPERA_MODELO_S = 300
 IDS = (
     "listar",
     "instalar",
@@ -186,6 +187,7 @@ def ejecutar_tiempos(
                     flush=True,
                 )
             # Tras una espera larga, el resto de la toma conserva su espacio visual.
+            retraso = max(retraso, visible - planeado)
             if indice + 1 < len(acciones):
                 siguiente = acciones[indice + 1].segundo - base
                 retraso = max(retraso, fin - siguiente)
@@ -387,10 +389,13 @@ class Terminal:
     def __init__(self, carpeta: Path, ruedas: Path, marcas: Path, docker: str) -> None:
         entorno = (
             f"export REPO={shlex.quote(str(RAIZ))} DOCKER_HOST={shlex.quote(docker)} "
+            f"VIDEO_MARCAS={shlex.quote(str(marcas))} "
             f"PIP_NO_INDEX=1 PIP_FIND_LINKS={shlex.quote(ruedas.as_uri())} "
-            "PIP_CONFIG_FILE=/dev/null PIP_DISABLE_PIP_VERSION_CHECK=1 "
+            "PIP_CONFIG_FILE=/dev/null PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_COMPILE=0 "
             "PIP_EXTRA_INDEX_URL= PIP_INDEX_URL=; unset DOCKER_CONTEXT; "
-            "unset DB_RUTA AUDITORIA_RUTA OVMS_URL MODELO"
+            "unset DB_RUTA AUDITORIA_RUTA OVMS_URL MODELO; "
+            """if [ -n "${ZSH_VERSION:-}" ]; then PROMPT='%1~ %# '; """
+            """elif [ -n "${BASH_VERSION:-}" ]; then PS1='\\W \\$ '; fi; clear"""
         )
         inicio = f"cd {shlex.quote(str(carpeta))} && {entorno}"
         datos = osascript(ABRIR_TERMINALES, inicio, entorno).split(",")
@@ -412,7 +417,8 @@ class Terminal:
         self.secuencia += 1
         marca = self.marcas / f"{self.secuencia}.rc"
         self.jobs[pestana] = marca
-        self.mostrar(pestana, f"{{ {orden}; }}; printf '%s\\n' $? > {shlex.quote(str(marca))}")
+        guardar = f"printf '%s\\n' $? > \"$VIDEO_MARCAS/{marca.name}\""
+        self.mostrar(pestana, f"{{ {orden}; }}; {guardar}")
         return marca
 
     def cuenta_regresiva(self) -> None:
@@ -774,15 +780,39 @@ class Toma:
         return self.tablero.get_by_text(texto, exact=True).first
 
     def _resultado(self) -> None:
+        from playwright.sync_api import TimeoutError as TiempoAgotado
+
         self.tablero.bring_to_front()
-        self._texto("Evidencia citada: línea 62 del log").wait_for(timeout=210_000)
+        try:
+            self._texto("Evidencia citada: línea 62 del log").wait_for(
+                timeout=ESPERA_MODELO_S * 1000
+            )
+        except TiempoAgotado as error:
+            raise RuntimeError(
+                f"INC-101 no mostró el dictamen con la línea 62 en {ESPERA_MODELO_S} s."
+            ) from error
 
     def _revision(self) -> Locator:
         return self.tablero.locator(".st-key-aprobar_INC-101").get_by_role("button", name="Aprobar")
 
+    def _aprobar(self) -> None:
+        self.tablero.bring_to_front()
+        salida = self.proyecto / "salidas/INC-101.json"
+        boton = self._revision()
+        boton.click()
+        # Streamlit puede reemplazar el botón al completar el último rerun del agente.
+        # Reintenta solo si la tarjeta sigue pendiente y la salida todavía no existe.
+        try:
+            esperar(salida.is_file, 2, "La aprobación aún no se refleja en disco.")
+        except RuntimeError:
+            if boton.is_visible() and boton.is_enabled():
+                boton.click()
+            esperar(salida.is_file, 15, "No se exportó INC-101.")
+
     def _actuar_terminal(self, clave: str, accion: Accion) -> str:
-        literales = re.findall(r"`([^`]+)`", accion.detalle)
-        literal = literales[-1] if clave == "memoria" else literales[0]
+        bloques = re.findall(r"`([^`]+)`", accion.detalle)
+        # La fila de instalación cita después del comando su salida esperada.
+        literal = bloques[0] if clave == "instalar" else bloques[-1]
         if clave == "instalar":
             self.instalacion = self.term.lanzar(1, literal)
         elif clave == "ovms":
@@ -893,9 +923,7 @@ class Toma:
             )
             return "fin de la espera del modelo con Wi-Fi"
         elif clave == "aprobar":
-            self.tablero.bring_to_front()
-            self._revision().click()
-            esperar((self.proyecto / "salidas/INC-101.json").is_file, 8, "No se exportó INC-101.")
+            self._aprobar()
         elif clave in {"resultados", "reproducibilidad", "cita", "componentes"}:
             selectores = {
                 "resultados": self.resultados.get_by_role(

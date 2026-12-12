@@ -10,6 +10,8 @@ Desde la raíz del repositorio, instala las herramientas y descarga los paquetes
 antes de grabar. Ten Docker Desktop abierto, la imagen
 `openvino/model_server:2026.5.0` y el Qwen3-4B INT4 convertidos según el
 [README principal](../README.md). Para el montaje, instala `ffmpeg` y `ffprobe`.
+Si preparaste binarios locales en `video/salida/bin/`, agrega ese directorio
+al PATH de la sesión de montaje con `export PATH="$PWD/video/salida/bin:$PATH"`.
 
 ```sh
 source .venv/bin/activate
