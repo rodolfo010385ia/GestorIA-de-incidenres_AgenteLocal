@@ -10,7 +10,7 @@
 | Depende de | F-02, F-04 |
 | Skills | `skills/herramienta-segura` |
 | Rúbrica y requisitos | Sección 2 (diseño del agente) y 4 (comportamiento); RF-04, RF-05, RNF-09 |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
