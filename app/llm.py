@@ -10,7 +10,7 @@ class ClienteLLM:
     """Solicita completaciones y reconstruye los mensajes transmitidos por OVMS."""
 
     def __init__(
-        self, url: str = "http://127.0.0.1:8000/v3", modelo: str = "qwen3-4b", timeout_s: int = 120
+        self, url: str = "http://127.0.0.1:8000/v3", modelo: str = "qwen3-4b", timeout_s: int = 300
     ):
         """Configura una conexión HTTP directa a una dirección de loopback."""
         destino = httpx2.URL(url)

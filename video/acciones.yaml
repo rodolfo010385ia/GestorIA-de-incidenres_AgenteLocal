@@ -7,8 +7,8 @@
 - segundo: 3
   escena: 7
   tipo: terminal
-  detalle: 'Pestaña 1: `shasum -a 256 -c gestor-ia-incidentes-v1.0.0.zip.sha256 && unzip -q gestor-ia-incidentes-v1.0.0.zip
-    && cd gestor-ia-incidentes && make setup && make datos` (la primera línea impresa debe ser `gestor-ia-incidentes-v1.0.0.zip:
+  detalle: 'Pestaña 1: `shasum -a 256 -c gestor-ia-incidentes-v1.0.1.zip.sha256 && unzip -q gestor-ia-incidentes-v1.0.1.zip
+    && cd gestor-ia-incidentes && make setup && make datos` (la primera línea impresa debe ser `gestor-ia-incidentes-v1.0.1.zip:
     OK`)'
   narracion: 7
 - segundo: 12

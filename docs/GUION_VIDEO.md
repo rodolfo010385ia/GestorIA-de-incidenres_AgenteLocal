@@ -100,7 +100,7 @@ Versión final de F-13 (turno T17, 12 de diciembre de 2026), ajustada a la app t
 
 ### Escena 7 · 2:30 a 3:12 (42 s) · Instalación desde el README en carpeta limpia
 
-**Pantalla:** `~/demo-limpia` con solo `gestor-ia-incidentes-v1.0.0.zip` y su `.sha256`, descargados antes de grabar. Pestaña 1: `ls`, `shasum`, `unzip` y `make setup && make datos`. Pestaña 2: enlace al modelo con la variable `REPO` (definida fuera de cámara, así no se ve la ruta personal), `scripts/perfil_maquina.sh` (para que el panel «La máquina» muestre la GPU real y no «Sin GPU») y `make ovms`, que no depende de `.venv` y carga mientras corre `make setup`. El README del repositorio en GitHub, paso 5, se muestra unos segundos.
+**Pantalla:** `~/demo-limpia` con solo `gestor-ia-incidentes-v1.0.1.zip` y su `.sha256`, descargados antes de grabar. Pestaña 1: `ls`, `shasum`, `unzip` y `make setup && make datos`. Pestaña 2: enlace al modelo con la variable `REPO` (definida fuera de cámara, así no se ve la ruta personal), `scripts/perfil_maquina.sh` (para que el panel «La máquina» muestre la GPU real y no «Sin GPU») y `make ovms`, que no depende de `.venv` y carga mientras corre `make setup`. El README del repositorio en GitHub, paso 5, se muestra unos segundos.
 
 **Narración:**
 
@@ -190,7 +190,7 @@ La línea de tiempo supone 66 s para el dictamen sin red (G-B: 65,7 s, TTFT 30,9
 
 ### Escena 15 · 6:25 a 6:50 (25 s) · SBOM, políticas y paquete verificado
 
-**Pantalla:** `sbom/python.cdx.json` (74 componentes) y `sbom/ovms.cdx.json` (7.022 componentes); `politicas/bloqueada.yaml` junto a `politicas/ajustable.yaml`; y la línea `gestor-ia-incidentes-v1.0.0.zip: OK` capturada en la escena 7.
+**Pantalla:** `sbom/python.cdx.json` (74 componentes) y `sbom/ovms.cdx.json` (7.022 componentes); `politicas/bloqueada.yaml` junto a `politicas/ajustable.yaml`; y la línea `gestor-ia-incidentes-v1.0.1.zip: OK` capturada en la escena 7.
 
 **Narración:**
 
@@ -246,7 +246,7 @@ Con `video/grabar.py` (F-14) cambian dos cosas respecto a las filas: las pestañ
 | t | Video | Escena | Tipo | Acción exacta | Se dice |
 | --- | --- | ---: | --- | --- | --- |
 | 0:00 | 2:30 | 7 | `terminal` | Pestaña 1, en `~/demo-limpia`: `ls` | Desde aquí, una sola toma sin cortes. |
-| 0:03 | 2:33 | 7 | `terminal` | Pestaña 1: `shasum -a 256 -c gestor-ia-incidentes-v1.0.0.zip.sha256 && unzip -q gestor-ia-incidentes-v1.0.0.zip && cd gestor-ia-incidentes && make setup && make datos` (la primera línea impresa debe ser `gestor-ia-incidentes-v1.0.0.zip: OK`) | Carpeta limpia: el paquete y su suma. Verifico el SHA-256, descomprimo, instalo con versiones fijas y cargo los datos sintéticos. |
+| 0:03 | 2:33 | 7 | `terminal` | Pestaña 1: `shasum -a 256 -c gestor-ia-incidentes-v1.0.1.zip.sha256 && unzip -q gestor-ia-incidentes-v1.0.1.zip && cd gestor-ia-incidentes && make setup && make datos` (la primera línea impresa debe ser `gestor-ia-incidentes-v1.0.1.zip: OK`) | Carpeta limpia: el paquete y su suma. Verifico el SHA-256, descomprimo, instalo con versiones fijas y cargo los datos sintéticos. |
 | 0:12 | 2:42 | 7 | `terminal` | Pestaña 2, en `~/demo-limpia`: `cd gestor-ia-incidentes && ln -s "$REPO/modelos" modelos && scripts/perfil_maquina.sh && make ovms` | En otra pestaña enlazo el modelo convertido, guardo el perfil y arranco OVMS. |
 | 0:18 | 2:48 | 7 | `navegador` | Pestaña «README» (repositorio en GitHub, abierta antes de la toma): bajar a «5. Descargar OVMS y convertir el modelo» | El modelo no se descarga en la toma: este es el comando de descarga y conversión, paso cinco del README. |
 | 0:27 | 2:57 | 7 | `espera` | Volver a la pestaña 1 y esperar a que `make datos` imprima `incidentes en Nuevo: 14` (35 s de `make setup` en G-C) | Mientras termina la instalación, OVMS carga el modelo en la CPU. |

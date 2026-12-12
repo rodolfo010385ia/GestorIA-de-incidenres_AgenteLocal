@@ -31,13 +31,13 @@ if TYPE_CHECKING:
 
 RAIZ = Path(__file__).resolve().parents[1]
 SALIDA = RAIZ / "video/salida"
-ZIP = "gestor-ia-incidentes-v1.0.0.zip"
+ZIP = "gestor-ia-incidentes-v1.0.1.zip"
 PROYECTO = "gestor-ia-incidentes"
 MODELO = "qwen3-4b"
 IMAGEN = "openvino/model_server:2026.5.0"
 TABLERO = "http://127.0.0.1:8501"
 RESOLUCION = "1920 x 1080"
-ESPERA_MODELO_S = 300
+ESPERA_MODELO_S = 600
 IDS = (
     "listar",
     "instalar",

@@ -11,7 +11,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Agente | — |
 | Estado | bloqueado |
 | Rama | main |
-| Último tag | v1.0.0 |
+| Último tag | v1.0.1 |
 
 Estados posibles: `listo para iniciar`, `en curso`, `esperando orquestador`, `bloqueado`.
 
@@ -32,6 +32,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | D-09 | 2026-12-11 | Umbral de confianza 0.70 para revisión humana | Ver SDD, reglas de revisión humana |
 | D-10 | 2026-12-11 | Cada turno tiene un agente alterno de otro proveedor (ver `docs/PLAN.md`) | Seguir trabajando si un plan se queda sin capacidad |
 | D-11 | 2026-12-12 | El montaje acelera solo las esperas del modelo (`montar.py --acelerar 8`), con un rótulo de duración real y velocidad | La toma ensayada dura 6:11 y el video daría 10:11, sobre el máximo de 8:00; lo pidió el dueño. Falta confirmar con el profesor |
+| D-12 | 2026-12-12 | El límite por llamada al modelo (`ClienteLLM.timeout_s`) sube de 120 a 300 s | En la toma, grabando la pantalla, la llamada pasó de 120 s y INC-101 quedó en `Error` (`APITimeoutError`) |
 
 ## Estado de features
 
@@ -98,6 +99,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-15 | 2026-12-12 | Integración de F-14 | Claude/Sonnet/medio | Integrada: diff en los archivos de la spec y `MEMORY.md`; sin secretos; la toma solo usa loopback; `make check` 491 en la Mac. Quedan sin cumplir dos criterios que dependen de la toma real (Wi-Fi físico y mp4 de 5 a 8 min). Alineó `GUION_VIDEO.md` y `EVIDENCIAS.md` con las copias locales y las ruedas. Proyecto cerrado para agentes | ver git log |
 | ORQ-16 | 2026-12-12 | Aceleración de las esperas en el montaje | Claude/Sonnet/medio | `montar.py` con `--acelerar` y `--vista-previa`; probado con un video sintético y el CSV del ensayo: 470,9 s con rótulo visible; `make check` 494 en la Mac | ver git log |
 | ORQ-17 | 2026-12-12 | Release v1.0.0 | Claude/Sonnet/medio | A petición del dueño: tag `v1.0.0` sobre 1334b98, release en GitHub y descarga verificada en `~/demo-limpia`; `make check` 494 | ver git log |
+| ORQ-18 | 2026-12-12 | Release v1.0.1 | Claude/Sonnet/medio | A petición del dueño: D-12 (contrato, código y prueba), espera del script a 600 s, nombres del ZIP a v1.0.1; `make check` 494; release publicado | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -210,7 +212,7 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 - Dueño: Mailpit (`supabase_inbucket_mazda-posventa-agent`, ajeno a este proyecto) sigue detenido desde el ensayo porque una conexión de macOS ocupaba el puerto 54324.
 - Resuelto en ORQ-14: `make check` pasa en la Mac (471).
 - Resuelto en ORQ-13: `make check` pasa en la Mac (471); la prueba IPv6 no se cambia. La toma queda en escenas 7 a 13, hasta 3:30, en la spec F-13 y los prompts T17 y T18.
-- Resuelto en ORQ-17: tag y release `v1.0.0` publicados en GitHub con el ZIP y su `.sha256`; `~/demo-limpia` tiene la descarga verificada. Si cambia el código, hace falta una versión nueva (no se mueve el tag).
+- Resuelto en ORQ-18: el release vigente es `v1.0.1` (`v1.0.0` queda publicado, con el límite de 120 s). Si cambia el código, hace falta una versión nueva (no se mueve el tag).
 - Resuelto en T15 (F-11, HC-06): `cyclonedx-bom==9.0.2` ya estaba fijado en `requirements.txt` y el dueño instaló `syft 1.57.2` con Homebrew; ambos SBOM (`sbom/python.cdx.json` y `sbom/ovms.cdx.json`) quedaron generados y versionados sin tocar `requirements.txt`.
 - Resuelto en T15 (F-11, HC-13): el dueño confirmó mantener la URL actual (`GestorIA-de-incidenres_AgenteLocal`) y enlaces relativos en `README.md`. Queda pendiente de decisión del dueño solo HC-07 (correo personal en commits previos; no se reescribe historia) y crear el tag/release final en GitHub (por ejemplo `v1.0.0`) ejecutando `scripts/empaquetar.sh v1.0.0` para subir el `.zip` y `.sha256` de `dist/`.
 

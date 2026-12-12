@@ -31,7 +31,7 @@ Momentos de captura:
 
 ### Sección 3 · Demo en una toma (25 puntos)
 
-- [ ] **Paquete verificado**: `shasum -a 256 -c gestor-ia-incidentes-v1.0.0.zip.sha256` con `OK` · escena 7 · README, opción B · toma · `docs/capturas/07-shasum-ok.png`
+- [ ] **Paquete verificado**: `shasum -a 256 -c gestor-ia-incidentes-v1.0.1.zip.sha256` con `OK` · escena 7 · README, opción B · toma · `docs/capturas/07-shasum-ok.png`
 - [ ] **Instalación desde el README en carpeta limpia**: `shasum` y `unzip` en una línea, `make setup`, `make datos`; en la pestaña 2, enlace a `modelos/` con `$REPO`, `scripts/perfil_maquina.sh` y `make ovms` en paralelo · escena 7 · README, pasos 1 a 5 · toma
 - [ ] **Comando de descarga y conversión del modelo** visible · escena 7 · README, paso 5, en la copia local que `video/grabar.py` abre antes de la toma · toma
 - [ ] **Arranque de OVMS**: `make ovms` imprime `/v3/models` con `qwen3-4b` · escena 8 · `scripts/iniciar_ovms.sh` · toma
@@ -67,7 +67,7 @@ Momentos de captura:
 ### Entrega
 
 - [ ] Repositorio público que abre sin pedir acceso, con `README.md`, `env_example` y `sbom/`, sin modelos, `.env`, `estado.db`, `logs/`, `salidas/` ni llaves (`git ls-files` limpio).
-- [ ] Release `v1.0.0` con `gestor-ia-incidentes-v1.0.0.zip` y su `.sha256`, hecho con `scripts/empaquetar.sh v1.0.0` (pendiente del dueño en `MEMORY.md`).
+- [ ] Release `v1.0.1` con `gestor-ia-incidentes-v1.0.1.zip` y su `.sha256`, hecho con `scripts/empaquetar.sh v1.0.1` (pendiente del dueño en `MEMORY.md`).
 - [ ] Enlace al repositorio y al video en la portada del Formato_Reporte_U5 y en la descripción del video.
 - [ ] Video de 5 a 8 minutos, secciones en orden, MP4 o enlace no listado en la carpeta de la LMS.
 
@@ -128,7 +128,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 
 ### Repositorio y paquete
 
-- [x] Tag `v1.0.0` creado y `scripts/empaquetar.sh v1.0.0` ejecutado; el zip y su `.sha256` en el release de GitHub.
+- [x] Tag `v1.0.1` creado y `scripts/empaquetar.sh v1.0.1` ejecutado; el zip y su `.sha256` en el release de GitHub.
 - [ ] `~/demo-limpia` recreada justo antes de grabar, con solo el zip y su `.sha256`.
 - [ ] `politicas/ajustable.yaml` en `modo: pasos`, `lote: 1`, `umbral_confianza: 0.7`, `modelo_activo: qwen3-4b`.
 

@@ -21,9 +21,9 @@ python -m pip download --only-binary=:all: -r requirements.txt --dest video/sali
 ```
 
 Pon el ZIP de la demo y su SHA-256 en `~/demo-limpia`. El guion usa
-`gestor-ia-incidentes-v1.0.0.zip` y `gestor-ia-incidentes-v1.0.0.zip.sha256`.
+`gestor-ia-incidentes-v1.0.1.zip` y `gestor-ia-incidentes-v1.0.1.zip.sha256`.
 Genera el paquete de entrega a partir del tag de release con
-`scripts/empaquetar.sh v1.0.0`. Puedes ensayar con un ZIP de tu revisión local
+`scripts/empaquetar.sh v1.0.1`. Puedes ensayar con un ZIP de tu revisión local
 generado con el mismo prefijo de directorio y un SHA-256 correspondiente. Identifícalo
 como una copia de ensayo. Usa `--carpeta-demo RUTA` para trabajar en otra carpeta.
 Cada toma descomprime una copia nueva. Entre corridas, mueve la carpeta
