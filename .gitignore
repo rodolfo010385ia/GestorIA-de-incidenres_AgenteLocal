@@ -15,7 +15,7 @@ __pycache__/
 modelos/
 estado.db
 estado.db-*
-logs/
+/logs/
 salidas/
 dist/
 

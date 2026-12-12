@@ -10,7 +10,7 @@
 | Depende de | F-00 |
 | Skills | `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Sección 1 (situación) y 4 (comportamiento); RF-01 |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
