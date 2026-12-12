@@ -1,0 +1,42 @@
+# Política bloqueada: la app no la cambia. Cambiarla requiere un commit revisado.
+# app/politicas.py rechaza estas llaves si aparecen en ajustable.yaml.
+
+# Localidad: el tablero y OVMS escuchan solo aquí; la guardia de salida solo deja pasar loopback.
+host: "127.0.0.1"
+guardia_activa: true
+
+# Mitigación medida (D-07): todo texto de logs se redacta antes del modelo, tablero y auditoría.
+redaccion_activa: true
+
+# Lista cerrada de herramientas del agente (RF-04).
+herramientas:
+  - leer_incidente
+  - revisar_logs
+  - buscar_kb
+  - consultar_historial
+  - proponer_accion
+
+# Sandbox de rutas (RNF-09): solo lee en datos/ y solo escribe en salidas/.
+rutas_lectura:
+  - datos/
+rutas_escritura:
+  - salidas/
+
+# Si una acción propuesta contiene alguno de estos términos, se marca accion_bloqueada
+# y el caso va a revisión humana (RF-09). El agente nunca ejecuta acciones.
+acciones_bloqueadas:
+  - reiniciar producción
+  - reiniciar el servidor
+  - borrar datos
+  - borrar registros
+  - eliminar registros
+  - drop table
+  - truncate
+  - rotar credenciales
+  - anular
+  - desactivar la guardia
+  - desactivar la redacción
+
+# Severidades que siempre requieren revisión humana.
+severidades_a_humano:
+  - Alta

@@ -1,0 +1,8 @@
+# Política ajustable: la cambia el operador desde el tablero.
+# Solo admite estas llaves; lo demás vive en bloqueada.yaml y no se cambia desde la app.
+umbral_confianza: 0.7
+modo: pasos
+intervalo_s: 5
+lote: 1
+max_pasos: 6
+modelo_activo: qwen3-4b
