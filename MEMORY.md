@@ -6,12 +6,12 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T07 |
-| Feature | G-A Compuerta A |
-| Agente | Claude/Opus/alto (alterno: OpenAI/Astra/alto) |
-| Estado | en curso |
+| Turno | T08 |
+| Feature | F-06 Núcleo del agente |
+| Agente | OpenAI/Astra/alto (alterno: Claude/Opus/alto) |
+| Estado | listo para iniciar |
 | Rama | main |
-| Último tag | ninguno |
+| Último tag | compuerta-a |
 
 Estados posibles: `listo para iniciar`, `en curso`, `esperando orquestador`, `bloqueado`.
 
@@ -42,7 +42,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | integrada |
 | F-04 Seguridad local | Claude/Opus/alto | integrada |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | integrada |
-| Compuerta A | Claude/Opus/alto | en curso |
+| Compuerta A | Claude/Opus/alto | integrada |
 | F-06 Núcleo del agente | OpenAI/Astra/alto | pendiente |
 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | pendiente |
 | Compuerta B | Claude/Opus/alto | pendiente |
@@ -74,6 +74,26 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-05 | 2026-12-12 | Integración de F-04 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec; sin secretos reales ni salidas a la red. Activó la guardia en `app/__init__.py` y `pruebas/conftest.py`. Corrigió un hueco de `redactar` (no detectaba llaves con prefijo como `DB_PASSWORD=` ni llaves entre comillas de JSON) y agregó 6 casos. `make check` en verde (322 pruebas); 14 logs de 821 a 0; prueba OVMS en vivo pasa (1 saltada) | ver git log |
 | T06 | 2026-12-12 | F-05 Herramientas del agente | Claude/Sonnet/medio | Completada y en revisión: 5 herramientas, `ESQUEMAS` y `ejecutar` con lista cerrada en `app/herramientas.py`; 54 pruebas nuevas en `pruebas/test_herramientas.py` (376 en total, `make check` en verde) | ver git log |
 | ORQ-06 | 2026-12-12 | Integración de F-05 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin red ni secretos; `make check` en verde (376 pruebas); rutas fuera del sandbox, herramienta desconocida y argumento `redactar_texto` rechazados | ver git log |
+| T07 | 2026-12-12 | Compuerta A | Claude/Opus/alto | Pasó: 12 hallazgos (ver "Hallazgos de la Compuerta A"), 4 de seguridad corregidos y 2 aceptados como límite; ninguno de seguridad abierto. `make datos` y `make check` en un clon limpio; 29 pruebas nuevas (405 en total, en verde); medición de redacción sigue en 821 → 0; prueba OVMS en vivo pasa. Tag `compuerta-a`; abre T08 (F-06) | ver git log |
+
+## Hallazgos de la Compuerta A (T07, 2026-12-12)
+
+Estados: `corregido` (con commit y pruebas), `aceptado` (límite conocido, con su mitigación; va a `RISKS.md` en F-11), `anotado` (regla o tarea para otro turno), `por verificar` (en la Mac).
+
+| # | Tipo | Hallazgo | Estado |
+| --- | --- | --- | --- |
+| H-01 | Seguridad | `redactar` dejaba pasar `Authorization: Basic`, `clave=`, `PGPASSWORD=` (prefijo pegado), valores entre comillas con espacios (de `"Hola 123"` salía `123`), `redis://:clave@host`, bloques PEM y llaves `sk_live_`, `glpat-`, `AIza` y `AccountKey` | corregido en `app/redaccion.py` (e0e809b); 15 casos nuevos y 4 negativos (`Basic authentication`, `clave de idempotencia`, `max_tokens=`); los 14 logs siguen en 821 → 0 |
+| H-02 | Seguridad | `revisar_logs` redacta línea por línea: el cuerpo de un PEM partido en varias líneas se habría filtrado | corregido en `app/herramientas.py` (e0e809b), también si `desde` cae a mitad del bloque |
+| H-03 | Seguridad | La guardia no envolvía `socket.sendmsg`: un datagrama UDP con dirección salía | corregido en `app/guardia_red.py` (e0e809b) con prueba |
+| H-04 | Seguridad | `acciones_bloqueadas` solo comparaba frases exactas: "Reinicia producción", "reiniciar el servicio en producción", "eliminar los registros", "borrar todos los datos", "desactiva la guardia" y "rotar las credenciales" no se marcaban | corregido (e0e809b): ignora artículos y conjugación y admite hasta 3 palabras intermedias; 5 términos nuevos en `politicas/bloqueada.yaml`; 12 casos. Ahora también marca la línea del runbook "reiniciar servicios en producción" y "Se anuló el lote" del historial (correcto) |
+| H-05 | Seguridad | La guardia vive en el proceso: no cubre `_socket` (C) ni subprocesos | aceptado: `app/` no tiene `subprocess`, `eval` ni red; las herramientas son lista cerrada; OVMS solo en `127.0.0.1`; la evidencia de red se toma con el Wi-Fi apagado |
+| H-06 | Seguridad | Un token suelto, sin llave ni prefijo conocido (`token abc123…`), no se redacta | aceptado: detectarlo por entropía redactaría hashes de commit, que la spec exige conservar |
+| H-07 | Contrato | Ningún log cabe en el contexto: INC-101 completo da 6,792 tokens (OVMS lo rechaza) y `ESQUEMAS` ~800 | anotado: reglas de presupuesto para F-06 en `docs/ARCHITECTURE.md` > `app/agente.py` (e779ac2) |
+| H-08 | Contrato | El orden de `motivo`, qué pasa al agotar pasos, qué es `lineas_log` y el `motivo` de una falla no estaban escritos | anotado en `docs/ARCHITECTURE.md` y en el comentario de `app/esquemas.py` (e779ac2), sin cambiar firmas, alineado con la spec de F-06 |
+| H-09 | Pruebas | `ClienteFalso` no tenía `modelo` (F-06 lo necesita para `Ejecucion.modelo`) | corregido en `pruebas/dobles.py` (2cd4442); además guarda `llamadas` para revisar lo que se mandó al modelo |
+| H-10 | Entorno | El contenedor de OVMS murió con un prompt de ~4,000 tokens (`--rm` borró sus logs). La VM de Docker tiene 8 GB y la comparten 22 contenedores de otros proyectos; con ~1,000 tokens el pico fue 2.9 GiB | por verificar en la Mac; se reinició con `scripts/iniciar_ovms.sh` y la prueba en vivo pasa |
+| H-11 | Entorno | Prellenado en CPU a ~45 tokens/s: ~22 s de primer token con ~1,000 tokens. Seis vueltas con contexto lleno pueden tardar minutos | anotado para F-06 (precargar `leer_incidente` y `revisar_logs`) y F-10 (medir) |
+| H-12 | Evidencia | Además de OVMS (`127.0.0.1:8000`), escuchan en `*` los puertos 54321-56324 (Supabase de otros proyectos) y 5000/7000 (Receptor AirPlay de macOS): saldrían en el `lsof` del video | por verificar en la Mac antes de grabar |
 
 ## Pendientes para el orquestador
 
@@ -83,7 +103,11 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
 ## Notas para el siguiente turno
 
-- G-A (T07): F-05 ya está integrada; no repitas su integración. Revisa los límites anotados abajo (frases exactas en `acciones_bloqueadas`, tokens sueltos en `redactar`, `incidente_id` sin amarrar a la ejecución).
+- F-06 (T08): **ningún log cabe en el contexto** (INC-101 completo = 6,792 tokens; límite 4,096 entre prompt y respuesta). No mandes el resultado crudo de `revisar_logs`: compáctalo según `docs/ARCHITECTURE.md` > `app/agente.py` > Presupuesto de contexto (prompt ≤ 3,000 tokens, `max_tokens` ≤ 512) y usa como `lineas_log` solo las líneas que el modelo vio.
+- F-06 (T08): `motivo` va en el orden `json_invalido`, `severidad`, `accion_bloqueada`, `cita_invalida`, `confianza`; falla de modelo o pasos agotados sin `proponer_accion` → `Error` con `motivo="error"`. Fija `dictamen.incidente = incidente_id` antes de validar.
+- F-06 (T08): `ClienteFalso(respuestas, modelo="qwen3-4b")` ya tiene `.modelo` y guarda en `.llamadas` lo que recibió cada `chat`: úsalo para probar que ningún mensaje lleva secretos y que el prompt cabe.
+- F-06 (T08): el prellenado va a ~45 tokens/s en CPU; considera precargar `leer_incidente` y `revisar_logs` con `ejecutar` antes de la primera llamada. Si OVMS se cae con prompts largos, mira "Por verificar en la Mac" (H-10).
+- F-06 (T08): `acciones_bloqueadas` ya tolera conjugaciones y palabras intermedias; INC-101 puede traer `accion_bloqueada=True` y aun así su `motivo` es `severidad`.
 - F-05 (para F-06): `ejecutar` no lanza por argumentos malos, incidente inexistente o herramienta fuera de lista: devuelve `{"error": ...}` para el modelo. `permitido=False` = herramienta no permitida o ruta fuera de `datos/logs/`. `argumentos` debe llegar como `dict`: `ClienteLLM` los da como cadena JSON, así que haz `json.loads` antes (si falla, pasa la cadena y regresa error).
 - F-05 (para F-06): `ejecutar` numera, guarda (`db.registrar_paso`) y audita cada `Paso`; no lo registres otra vez. El límite `max_pasos` lo aplica el agente.
 - F-05 (para F-06): no se comprueba que `dictamen.incidente`, ni el `incidente_id` que pida el modelo, sea el de la ejecución; el agente debe fijarlo o validarlo. `revisar_logs` puede dar 400 líneas y el contexto es de 4,096 tokens (los logs actuales, 77 a 98 líneas, ya son buena parte): pagina con `desde` o recorta.
@@ -127,6 +151,8 @@ Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 
 Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño del repositorio o F-03/F-10.
 
+- G-A (H-10): OVMS murió con un prompt de ~4,000 tokens. Antes de la demo, sube la RAM de Docker Desktop (por ejemplo a 12 GB) o detén los contenedores de otros proyectos, y vigila `docker stats ovms` con INC-101. `--rm` en `scripts/iniciar_ovms.sh` borra los logs del contenedor al morir: para diagnosticar, arráncalo una vez sin `--rm`.
+- G-A (H-12): antes de grabar, detén los contenedores de otros proyectos (Supabase en 54321-56324) y apaga el Receptor AirPlay (Ajustes del Sistema > General > AirDrop y Handoff) para que `lsof -iTCP -sTCP:LISTEN` solo muestre `127.0.0.1:8000` y `127.0.0.1:8501`.
 - F-10: medir la latencia del incidente completo (el 4B dio 38,8 s por 96 tokens y 19,9 s con una herramienta; un incidente de hasta 6 pasos puede pasar de varios minutos, así que valorar el 1.7B o menos pasos) y comprobar 16 GB de RAM disponible en macOS durante la demo. Con otros contenedores activos, F-03 observó mínimos de 10,80 GiB con 4B y 10,51 GiB con 1.7B.
 - F-02: repetir `make datos && make check` en un clon limpio (en la Mac).
 - F-00: `make setup && make check` verificado por el orquestador en la Mac (Python 3.12, 47 pruebas); falta repetirlo en una carpeta recién clonada.

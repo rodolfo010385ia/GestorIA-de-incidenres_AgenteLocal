@@ -10,7 +10,7 @@
 | Depende de | F-00 a F-05 |
 | Skills | `skills/orquestador-turno`, `skills/seguridad-local`, `skills/evidencia-rubrica` |
 | Rúbrica y requisitos | Control de calidad |
-| Estado | en curso |
+| Estado | integrada |
 
 ## Objetivo
 
@@ -26,19 +26,19 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 
 ## Tareas
 
-- [ ] Correr `make check` y `make datos` en limpio.
-- [ ] Revisar contratos contra el código; ajustar `docs/ARCHITECTURE.md` si F-06 necesitará algo distinto y avisar en `MEMORY.md`.
-- [ ] Revisar seguridad: rutas, redacción, guardia, políticas. Intentar romperlas con 3 casos nuevos.
-- [ ] Revisar que F-03 dejó OVMS y el cliente funcionando en la Mac (o anotar qué falta).
-- [ ] Poner el tag `compuerta-a`.
+- [x] Correr `make check` y `make datos` en limpio.
+- [x] Revisar contratos contra el código; ajustar `docs/ARCHITECTURE.md` si F-06 necesitará algo distinto y avisar en `MEMORY.md`.
+- [x] Revisar seguridad: rutas, redacción, guardia, políticas. Intentar romperlas con 3 casos nuevos.
+- [x] Revisar que F-03 dejó OVMS y el cliente funcionando en la Mac (o anotar qué falta).
+- [x] Poner el tag `compuerta-a`.
 
 ## Criterios de aceptación
 
-- [ ] Lista de hallazgos en `MEMORY.md` con su estado.
-- [ ] Ningún hallazgo de seguridad abierto.
-- [ ] Tag `compuerta-a` en `main`.
-- [ ] `make check` en verde.
-- [ ] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
+- [x] Lista de hallazgos en `MEMORY.md` con su estado.
+- [x] Ningún hallazgo de seguridad abierto.
+- [x] Tag `compuerta-a` en `main`.
+- [x] `make check` en verde.
+- [x] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
 
 ## Referencias
 
