@@ -30,7 +30,7 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 
 ## Tareas
 
-- [ ] `perfil_maquina.sh`: CPU, núcleos, RAM, GPU (`system_profiler SPDisplaysDataType`), NPU (ninguna), versión de macOS y de Docker. Salida en texto y en `salidas/perfil_maquina.json`.
+- [x] `perfil_maquina.sh`: CPU, núcleos, RAM, GPU (`system_profiler SPDisplaysDataType`), NPU (ninguna), versión de macOS y de Docker. Salida en texto y en `salidas/perfil_maquina.json`.
 - [ ] `convertir_modelo.sh <modelo> <salida>` con el comando del SDD (contenedor `python:3.13-slim`, `--weight-format int4 --sym --group-size 128 --ratio 1.0`), y que imprima `du -sh` antes y después.
 - [ ] `iniciar_ovms.sh` con imagen fija `openvino/model_server:2026.5.0`, `-p 127.0.0.1:8000:8000`, volumen de solo lectura, `--tool_parser hermes3`, `--target_device CPU`; espera a que `/v3/models` responda. Verificar las opciones contra la documentación de esa versión y anotar diferencias en `MEMORY.md`.
 - [ ] `hash_modelo.sh` con SHA-256 de los archivos del modelo convertido.

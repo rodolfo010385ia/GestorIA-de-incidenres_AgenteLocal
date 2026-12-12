@@ -26,7 +26,7 @@ if docker container inspect "$nombre" >/dev/null 2>&1; then
         exit 1
     fi
 else
-    docker run -d --rm --name "$nombre" --label "gestor-ia.modelo=$modelo" \
+    docker run -d --rm --pull=never --name "$nombre" --label "gestor-ia.modelo=$modelo" \
         -p 127.0.0.1:8000:8000 \
         --mount "type=bind,source=$raiz/modelos/$ruta,target=/modelo,readonly" \
         "$imagen" --rest_port 8000 --model_name "$modelo" --model_path /modelo \
@@ -35,8 +35,11 @@ else
 fi
 
 for (( intento = 1; intento <= 60; intento++ )); do
-    if respuesta="$(curl --noproxy '*' -fsS --max-time 2 "$api" 2>/dev/null)" &&
-        [[ "$respuesta" =~ \"id\"[[:space:]]*:[[:space:]]*\"$modelo\" ]]; then
+    if respuesta="$(curl -q --noproxy '*' -fsS --max-time 2 "$api" 2>/dev/null)" &&
+        python3.12 -c 'import json, sys
+modelos = json.load(sys.stdin)["data"]
+sys.exit(not any(modelo["id"] == sys.argv[1] for modelo in modelos))' "$modelo" \
+            <<< "$respuesta" 2>/dev/null; then
         printf '%s\n' "$respuesta"
         exit 0
     fi

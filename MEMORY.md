@@ -93,6 +93,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
 Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño del repositorio o F-03/F-10.
 
+- F-03 (2026-12-12, en curso): perfil de la Mac medido. OVMS 2026.5.0 respondió en `127.0.0.1:8000` con métricas de streaming en una prueba sintética pequeña. La primera compresión de Qwen3-1.7B terminó con código 137 con 7,75 GiB visibles para Docker. Faltan las pruebas y mediciones de los modelos del turno.
 - F-02: repetir `make datos && make check` en un clon limpio (en la Mac).
 - F-00: `make setup && make check` verificado por el orquestador en la Mac (Python 3.12, 47 pruebas); falta repetirlo en una carpeta recién clonada.
 - Comando exacto de OVMS 2026.5.0 y cifras reales de memoria (SDD, Arquitectura).
