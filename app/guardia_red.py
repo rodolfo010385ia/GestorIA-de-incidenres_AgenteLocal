@@ -1,5 +1,6 @@
 """Interfaz pendiente de implementación."""
 
+
 class SalidaBloqueada(Exception):
     """Conexión de salida no permitida."""
 

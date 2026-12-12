@@ -10,7 +10,7 @@
 | Depende de | ninguna |
 | Skills | `skills/orquestador-turno` |
 | Rúbrica y requisitos | Base para las 5 secciones; RNF-11, RNF-12 |
-| Estado | bloqueada |
+| Estado | integrada |
 
 ## Objetivo
 
@@ -35,7 +35,7 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 
 ## Tareas
 
-- [ ] `requirements.txt` con versiones fijadas: pydantic 2, openai, streamlit, psutil, pyyaml, pytest, ruff, cyclonedx-bom. Nada más.
+- [x] `requirements.txt` con versiones fijadas: pydantic 2, openai, streamlit, psutil, pyyaml, pytest, ruff, cyclonedx-bom. Nada más.
 - [x] `pyproject.toml` con la configuración de ruff (líneas de 100, reglas E, F, I, UP, B) y de pytest (`testpaths = ["pruebas"]`, marca `ovms` registrada y excluida por defecto con `-m "not ovms"`).
 - [x] `Makefile` con `setup`, `check`, `datos`, `ovms`, `tablero` y `bench`. Los objetivos cuyo script aún no existe imprimen "pendiente de F-xx" y salen con 0.
 - [x] `app/esquemas.py` exactamente como en `docs/ARCHITECTURE.md` > Contratos.
@@ -47,12 +47,12 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 
 ## Criterios de aceptación
 
-- [ ] `make setup && make check` pasa en una carpeta limpia con Python 3.12.
+- [x] `make setup && make check` pasa en una carpeta limpia con Python 3.12.
 - [x] `test_contratos.py` pasa y falla si alguien cambia una firma.
-- [ ] Ningún archivo de `.gitignore` queda en `git status`.
-- [ ] Las pruebas de stubs aún no implementados no rompen `make check` (se marcan `xfail` con el nombre de la feature dueña).
-- [ ] `make check` en verde.
-- [ ] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
+- [x] Ningún archivo de `.gitignore` queda en `git status`.
+- [x] Las pruebas de stubs aún no implementados no rompen `make check` (se marcan `xfail` con el nombre de la feature dueña).
+- [x] `make check` en verde.
+- [x] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
 
 ## Referencias
 

@@ -1,7 +1,6 @@
 """Interfaz pendiente de implementación."""
 
 
-
 def instantanea() -> dict:
     """Pendiente de implementación por la feature dueña."""
     raise NotImplementedError

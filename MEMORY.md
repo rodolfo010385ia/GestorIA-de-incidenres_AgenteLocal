@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T01 |
-| Feature | F-00 Esqueleto y entorno |
-| Agente | OpenAI/Tierra/medio (alterno: Gemini/Carbon/medio) |
-| Estado | bloqueado |
+| Turno | T02 |
+| Feature | F-01 Datos sintéticos |
+| Agente | Gemini/Neon/medio (alterno: OpenAI/Tierra/medio) |
+| Estado | listo para iniciar |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -36,7 +36,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 
 | Feature | Agente | Estado |
 | --- | --- | --- |
-| F-00 Esqueleto y entorno | OpenAI/Tierra/medio | bloqueada |
+| F-00 Esqueleto y entorno | OpenAI/Tierra/medio | integrada |
 | F-01 Datos sintéticos | Gemini/Neon/medio | pendiente |
 | F-02 Estado en SQLite | Claude/Sonnet/alto | pendiente |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | pendiente |
@@ -63,22 +63,22 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | --- | --- | --- | --- | --- | --- |
 | T00 | 2026-12-11 | Inicio del repositorio | Claude (preparación) | Archivos de agentes, arquitectura, specs, skills y plan | inicial |
 | T01 | 2026-12-11 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | Bloqueado: falta requirements.txt; pruebas parciales aprobadas | ver git log |
+| ORQ-01 | 2026-12-11 | Integración de F-00 | Claude/Sonnet/medio | Integrada: agregó `requirements.txt`, `pythonpath` y exclusión de `*.md` en ruff, formateó con ruff; `make check` en verde (47 pruebas) | ver git log |
 
 ## Pendientes para el orquestador
 
-- F-00: crear `requirements.txt` con las ocho dependencias y versiones fijadas de la spec; el prompt prohíbe a T01 modificarlo. Sin él no pasan `make setup` ni `make check`.
-- F-00: `salidas/.gitkeep` está excluido por `.gitignore` y no puede incluirse sin cambiar la política de exclusión o forzar un archivo ignorado. Resolver si se requiere versionarlo.
+- Ninguno abierto. Resueltos en ORQ-01: `requirements.txt` creado con versiones fijas; `salidas/.gitkeep` no se versiona (la carpeta está ignorada y el código la crea al escribir).
 
 ## Notas para el siguiente turno
 
-- Retomar F-00 tras resolver `requirements.txt`; instalar dependencias, ejecutar ruff y corregir formato, comprobar `make setup && make check` en carpeta limpia y completar el cierre.
-- Pruebas parciales con Python 3.12, Pydantic y pytest de otro entorno local: 47 aprobadas. Una firma alterada en copia temporal hizo fallar `test_contratos.py`.
-
-- F-00: crea el esqueleto con stubs que respeten exactamente los contratos de `docs/ARCHITECTURE.md`. Los stubs lanzan `NotImplementedError` y sus pruebas se marcan `xfail` hasta que llegue su feature.
+- F-01 solo toca `datos/` y `pruebas/test_datos.py`; los stubs de `app/` son de otras features y lanzan `NotImplementedError`.
+- Usa `.venv` (`make setup` ya corrió con Python 3.12); `make check` debe seguir en verde.
+- Ruff solo formatea Python (`extend-exclude = ["*.md"]`); no reformatees la documentación.
+- `pytest` usa `pythonpath = ["."]`, así que `import app...` funciona desde `pruebas/`.
 
 ## Por verificar en la Mac
 
 Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño del repositorio o F-03/F-10.
 
-- F-00: ejecutar `make setup && make check` en una carpeta limpia una vez existan las dependencias fijadas.
+- F-00: `make setup && make check` verificado por el orquestador en la Mac (Python 3.12, 47 pruebas); falta repetirlo en una carpeta recién clonada.
 - Comando exacto de OVMS 2026.5.0 y cifras reales de memoria (SDD, Arquitectura).

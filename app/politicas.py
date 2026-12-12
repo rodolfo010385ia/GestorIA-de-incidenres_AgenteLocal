@@ -22,7 +22,9 @@ class Politicas(BaseModel):
     modelo_activo: str
 
 
-def cargar_politicas(bloqueada: str = "politicas/bloqueada.yaml", ajustable: str = "politicas/ajustable.yaml") -> Politicas:
+def cargar_politicas(
+    bloqueada: str = "politicas/bloqueada.yaml", ajustable: str = "politicas/ajustable.yaml"
+) -> Politicas:
     """Pendiente de implementación por la feature dueña."""
     raise NotImplementedError
 

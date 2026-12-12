@@ -2,7 +2,16 @@
 
 import sqlite3
 
-from app.esquemas import App, Decision, Dictamen, Ejecucion, Estado, Incidente, Paso, ResultadoRevision
+from app.esquemas import (
+    App,
+    Decision,
+    Dictamen,
+    Ejecucion,
+    Estado,
+    Incidente,
+    Paso,
+    ResultadoRevision,
+)
 
 
 class TransicionInvalida(Exception):
@@ -94,7 +103,9 @@ def historial_app(con, app: str, limite: int = 5) -> list[dict]:
     raise NotImplementedError
 
 
-def registrar_revision(con, dictamen_id: int, revisor: str, decision: Decision, comentario: str = "") -> None:
+def registrar_revision(
+    con, dictamen_id: int, revisor: str, decision: Decision, comentario: str = ""
+) -> None:
     """Pendiente de implementación por la feature dueña."""
     raise NotImplementedError
 

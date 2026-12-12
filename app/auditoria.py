@@ -1,7 +1,6 @@
 """Interfaz pendiente de implementación."""
 
 
-
 def registrar(evento: str, **datos) -> None:
     """Pendiente de implementación por la feature dueña."""
     raise NotImplementedError
