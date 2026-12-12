@@ -260,21 +260,24 @@ def obtener_incidente(con, incidente_id: str) -> Incidente:
 
 
 def listar_incidentes(con, estado: Estado | None = None) -> list[Incidente]:
-    """Lista los incidentes (los más antiguos primero), opcionalmente de un solo estado."""
+    """Lista los incidentes por id (INC-101 primero), opcionalmente de un solo estado."""
     if estado is None:
-        filas = con.execute("SELECT * FROM incidentes ORDER BY creado_en, id").fetchall()
+        filas = con.execute("SELECT * FROM incidentes ORDER BY id").fetchall()
     else:
         filas = con.execute(
-            "SELECT * FROM incidentes WHERE estado = ? ORDER BY creado_en, id",
+            "SELECT * FROM incidentes WHERE estado = ? ORDER BY id",
             (_sql(Estado(estado)),),
         ).fetchall()
     return [_a_incidente(f) for f in filas]
 
 
 def siguiente_nuevo(con) -> Incidente | None:
-    """El incidente `Nuevo` más antiguo, o `None` si la cola está vacía."""
+    """El `Nuevo` de menor id (la cola va en orden de id, así el demo empieza en INC-101).
+
+    `None` si la cola está vacía.
+    """
     fila = con.execute(
-        "SELECT * FROM incidentes WHERE estado = ? ORDER BY creado_en, id LIMIT 1",
+        "SELECT * FROM incidentes WHERE estado = ? ORDER BY id LIMIT 1",
         (Estado.NUEVO.value,),
     ).fetchone()
     return None if fila is None else _a_incidente(fila)
