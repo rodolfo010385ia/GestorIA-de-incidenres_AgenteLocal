@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T06 |
 | Feature | F-05 Herramientas del agente |
 | Agente | Claude/Sonnet/medio (alterno: OpenAI/Sol/medio) |
-| Estado | listo para iniciar |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -41,7 +41,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-02 Estado en SQLite | Claude/Sonnet/alto | integrada |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | integrada |
 | F-04 Seguridad local | Claude/Opus/alto | integrada |
-| F-05 Herramientas del agente | Claude/Sonnet/medio | pendiente |
+| F-05 Herramientas del agente | Claude/Sonnet/medio | en revisión |
 | Compuerta A | Claude/Opus/alto | pendiente |
 | F-06 Núcleo del agente | OpenAI/Astra/alto | pendiente |
 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | pendiente |
@@ -72,6 +72,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-04 | 2026-12-12 | Integración de F-03 | Claude/Sonnet/medio | Integrada: el diff toca solo archivos de la spec; sin secretos ni modelos en git; sin salidas a la red en `app/` (`ClienteLLM` rechaza todo salvo `http` a loopback, sin proxy ni redirecciones; la descarga de la conversión ocurre en un contenedor, fuera de `app/`). Conectó `make ovms` (`MODELO=qwen3-1.7b` opcional) y fijó `httpx2==2.18.1` en `requirements.txt`. `make check` en verde (188 pruebas); prueba OVMS en vivo con el 4B pasa (la del 1.7B se salta si ese modelo no está cargado) | ver git log |
 | T05 | 2026-12-12 | F-04 Seguridad local | Claude/Opus/alto | Completada y en revisión: `redactar` (8 tipos, idempotente; 14 logs de 821 redacciones a 0 con detector independiente), guardia de salida en `socket` (bloquea antes del DNS y audita `salida_bloqueada`), `politicas/*.yaml` con validación de llaves cruzadas y rangos; 128 pruebas nuevas sin internet (316 en total, `make check` en verde); prueba OVMS en vivo pasa con la guardia activa | ver git log |
 | ORQ-05 | 2026-12-12 | Integración de F-04 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec; sin secretos reales ni salidas a la red. Activó la guardia en `app/__init__.py` y `pruebas/conftest.py`. Corrigió un hueco de `redactar` (no detectaba llaves con prefijo como `DB_PASSWORD=` ni llaves entre comillas de JSON) y agregó 6 casos. `make check` en verde (322 pruebas); 14 logs de 821 a 0; prueba OVMS en vivo pasa (1 saltada) | ver git log |
+| T06 | 2026-12-12 | F-05 Herramientas del agente | Claude/Sonnet/medio | Completada y en revisión: 5 herramientas, `ESQUEMAS` y `ejecutar` con lista cerrada en `app/herramientas.py`; 54 pruebas nuevas en `pruebas/test_herramientas.py` (376 en total, `make check` en verde) | ver git log |
 
 ## Pendientes para el orquestador
 
@@ -80,6 +81,11 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- F-05 (para F-06): `ejecutar` no lanza por argumentos malos, incidente inexistente o herramienta fuera de lista: devuelve `{"error": ...}` para el modelo. `permitido=False` = herramienta no permitida o ruta fuera de `datos/logs/`. `argumentos` debe llegar como `dict`: `ClienteLLM` los da como cadena JSON, así que haz `json.loads` antes (si falla, pasa la cadena y regresa error).
+- F-05 (para F-06): `ejecutar` numera, guarda (`db.registrar_paso`) y audita cada `Paso`; no lo registres otra vez. El límite `max_pasos` lo aplica el agente.
+- F-05 (para F-06): no se comprueba que `dictamen.incidente`, ni el `incidente_id` que pida el modelo, sea el de la ejecución; el agente debe fijarlo o validarlo. `revisar_logs` puede dar 400 líneas y el contexto es de 4,096 tokens (los logs actuales, 77 a 98 líneas, ya son buena parte): pagina con `desde` o recorta.
+- F-05: límites conocidos: `redactar` no detecta un token suelto sin `llave=` ni `Bearer`; `acciones_bloqueadas` compara frases exactas (sin mayúsculas ni acentos), así que "reinicia producción" o "eliminar los registros" no se marcan.
 
 - F-05 (T06): al comparar `acciones_bloqueadas`, ignora mayúsculas y acentos y exige límites de palabra ("anular" no debe marcar "granular").
 - La guardia ya se activa al importar `app`; no la actives ni la desactives en las herramientas.
