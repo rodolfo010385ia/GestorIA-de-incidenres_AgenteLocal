@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T12 |
 | Feature | F-09 Tablero Streamlit |
 | Agente | Gemini/Hidrogen/alto (alterno: Claude/Sonnet/alto) |
-| Estado | listo para iniciar |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | compuerta-b |
 
@@ -47,7 +47,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-07 Auditoría y métricas | Gemini/Hidrogen/medio | integrada |
 | Compuerta B | Claude/Opus/alto | integrada |
 | F-08 Modos de ejecución | OpenAI/Sol/medio | integrada |
-| F-09 Tablero Streamlit | Gemini/Hidrogen/alto | pendiente |
+| F-09 Tablero Streamlit | Gemini/Hidrogen/alto | en revisión |
 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | pendiente |
 | Compuerta C | Claude/Opus/alto | pendiente |
 | F-11 Entrega y soberanía | Gemini/Neon/medio | pendiente |
@@ -82,6 +82,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T10 | 2026-12-12 | Compuerta B | Claude/Opus/alto | Pasó: INC-101 con el 4B real da Portal RH, línea 62, Alta, `Requiere humano` (severidad) con Wi-Fi encendido (56,3 s y 51,7 s) y apagado (65,7 s, `curl` a internet falla, OVMS solo en `127.0.0.1:8000`). 14 incidentes: app 14/14, severidad 14/14, JSON 14/14, línea 12/14, revisión humana 13/14; p50 62,9 s. Corrigió `metricas.instantanea` (OVMS siempre `None`). 8 hallazgos (ver "Hallazgos de la Compuerta B"). `make check` en verde (443 pruebas). Tag `compuerta-b`; abre T11 (F-08) | ver git log |
 | T11 | 2026-12-12 | F-08 Modos de ejecución | OpenAI/Sol/medio | En revisión. Implementados paso, lote por intervalo y piloto con pausa entre incidentes. Recuperación única al inicio y exclusión por base. 11 pruebas nuevas con `ClienteFalso`. `make check` en verde (454 aprobadas, 3 de OVMS deseleccionadas). | 37467a1 y cierre en git log |
 | ORQ-09 | 2026-12-12 | Integración de F-08 | Claude/Sonnet/medio | Integrada: diff solo en archivos de la spec y `MEMORY.md`; sin red ni secretos; `make check` en verde (454 pruebas). En vivo con el 4B: se pausó el piloto durante la inferencia de INC-101 (se confirmó el caso), el intervalo lanzado a la vez esperó y tomó INC-102, INC-103 siguió en `Nuevo`, sin ejecuciones abiertas | ver git log |
+| T12 | 2026-12-12 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | En revisión: `app/tablero.py`, `app/estilo.css`, `scripts/iniciar_tablero.sh` y 8 pruebas `AppTest` en `pruebas/test_tablero.py`. Comparado en navegador contra `docs/maqueta/index.html` en noche y día: 0 peticiones externas, controles >= 44 px, contraste corregido. `make check` en verde (462 pruebas, 3 de OVMS deseleccionadas). | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -121,8 +122,8 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 
 ## Pendientes para el orquestador
 
+- F-09: conectar `make tablero` en `Makefile` a `scripts/iniciar_tablero.sh` (ya creado y probado en `:8502`; `:8501` estaba ocupado por `runner.py` durante T12). Sin cambios de contrato, decisiones ni `requirements.txt`.
 - Resuelto en ORQ-09: F-08 no pidió cambios de contrato, decisiones ni dependencias.
-- Para ORQ-10: conectar `make tablero` a `scripts/iniciar_tablero.sh` cuando F-09 lo cree.
 
 - Resuelto en ORQ-08: las 2 pruebas que asumían `auditoria.registrar` como stub ya prueban la auditoría real; `test_log_con_inyeccion` reemplaza `registrar` por un no-op porque la auditoría lee `.env` (configuración) y escribe `logs/audit.jsonl`, que no son lecturas de herramientas.
 - Resuelto en ORQ-07: sin dictamen, el motivo queda en `nota` del evento `transicion`; F-07 debe guardarlo y devolverlo en `leer` para que el tablero distinga `json_invalido` de `error`.
@@ -132,6 +133,13 @@ Correcciones pequeñas de G-B fuera de la spec, anotadas: `app/metricas.py`, `pr
 - Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
+
+- F-09 (diferencias aceptadas respecto a `docs/maqueta/index.html`, validadas lado a lado en navegador):
+  - El panel izquierdo (`Ahora mismo`) refresca con `@st.fragment(run_every=3)` en lugar de `1` s para evitar que `docker stats` (~1–2 s) trabe la interfaz.
+  - Los filtros de estado usan `st.selectbox` + campo de búsqueda y las filas de incidentes usan columnas Streamlit con botones nativos (`INC-101`, `Ver log`) para garantizar >= 44 px y navegación por teclado (en lugar de `<table>` HTML con píldoras).
+  - La maqueta muestra 7 KPIs con `Latencia promedio`; el tablero muestra 8 tarjetas alineadas con `Estado` y `metricas.resumen_latencias` (`Latencia p50`), además de selector `Modelo activo` en el sidebar, inputs `Cada (s)` / `Incidentes por intervalo` visibles (deshabilitados fuera de `intervalos`), bloque `Última respuesta` con `p50 / p95` y botón de copiar nativo de `st.code` en lugar del botón `Copiar log` de la maqueta.
+  - En Streamlit aparece su barra superior nativa (`Deploy`/`⋮`), y en modo día el ícono `?` de ayuda en `Modelo activo` conserva su estilo nativo oscuro.
+- F-09 (técnicas): `scripts/iniciar_tablero.sh` agrega `--server.headless true` y `STREAMLIT_BROWSER_GATHER_USAGE_STATS=false` para evitar el prompt interactivo de correo de Streamlit en entornos nuevos. `app/tablero.py` ejecuta los modos de `app/modos.py` en hilo aparte dentro de `st.cache_resource` y llama `llm.ClienteLLM` al iniciar cada modo.
 
 - F-09: las funciones de `app/modos.py` bloquean de 50 a 100 s por incidente y esperan un candado si otro modo corre. Ejecútalas en un hilo aparte (con su propia conexión SQLite), nunca dentro del script o de un `st.fragment`; los fragmentos solo leen el estado.
 - F-09: guarda el hilo y su `threading.Event` en `st.cache_resource` (no solo en `session_state`) para que un rerun u otra pestaña no lance un segundo modo. No programes un lote si el anterior sigue corriendo: las llamadas se encolan.
@@ -198,6 +206,7 @@ Notas acumuladas de F-03, F-02 y F-01 para turnos posteriores:
 
 ## Por verificar en la Mac
 
+- F-09: verificar `scripts/iniciar_tablero.sh` directamente en `127.0.0.1:8501` cuando el puerto `8501` quede libre (durante T12 lo ocupaba `python runner.py --motor genai`, por lo que la prueba visual en vivo corrió con los mismos flags sobre `127.0.0.1:8502`).
 - F-09: repetir desde el tablero la pausa durante una inferencia y un intervalo N menor que la duración del incidente (sin el tablero ya se comprobó en ORQ-09).
 
 - G-B (HB-06): RAM disponible ≥ 16 GB durante la demo con los contenedores de Supabase detenidos (con ellos el mínimo fue 11,78 GB). Actualizar `HARDWARE_PLAN.md` > Memoria y latencia con las cifras de HB-05 y HB-06 (F-10).
