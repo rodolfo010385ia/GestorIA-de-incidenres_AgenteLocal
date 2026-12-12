@@ -6,6 +6,10 @@ from pathlib import Path
 
 import pytest
 
+from app.guardia_red import activar_guardia
+
+activar_guardia()
+
 
 @pytest.fixture
 def con() -> Iterator[sqlite3.Connection]:

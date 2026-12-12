@@ -331,7 +331,7 @@ Las cifras se confirman en la Mac con `du -sh` y `docker stats` (ver `MEMORY.md`
 
 ## Seguridad y localidad
 
-- `guardia_red.activar_guardia()` se llama al arrancar la app (`app/__init__.py` lo hace si `politicas.guardia_activa`) y en `pruebas/conftest.py`.
+- `guardia_red.activar_guardia()` se llama al arrancar la app (`app/__init__.py` lo hace siempre, sin depender de las políticas) y en `pruebas/conftest.py`.
 - OVMS se publica con `-p 127.0.0.1:8000:8000`; el tablero con `--server.address 127.0.0.1` y `--browser.gatherUsageStats false`.
 - `scripts/prueba_salida.py` demuestra que una conexión a un host externo se bloquea y queda en la auditoría.
 - La evidencia de red restringida se toma repitiendo INC-101 con el Wi-Fi apagado (SDD > Evidencia).

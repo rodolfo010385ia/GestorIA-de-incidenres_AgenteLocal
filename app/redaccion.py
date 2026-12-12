@@ -48,16 +48,16 @@ _LLAVES_CONOCIDAS = re.compile(
     r"|gh[pousr]_[A-Za-z0-9]{20,}"  # GitHub
     r"|xox[abprs]-[A-Za-z0-9\-]{10,})"  # Slack
 )
-# llave=valor: conserva el nombre de la llave y redacta el valor.
+# llave=valor: conserva el nombre de la llave y redacta el valor. Acepta prefijos como
+# DB_PASSWORD u OPENAI_API_KEY y la llave entre comillas de un JSON.
+_PREFIJO = r"(?<![\w\-])((?:[A-Za-z0-9]+[_\-])*"
+_VALOR = r"[\"']?\s*[=:]\s*[\"']?)(?!\[REDACTADO)([^\s\"'&;,]+)"
 _LLAVE_VALOR = re.compile(
-    r"(?<![\w\-])((?:x-)?(?:api[_\-]?key|apikey|access[_\-]?token|secret[_\-]?key"
-    r"|client[_\-]?secret|token|secret)\s*[=:]\s*[\"']?)(?!\[REDACTADO)([^\s\"'&;,]+)",
+    _PREFIJO + r"(?:api[_\-]?key|apikey|access[_\-]?token|secret[_\-]?access[_\-]?key"
+    r"|secret[_\-]?key|client[_\-]?secret|token|secret)" + _VALOR,
     re.IGNORECASE,
 )
-_PASSWORD = re.compile(
-    r"(?<![\w\-])((?:password|passwd|pwd|contrase[ñn]a)\s*[=:]\s*[\"']?)(?!\[REDACTADO)([^\s\"'&;,]+)",
-    re.IGNORECASE,
-)
+_PASSWORD = re.compile(_PREFIJO + r"(?:password|passwd|pwd|contrase[ñn]a)" + _VALOR, re.IGNORECASE)
 _CORREO = re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b")
 # Candidatos IPv6: hex y dos puntos (y quizá IPv4 al final); se validan con ipaddress.
 _IPV6 = re.compile(
