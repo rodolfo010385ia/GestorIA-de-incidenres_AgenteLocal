@@ -1,6 +1,6 @@
 # Evidencias del video · Gestor IA de Incidentes (Unidad 5)
 
-Versión de F-12 (turno T16, 12 de diciembre de 2026). Lista de lo que debe verse en pantalla, con la escena de [`docs/GUION_VIDEO.md`](GUION_VIDEO.md) donde aparece, de dónde sale y cuándo se captura. Las casillas se marcan en el ensayo de F-14 y al grabar.
+Versión de F-12 (turno T16), actualizada en F-13 (turno T17, 12 de diciembre de 2026) al guion final. Lista de lo que debe verse en pantalla, con la escena de [`docs/GUION_VIDEO.md`](GUION_VIDEO.md) donde aparece, de dónde sale y cuándo se captura. Las casillas se marcan en el ensayo de F-14 y al grabar.
 
 `docs/capturas/` todavía no existe. Cada captura se toma en el ensayo de F-14 con el nombre que dice la columna «Captura» y se guarda ahí, sin datos reales, llaves ni rutas personales a la vista.
 
@@ -32,22 +32,22 @@ Momentos de captura:
 ### Sección 3 · Demo en una toma (25 puntos)
 
 - [ ] **Paquete verificado**: `shasum -a 256 -c gestor-ia-incidentes-v1.0.0.zip.sha256` con `OK` · escena 7 · README, opción B · toma · `docs/capturas/07-shasum-ok.png`
-- [ ] **Instalación desde el README en carpeta limpia**: `unzip`, enlace a `modelos/`, `make setup`, `make datos` · escena 7 · README, pasos 1 a 5 · toma
-- [ ] **Comando de descarga y conversión del modelo** visible · escena 7 · README, paso 5 · toma
+- [ ] **Instalación desde el README en carpeta limpia**: `shasum` y `unzip` en una línea, `make setup`, `make datos`; en la pestaña 2, enlace a `modelos/` con `$REPO`, `scripts/perfil_maquina.sh` y `make ovms` en paralelo · escena 7 · README, pasos 1 a 5 · toma
+- [ ] **Comando de descarga y conversión del modelo** visible · escena 7 · README, paso 5, en la pestaña de GitHub abierta antes de la toma · toma
 - [ ] **Arranque de OVMS**: `make ovms` imprime `/v3/models` con `qwen3-4b` · escena 8 · `scripts/iniciar_ovms.sh` · toma
-- [ ] **Dispositivo declarado**: panel «Ahora mismo» con Qwen3-4B, INT4, OVMS, CPU, GPU y NPU sin uso · escena 8 · `app/tablero.py` · toma · `docs/capturas/08-panel-maquina.png`
-- [ ] **Tarea principal INC-101**: Siguiente en «Por pasos»; `leer_incidente`, `revisar_logs`, `proponer_accion`; Portal RH, línea 62, severidad Alta · escena 9 · tablero · toma · `docs/capturas/09-inc-101.png`
-- [ ] **Uso del dispositivo**: CPU en el Monitor de Actividad (proceso de la VM de Docker) y memoria en `docker stats ovms` · escena 9 · toma · `docs/capturas/09-monitor.png`
-- [ ] **Latencia en pantalla**: «Primer token (TTFT)», tokens/s y latencia del incidente, leídos tal como salen · escena 9 · tablero · toma
-- [ ] **Aprobación humana y archivo final**: bandeja con motivo `severidad`, Aprobar, `cat salidas/INC-101.json`, Ver log · escena 10 · tablero y terminal · toma · `docs/capturas/10-aprobado.png`
+- [ ] **Dispositivo declarado**: barra lateral con «¿Dónde corre el modelo?» (OpenVINO Model Server 2026.5.0, `qwen3-4b`, INT4, CPU, `127.0.0.1:8000`), «Lo que ve OpenVINO» (`['CPU']`) y «La máquina» (GPU leída de `salidas/perfil_maquina.json`, NPU No disponible) · escena 8 · `app/tablero.py` · toma · `docs/capturas/08-panel-maquina.png`
+- [ ] **Tarea principal INC-101**: Siguiente en «Por pasos»; «Herramientas que usó el agente, en orden» con `leer_incidente`, `revisar_logs`, `proponer_accion`; Portal RH, línea 62, severidad Alta · escena 9 · tablero · toma · `docs/capturas/09-inc-101.png`
+- [ ] **Uso del dispositivo**: CPU en el Monitor de Actividad (proceso de la VM de Docker) y solo memoria en `docker stats ovms --format "table {{.Name}}\t{{.MemUsage}}"` (HC-11) · escenas 8 y 9 · toma · `docs/capturas/09-monitor.png`
+- [ ] **Latencia en pantalla**: caja «Última respuesta» con «Tiempo total», «Primer token (TTFT)» y «Velocidad»; se señalan, no se leen en voz alta · escena 9 · tablero · toma
+- [ ] **Aprobación humana y archivo final**: «Bandeja de intervención humana» con motivo `severidad`, Aprobar, `cat salidas/INC-101.json` · escena 10 · tablero y terminal · toma · `docs/capturas/10-aprobado.png`
 
 ### Sección 4 · Evidencia (20 puntos)
 
-- [ ] **Puertos**: `lsof -nP -iTCP -sTCP:LISTEN` con solo `127.0.0.1:8000` y `127.0.0.1:8501` · escena 11 · toma · `docs/capturas/11-lsof.png`
-- [ ] **Wi-Fi apagado**: ícono de la barra de menú y `ping -c 1 1.1.1.1` fallido · escena 12 · toma · `docs/capturas/12-sin-red.png`
-- [ ] **Misma tarea sin red**: INC-101 otra vez tras `scripts/cargar_datos.py --reiniciar`, mismo dictamen · escenas 12 y 13 · toma · `docs/capturas/13-dictamen-sin-red.png`
+- [ ] **Puertos**: `lsof -nP -iTCP -sTCP:LISTEN` con solo `127.0.0.1:8000` y `127.0.0.1:8501` · escena 12 · toma · `docs/capturas/12-lsof.png`
+- [ ] **Wi-Fi apagado**: `networksetup -setairportpower en0 off`, ícono de la barra de menú y `ping -c 1 -t 2 1.1.1.1` fallido · escena 11 · toma · `docs/capturas/11-sin-red.png`
+- [ ] **Misma tarea sin red**: INC-101 otra vez tras `scripts/cargar_datos.py --reiniciar`, mismo dictamen · escenas 11 y 13 · toma · `docs/capturas/13-dictamen-sin-red.png`
 - [ ] **Guardia de salida**: `scripts/prueba_salida.py` con el evento `salida_bloqueada` a `prueba-salida.invalid:443` · escena 12 · toma
-- [ ] **Log de auditoría JSON**: `tail -n 6 logs/audit.jsonl` (transiciones, herramientas, dictamen, salida bloqueada; sin secretos) · escena 12 · toma · `docs/capturas/12-auditoria.png`
+- [ ] **Log de auditoría JSON**: `tail -n 3 logs/audit.jsonl` (termina con el evento `salida_bloqueada`; sin secretos) · escena 12 · toma · `docs/capturas/12-auditoria.png`
 - [ ] **Tabla de pruebas en 4 categorías** (comportamiento, localidad, hardware, runtime) · escena 13 · `docs/RESULTADOS.md` > Tabla de pruebas · toma
 - [ ] **Reproducibilidad**: INC-101 tres veces a temperatura 0, 3/3 dictámenes idénticos · escena 13 · `docs/RESULTADOS.md` · toma
 - [ ] **Caso fallido y su ajuste**: INC-110 con la línea 999 inventada, de 1/1 `Diagnosticado` a 1/1 `Requiere humano` (`cita_invalida`) · escena 13 · `docs/RESULTADOS.md` > Caso fallido y ajuste de cita · toma
@@ -86,11 +86,11 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 | 2 | Precisión, comando de optimum-cli/NNCF, tamaño antes y después | 5 | Comando y 7,52 a 2,13 GiB |
 | 2 | Runtime y dispositivo justificados | 6 | OVMS en Docker, CPU, frente a GenAI incrustado |
 | 2 | Estimación de memoria y opción de nube | 6 | `HARDWARE_PLAN.md` |
-| 3 | Instalar desde el README en una toma | 7 | `shasum`, `unzip`, `make setup`, `make datos` |
+| 3 | Instalar desde el README en una toma | 7 | `shasum`, `unzip`, `make setup`, `make datos`, `make ovms` |
 | 3 | Terminar la tarea principal | 9 y 10 | INC-101, aprobación, `salidas/INC-101.json` |
-| 3 | Uso del dispositivo y latencia en pantalla | 8 y 9 | Panel «Ahora mismo», Monitor de Actividad, TTFT, tokens/s, latencia |
-| 4 | Puertos expuestos | 11 | `lsof` |
-| 4 | Tarea repetida con red restringida | 12 y 13 | Wi-Fi apagado, `ping` fallido, mismo dictamen |
+| 3 | Uso del dispositivo y latencia en pantalla | 8 y 9 | Barra lateral del tablero, Monitor de Actividad, caja «Última respuesta» |
+| 4 | Puertos expuestos | 12 | `lsof` |
+| 4 | Tarea repetida con red restringida | 11 y 13 | Wi-Fi apagado, `ping` fallido, mismo dictamen |
 | 4 | Log de auditoría JSON | 12 | `logs/audit.jsonl` y `prueba_salida.py` |
 | 4 | Tabla de 4 categorías y reproducibilidad | 13 | `docs/RESULTADOS.md` |
 | 4 | Un caso fallido con su ajuste | 13 | INC-110, línea 999 |
@@ -101,18 +101,19 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 | 5 | Política como configuración (bloqueada y ajustable) | 15 | `politicas/*.yaml` |
 | 5 | `SOVEREIGNTY.md` con decisión de liberación | 16 | Decisión y evidencia |
 | 5 | 2 aprendizajes y 1 limitación | 17 | `RISKS.md` > Cierre |
-| Video | 5 a 8 minutos, en orden | Todas | 7:30 planeado; lectura de 7:12 |
+| Video | 5 a 8 minutos, en orden | Todas | 7:30 planeado (toma de 3:30); lectura de 6:48 |
 
 ## 3. Preparación antes de grabar
 
 ### Datos y pantalla
 
 - [ ] Notificaciones apagadas (modo Concentración) y escritorio limpio.
-- [ ] Pestañas del navegador ajenas a la demo cerradas; solo el tablero, el repositorio en GitHub y la model card (esta, antes de apagar el Wi-Fi).
+- [ ] Pestañas del navegador ajenas a la demo cerradas. Antes de la toma, con Wi-Fi, quedan cargadas la pestaña «README» y la pestaña «RESULTADOS» (`docs/RESULTADOS.md`) del repositorio en GitHub; con el Wi-Fi apagado no recargan. La model card se graba aparte, con red.
 - [ ] Ningún dato real en pantalla: historial de la terminal limpio (`clear` y una sesión nueva), sin correos, rutas con el nombre de usuario ni llaves; revisar la barra del navegador y el Finder.
 - [ ] `.env` fuera de la vista; la demo usa los valores predeterminados de `env_example`.
 - [ ] Terminal con letra de 18 a 20 puntos; navegador al 125 %; ventana del tablero de al menos 1280 px (HC-10).
-- [ ] Pantalla dividida: terminal y tablero a la izquierda; Monitor de Actividad (CPU y Memoria) y `docker stats ovms` a la derecha.
+- [ ] Pantalla dividida: terminal (pestañas 1 y 2) y tablero a la izquierda; Monitor de Actividad (CPU y Memoria) y la terminal 3 para `docker stats ovms` a la derecha.
+- [ ] En la pestaña 2, `export REPO=<ruta del repositorio>` fuera de cámara (luego `clear`), para que el enlace a `modelos/` no muestre la ruta personal.
 
 ### Máquina
 
@@ -122,7 +123,8 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 - [ ] Imagen `openvino/model_server:2026.5.0` ya descargada y modelo convertido en `modelos/` (nada se descarga en la toma).
 - [ ] Ningún contenedor llamado `ovms` corriendo antes de la toma (`docker stop ovms`).
 - [ ] Caché de pip caliente: una instalación previa en otra carpeta; medir cuánto tarda `make setup`.
-- [ ] Si la Mac usa cable de red, desconectarlo en la escena 12; si no, el `ping` no falla.
+- [ ] Si la Mac usa cable de red, desconectarlo en la escena 11; si no, el `ping` no falla.
+- [ ] Confirmar el nombre de la interfaz Wi-Fi con `networksetup -listallhardwareports` (el guion usa `en0`) y volver a encenderla al terminar la toma (`networksetup -setairportpower en0 on`).
 
 ### Repositorio y paquete
 
@@ -133,7 +135,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 ### Ensayo
 
 - [ ] Ensayar la toma completa dos veces con cronómetro; meta de 3:30 o menos para las escenas 7 a 13.
-- [ ] Anotar el tiempo real de carga de OVMS, de `make setup` y de cada INC-101.
+- [ ] Anotar el tiempo real de carga de OVMS, de `make setup`, de `make datos` y de cada INC-101; si difieren de la línea de tiempo de `docs/GUION_VIDEO.md`, esos tiempos la reemplazan.
 - [ ] Confirmar que, tras `scripts/cargar_datos.py --reiniciar`, el tablero vuelve a tomar INC-101 con Siguiente sin reiniciar Streamlit.
 - [ ] Anotar el nombre del proceso de la VM de Docker en el Monitor de Actividad y el del proceso que publica `127.0.0.1:8000` en `lsof`.
 - [ ] Grabar en 1920×1080 con micrófono (QuickTime u OBS).
@@ -142,9 +144,12 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 
 | Punto | Por qué | Origen |
 | --- | --- | --- |
-| Latencia de INC-101 con los contenedores ajenos detenidos | La escena 9 cuenta con unos 60 s; con contenedores ajenos fue de 108 a 126 s | HC-02 |
+| Latencia de INC-101 con los contenedores ajenos detenidos | La línea de tiempo usa 56 s con red y 66 s sin red (G-B); con contenedores ajenos fue de 108 a 126 s y la toma pasaría de 3:30 | HC-02, HB-01 |
 | RAM disponible de macOS ≥ 16 GiB durante la demo | Con contenedores ajenos el mínimo fue 10,75 GiB | HC-03, HB-06 |
-| Puertos ajenos en `*` | Saldrían en el `lsof` de la escena 11 | HC-04, H-12 |
+| Puertos ajenos en `*` | Saldrían en el `lsof` de la escena 12 | HC-04, H-12 |
 | Ventana del tablero ≥ 1280 px | A 1024 px los botones de la bandeja se cortan | HC-10 |
-| Tiempo de carga de OVMS | No está medido; la escena 8 supone que termina mientras corre `make setup` | Escena 8 |
-| Re-análisis de INC-101 tras `--reiniciar` sin reiniciar el tablero | La escena 12 depende de ello | Escena 12 |
+| Tiempo de carga de OVMS | No está medido; la escena 8 supone que termina en menos de 30 s, mientras corre `make setup` | Escena 8 |
+| Tiempo de `make setup` y `make datos` en `~/demo-limpia` | La línea de tiempo usa 35 s (G-C, en un clon) y 2 s (no medido aparte) | Escena 7 |
+| Nombre de la interfaz Wi-Fi | La escena 11 usa `en0` en `networksetup` | Escena 11 |
+| Re-análisis de INC-101 tras `--reiniciar` sin reiniciar el tablero | La escena 11 depende de ello; según el código, el hilo del modo abre la base en cada corrida | Escena 11 |
+| Nombre del proceso de la VM de Docker (Monitor de Actividad) y del que publica `127.0.0.1:8000` (`lsof`) | Se señalan en las escenas 9 y 12; la narración no los nombra | Escenas 9 y 12 |
