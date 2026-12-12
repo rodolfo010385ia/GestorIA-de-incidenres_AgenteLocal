@@ -10,7 +10,7 @@
 | Depende de | F-13 |
 | Skills | `skills/evidencia-rubrica`, `skills/ovms-modelo` |
 | Rúbrica y requisitos | Sección 3 (demo en una toma) y 4 (puertos y prueba sin red), y el requisito de 5 a 8 minutos |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 
@@ -83,6 +83,8 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 - Sin los 22 contenedores ajenos, el tercer ensayo completó 28 de 28 acciones en 371,459 s con el Wi-Fi encendido. Los dos INC-101 dieron Portal RH, línea 62 y severidad Alta. El primero se aprobó y exportó a JSON. Las inferencias duraron 165,796 y 81,553 s. Al descontar los 160,662 s de espera en las dos acciones de dictamen, el desfase máximo fue 0,797 s. La duración proyectada del guion completo es 10:11 con los 4:00 de escenas externas.
 - La restauración de Wi-Fi pasó con dobles ante error, Ctrl+C y SIGTERM. El ensayo mantuvo el Wi-Fi encendido y simuló el ping. Falta probar el apagado y la restauración físicos con QuickTime. `make check` pasó con 491 pruebas y 8 deseleccionadas.
 - Al restaurar la carga de Docker volvieron a estar activos 21 de los 22 contenedores originales. Mailpit quedó pendiente porque una conexión IPv6 de macOS ocupa el puerto 54324. Se conservaron su contenedor y su configuración.
+
+ORQ-15: integrada. Los dos criterios sin marcar solo pueden comprobarse en la toma real del dueño.
 
 ## Referencias
 

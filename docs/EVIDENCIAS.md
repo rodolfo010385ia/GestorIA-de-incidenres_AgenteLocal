@@ -33,7 +33,7 @@ Momentos de captura:
 
 - [ ] **Paquete verificado**: `shasum -a 256 -c gestor-ia-incidentes-v1.0.0.zip.sha256` con `OK` · escena 7 · README, opción B · toma · `docs/capturas/07-shasum-ok.png`
 - [ ] **Instalación desde el README en carpeta limpia**: `shasum` y `unzip` en una línea, `make setup`, `make datos`; en la pestaña 2, enlace a `modelos/` con `$REPO`, `scripts/perfil_maquina.sh` y `make ovms` en paralelo · escena 7 · README, pasos 1 a 5 · toma
-- [ ] **Comando de descarga y conversión del modelo** visible · escena 7 · README, paso 5, en la pestaña de GitHub abierta antes de la toma · toma
+- [ ] **Comando de descarga y conversión del modelo** visible · escena 7 · README, paso 5, en la copia local que `video/grabar.py` abre antes de la toma · toma
 - [ ] **Arranque de OVMS**: `make ovms` imprime `/v3/models` con `qwen3-4b` · escena 8 · `scripts/iniciar_ovms.sh` · toma
 - [ ] **Dispositivo declarado**: barra lateral con «¿Dónde corre el modelo?» (OpenVINO Model Server 2026.5.0, `qwen3-4b`, INT4, CPU, `127.0.0.1:8000`), «Lo que ve OpenVINO» (`['CPU']`) y «La máquina» (GPU leída de `salidas/perfil_maquina.json`, NPU No disponible) · escena 8 · `app/tablero.py` · toma · `docs/capturas/08-panel-maquina.png`
 - [ ] **Tarea principal INC-101**: Siguiente en «Por pasos»; «Herramientas que usó el agente, en orden» con `leer_incidente`, `revisar_logs`, `proponer_accion`; Portal RH, línea 62, severidad Alta · escena 9 · tablero · toma · `docs/capturas/09-inc-101.png`
@@ -108,7 +108,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 ### Datos y pantalla
 
 - [ ] Notificaciones apagadas (modo Concentración) y escritorio limpio.
-- [ ] Pestañas del navegador ajenas a la demo cerradas. Antes de la toma, con Wi-Fi, quedan cargadas la pestaña «README» y la pestaña «RESULTADOS» (`docs/RESULTADOS.md`) del repositorio en GitHub; con el Wi-Fi apagado no recargan. La model card se graba aparte, con red.
+- [ ] Pestañas del navegador ajenas a la demo cerradas. Antes de la toma, con Wi-Fi, quedan cargadas la pestaña «README» y la pestaña «RESULTADOS» (`docs/RESULTADOS.md`) como copias locales que abre `video/grabar.py`; no necesitan red. La model card se graba aparte, con red.
 - [ ] Ningún dato real en pantalla: historial de la terminal limpio (`clear` y una sesión nueva), sin correos, rutas con el nombre de usuario ni llaves; revisar la barra del navegador y el Finder.
 - [ ] `.env` fuera de la vista; la demo usa los valores predeterminados de `env_example`.
 - [ ] Terminal con letra de 18 a 20 puntos; navegador al 125 %; ventana del tablero de al menos 1280 px (HC-10).
@@ -120,7 +120,7 @@ Cada punto de «Excelente» de `skills/evidencia-rubrica/SKILL.md` y de `docs/SD
 - [ ] Contenedores de otros proyectos detenidos (Supabase y demás) para que la latencia y la RAM sean las de la demo (HC-02, HC-03) y `lsof` no muestre puertos ajenos (HC-04).
 - [ ] Receptor AirPlay y Handoff apagados (Control Center 5000/7000 y `rapportd`); apps que escuchan en loopback cerradas (Ollama, editores).
 - [ ] Repetir `lsof -nP -iTCP -sTCP:LISTEN` y confirmar que, con el gestor arriba, solo salen `127.0.0.1:8000` y `127.0.0.1:8501`.
-- [ ] Imagen `openvino/model_server:2026.5.0` ya descargada y modelo convertido en `modelos/` (la imagen y el modelo no se descargan en la toma; `make setup` sí consulta PyPI, antes de apagar el Wi-Fi).
+- [ ] Imagen `openvino/model_server:2026.5.0` ya descargada y modelo convertido en `modelos/` (la imagen y el modelo no se descargan en la toma; con `video/grabar.py`, `make setup` instala desde ruedas locales, sin PyPI).
 - [ ] Ningún contenedor llamado `ovms` corriendo antes de la toma (`docker stop ovms`).
 - [ ] Caché de pip caliente: una instalación previa en otra carpeta; medir cuánto tarda `make setup`.
 - [ ] Si la Mac usa cable de red, desconectarlo en la escena 11; si no, el `ping` no falla.

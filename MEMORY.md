@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T18 |
-| Feature | F-14 Script de grabación y narración |
-| Agente | OpenAI/Sol/alto (alterno: Claude/Sonnet/alto) |
-| Estado | esperando orquestador |
+| Turno | Cierre (ORQ-15) |
+| Feature | Sin turno abierto: ensayar, grabar y entregar (dueño) |
+| Agente | — |
+| Estado | bloqueado |
 | Rama | main |
 | Último tag | compuerta-c |
 
@@ -53,7 +53,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-11 Entrega y soberanía | Gemini/Neon/medio | integrada |
 | F-12 Guion del video y evidencias | Claude/Haiku/medio | integrada |
 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | integrada |
-| F-14 Script de grabación y narración | OpenAI/Sol/alto | en revisión |
+| F-14 Script de grabación y narración | OpenAI/Sol/alto | integrada |
 
 Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
@@ -94,6 +94,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T17 | 2026-12-12 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | En revisión: `docs/GUION_VIDEO.md` final, igual al Claude Doc del canal: 17 escenas, 7:30 (1:00, 1:30, 2:10, 1:20, 1:30), toma de las escenas 7 a 13 en 3:30 (2:30 a 6:00), narración de 951 palabras (6:48 a 140 ppm), sin `[MEDIR]`, `[AJUSTAR]`, `[LEER EN PANTALLA]` ni `[VERIFICAR EN ENSAYO]`. Nuevas secciones «Presupuesto de la toma», «Línea de tiempo de la toma» (29 filas con t, tipo, acción literal y lo que se dice) y «Narración por escena». Ajustes a la app real: barra lateral del tablero por nombre, sin «Ver log» en la escena 10, Wi-Fi con `networksetup` antes de `lsof` para que el segundo INC-101 corra mientras se muestran puertos, guardia y auditoría; `perfil_maquina.sh` dentro de la toma; README y RESULTADOS en pestañas precargadas; latencias en pantalla, no en voz. `docs/EVIDENCIAS.md` alineado. `make check`: 470/471 (la prueba IPv6 falla por falta de IPv6 en el contenedor) | ver git log |
 | ORQ-14 | 2026-12-12 | Integración de F-13 | Claude/Sonnet/medio | Integrada: diff en los archivos de la spec y `MEMORY.md`; sin secretos ni URLs externas; `make check` 471 en la Mac; interfaz Wi-Fi `en0` confirmada. Corrigió dos frases de la narración: «en la toma no se descarga nada» (`make setup` consulta PyPI) y la razón de convertir en Docker; 954 palabras. El Claude Doc del canal conserva las frases anteriores: manda el repo. Abre T18 (F-14) | ver git log |
 | T18 | 2026-12-12 | F-14 Script de grabación y narración | OpenAI/Sol/alto | En revisión. Automatización de Terminal, Chromium y Wi-Fi con CSV y montaje por escenas. Ensayo en la Mac sin carga ajena: 28/28 acciones, 371,459 s, desfase máximo de 0,797 s al descontar las esperas de dictamen. INC-101: 165,796 s y 81,553 s, ambas corridas con línea 62 y Portal RH. Montaje sintético H.264/AAC de 454 s y `make check` en verde (491 pruebas). Pendientes la toma real sin red y el montaje de entrega. | 3496a71, 7e0662c, 27ef6d8 y cierre en git log |
+| ORQ-15 | 2026-12-12 | Integración de F-14 | Claude/Sonnet/medio | Integrada: diff en los archivos de la spec y `MEMORY.md`; sin secretos; la toma solo usa loopback; `make check` 491 en la Mac. Quedan sin cumplir dos criterios que dependen de la toma real (Wi-Fi físico y mp4 de 5 a 8 min). Alineó `GUION_VIDEO.md` y `EVIDENCIAS.md` con las copias locales y las ruedas. Proyecto cerrado para agentes | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -201,10 +202,9 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Pendientes para el orquestador
 
-- F-14: `playwright==1.57.0` y `markdown-it-py==4.0.0` están fijados solo en `video/requirements-video.txt`. La segunda dependencia renderiza README y RESULTADOS localmente. La toma usa ruedas locales para ejecutar `make setup` sin consultar PyPI.
-- F-14: ajustar el presupuesto del guion con el ensayo medido. La toma duró 6:11 y el guion completo proyecta 10:11 si las escenas externas conservan sus 4:00. El ZIP usado fue una copia local de ensayo. Sigue pendiente empaquetar el release `v1.0.0`.
-- F-14: el documento de RESULTADOS se muestra desde una pestaña local. En esta Mac, Terminal abrió la segunda pestaña como ventana independiente. Las filas del guion se conservaron en el YAML.
-
+- **Bloquea la entrega (dueño):** la toma ensayada dura 6:11 y con 4:00 de escenas externas el video daría 10:11; el máximo es 8:00 y `montar.py` rechaza un MOV de más de 480 s. Decidir cómo recortar antes de grabar.
+- Resuelto en ORQ-15: `playwright==1.57.0` y `markdown-it-py==4.0.0` quedan solo en `video/requirements-video.txt`; no entran a `requirements.txt` ni al SBOM de la app.
+- Dueño: Mailpit (`supabase_inbucket_mazda-posventa-agent`, ajeno a este proyecto) sigue detenido desde el ensayo porque una conexión de macOS ocupaba el puerto 54324.
 - Resuelto en ORQ-14: `make check` pasa en la Mac (471).
 - Resuelto en ORQ-13: `make check` pasa en la Mac (471); la prueba IPv6 no se cambia. La toma queda en escenas 7 a 13, hasta 3:30, en la spec F-13 y los prompts T17 y T18.
 - Dueño, antes de entregar: crear el tag de release (por ejemplo `v1.0.0`) y correr `scripts/empaquetar.sh v1.0.0`; `compuerta-c` no sirve, no incluye la documentación de F-11.
@@ -226,18 +226,11 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Notas para el siguiente turno
 
-- T18: el ensayo simula el corte y conserva Wi-Fi. Revisar en una toma real que se restaure al terminar y al interrumpir. Hace falta el MOV base de QuickTime con las escenas externas y 17 audios, según `video/README.md`.
-- T18: volvieron a estar activos 21 de 22 contenedores tras el ensayo sin carga ajena. Mailpit quedó pendiente por un conflicto de puerto en el host.
-- T18: la prueba sintética del montaje dio 7:34 en H.264/AAC. El desfase de las pistas 2 a 17 fue menor de 1 ms. Se verificó también la aprobación y la repetición de INC-101 con un doble de modelo y 216 solicitudes de Chromium solo a loopback.
-
-- F-14: ORQ-14 cambió dos frases de la narración; toma el texto de `docs/GUION_VIDEO.md`, no del Claude Doc del canal.
-- F-14: las pestañas «README» y «RESULTADOS» de GitHub necesitan internet: cárgalas antes de la cuenta regresiva; durante la toma no se recargan.
-- F-14: la fuente es `docs/GUION_VIDEO.md` > «Línea de tiempo de la toma» (una fila por acción: t desde el arranque, escena, tipo `terminal`/`navegador`/`red`/`espera`, acción literal entre comillas invertidas o botón en negritas, y el fragmento que se dice) y > «Narración por escena» (texto exacto; en las escenas 7 a 13, un fragmento por fila con su t). El Claude Doc dice lo mismo.
-- F-14: las filas `espera` terminan por condición (texto en pantalla), no por segundo fijo: `incidentes en Nuevo: 14`, el JSON de `/v3/models`, «Evidencia citada: línea 62 del log» y el dictamen sin red. Si una espera se alarga, todo lo que sigue se recorre lo mismo.
-- F-14: la toma usa tres terminales (pestañas 1 y 2 y la terminal 3 para `docker stats ovms`), `REPO` exportada fuera de cámara en la pestaña 2 y las pestañas «README» y «RESULTADOS» de GitHub precargadas antes de apagar el Wi-Fi. Al terminar: `networksetup -setairportpower en0 on`.
-- F-14: la línea de tiempo supone 56 s y 66 s para los dos INC-101 (G-B) y menos de 30 s de carga de OVMS; si el ensayo mide otra cosa, mandan las medidas. Tope de la toma: 3:50.
-- F-14: el release `v1.0.0` todavía no existe; sin él, la escena 7 no se puede grabar como está.
-- F-14: `docs/EVIDENCIAS.md` > 3 y 4 es la lista de preparación y verificación; las capturas van a `docs/capturas/`.
+- Orden: resolver el exceso de duración, detener contenedores ajenos, `python video/grabar.py verificar`, `reiniciar` (borra `estado.db`, `logs/audit.jsonl` y salidas de demo), `ensayo`, `grabar`, `montar.py` (ver `video/README.md`).
+- Falta comprobar en la toma real que el Wi-Fi se apaga y se restaura, también con Ctrl+C.
+- El ZIP de la escena 7 sale del release: crear el tag `v1.0.0` y correr `scripts/empaquetar.sh v1.0.0` (la carpeta `video/` queda incluida).
+- Faltan el MOV base (escenas 1–6, toma, 14–17) y 17 audios `escena-NN.m4a`; la narración sale de `docs/GUION_VIDEO.md`, no del Claude Doc.
+- Falta `docs/capturas/` según `docs/EVIDENCIAS.md`.
 
 Notas acumuladas de turnos anteriores:
 

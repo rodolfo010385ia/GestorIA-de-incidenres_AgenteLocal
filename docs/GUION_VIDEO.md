@@ -239,6 +239,10 @@ Una fila por acción de las escenas 7 a 13. «t» cuenta desde el arranque de la
 
 Antes de la toma: pestañas 1 y 2 de la terminal en `~/demo-limpia` con `export REPO=<ruta del repositorio>` en la pestaña 2; terminal 3 vacía a la derecha; navegador con las pestañas «README» y «RESULTADOS» del repositorio en GitHub ya cargadas; Monitor de Actividad abierto en CPU.
 
+Con `video/grabar.py` (F-14) cambian dos cosas respecto a las filas: las pestañas «README» y «RESULTADOS» son copias locales renderizadas de los archivos del repositorio, no GitHub, y `make setup` instala desde ruedas descargadas antes (`video/salida/ruedas`), sin consultar PyPI.
+
+**Ensayo medido (T18):** la toma duró 6:11, no 3:30, porque los dos INC-101 tardaron 165,8 y 81,6 s. Con las escenas externas en 4:00 el video daría 10:11, fuera del máximo de 8:00. Hay que resolverlo antes de grabar.
+
 | t | Video | Escena | Tipo | Acción exacta | Se dice |
 | --- | --- | ---: | --- | --- | --- |
 | 0:00 | 2:30 | 7 | `terminal` | Pestaña 1, en `~/demo-limpia`: `ls` | Desde aquí, una sola toma sin cortes. |
