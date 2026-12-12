@@ -10,7 +10,7 @@
 | Depende de | F-00, F-01 |
 | Skills | `skills/sqlite-estado` |
 | Rúbrica y requisitos | Sección 2 (diseño) y 3 (demo); RF-01, RF-02, RF-10, RF-17 |
-| Estado | en revisión |
+| Estado | integrada |
 
 ## Objetivo
 

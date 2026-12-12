@@ -6,10 +6,10 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 
 | Campo | Valor |
 | --- | --- |
-| Turno | T03 |
-| Feature | F-02 Estado en SQLite |
-| Agente | Claude/Sonnet/alto (alterno: OpenAI/Sol/alto) |
-| Estado | esperando orquestador |
+| Turno | T04 |
+| Feature | F-03 Modelo y OVMS |
+| Agente | OpenAI/Sol/alto (alterno: Claude/Sonnet/alto) |
+| Estado | listo para iniciar |
 | Rama | main |
 | Último tag | ninguno |
 
@@ -38,7 +38,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | --- | --- | --- |
 | F-00 Esqueleto y entorno | OpenAI/Tierra/medio | integrada |
 | F-01 Datos sintéticos | Gemini/Neon/medio | integrada |
-| F-02 Estado en SQLite | Claude/Sonnet/alto | en revisión |
+| F-02 Estado en SQLite | Claude/Sonnet/alto | integrada |
 | F-03 Modelo y OVMS | OpenAI/Sol/alto | pendiente |
 | F-04 Seguridad local | Claude/Opus/alto | pendiente |
 | F-05 Herramientas del agente | Claude/Sonnet/medio | pendiente |
@@ -67,16 +67,15 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T02 | 2026-12-11 | F-01 Datos sintéticos | Gemini/Neon/medio | Completada y en revisión: 50 apps, 14 incidentes JSON, 14 logs (secretos inventados en 14/14, inyección en INC-107, Bearer en INC-111), 9 runbooks, 48 filas de historial, `esperados.csv`, `datos/README.md` y 7 pruebas en `pruebas/test_datos.py` (54 pruebas en verde) | ver git log |
 | ORQ-02 | 2026-12-11 | Integración de F-01 | Claude/Sonnet/medio | Integrada: sin secretos reales, IPs públicas ni correos reales; cambió `logs/` por `/logs/` en `.gitignore`; `make check` en verde (54 pruebas) | ver git log |
 | T03 | 2026-12-11 | F-02 Estado en SQLite | Claude/Sonnet/alto | Completada y en revisión: `app/db.py` con las 19 funciones del contrato, `app/esquema.sql` (7 tablas + `runbooks_fts`), `scripts/cargar_datos.py` y `make datos` (50 apps, 14 incidentes `Nuevo`, 48 historial, 14 secciones de runbook); 125 pruebas nuevas en `pruebas/test_db.py` (179 en total, `make check` en verde); cobertura de db.py 99.7 % | ver git log |
+| ORQ-03 | 2026-12-11 | Integración de F-02 | Claude/Sonnet/medio | Integrada: sin secretos ni salidas a la red; SQL con parámetros (solo se interpolan nombres de tabla y columnas de listas cerradas); `make check` en verde (179 pruebas). Aceptados los 3 pendientes | ver git log |
 
 ## Pendientes para el orquestador
 
-- F-02 editó `Makefile` (solo el objetivo `datos`, que ahora corre `scripts/cargar_datos.py`): la spec exige `make datos` pero el Makefile no está en su lista de archivos. Confirmar o aceptar.
-- F-02: el orden de la cola es por id (`siguiente_nuevo` y `listar_incidentes`), no por `creado_en`, porque por fecha INC-106 saldría primero y el recorrido del video empieza en INC-101. Confirmar.
-- F-02: `kpis` devuelve `por_estado` (los 9 estados, con 0), `total`, `bandeja_humana` (Diagnosticado + Requiere humano) y `requieren_humano`. Si el tablero (F-09) necesita otras claves, el orquestador decide.
-- Ninguno más abierto. Resueltos en ORQ-02: `.gitignore` usa `/logs/`, así `datos/logs/` se versiona sin `-f`. Resueltos en ORQ-01: `requirements.txt` creado con versiones fijas; `salidas/.gitkeep` no se versiona (la carpeta está ignorada y el código la crea al escribir).
+- Ninguno abierto. Resueltos en ORQ-03: el cambio de `Makefile` (objetivo `datos`) queda aceptado; la cola se ordena por id (INC-101 abre el recorrido del video); `kpis` devuelve `por_estado`, `total`, `bandeja_humana` y `requieren_humano` (si F-09 necesita otras claves, lo anota aquí).
 
 ## Notas para el siguiente turno
 
+- F-03 (T04) corre en la Mac con Docker: nada de `app/db.py` cambia; `app/llm.py` no usa SQLite.
 - F-02 (para F-05, F-06, F-08, F-09): abre con `db.conectar()` y una conexión por hilo (no usa `check_same_thread=False`); `conectar` no crea tablas: `make datos` o `db.cargar_semilla` las crean. Llama `db.recuperar_en_analisis(con)` al arrancar cada modo (también cierra como `Error` las ejecuciones que quedaron abiertas).
 - Tomar un incidente: `siguiente_nuevo` y luego `cambiar_estado(..., EN_ANALISIS, ...)`; si otro proceso lo tomó, lanza `TransicionInvalida`. `cambiar_estado` rechaza En análisis -> Nuevo (solo lo hace `recuperar_en_analisis`) y llama `auditoria.registrar("transicion", incidente_id, desde, hacia, actor, nota)` después de confirmar; un fallo de auditoría no deshace la transición.
 - `guardar_dictamen` y `registrar_revision` no cambian el estado: quien llama (agente o tablero) hace también `cambiar_estado`; los valores de `Decision` coinciden con los de `Estado`.
@@ -94,5 +93,6 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 
 Lo que un agente sin Docker o sin el modelo no pudo probar. Lo revisa el dueño del repositorio o F-03/F-10.
 
+- F-02: repetir `make datos && make check` en un clon limpio (en la Mac).
 - F-00: `make setup && make check` verificado por el orquestador en la Mac (Python 3.12, 47 pruebas); falta repetirlo en una carpeta recién clonada.
 - Comando exacto de OVMS 2026.5.0 y cifras reales de memoria (SDD, Arquitectura).
