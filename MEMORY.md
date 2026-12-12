@@ -9,7 +9,7 @@ Archivo vivo. Lo leen todos los agentes al empezar y lo actualizan al cerrar su 
 | Turno | T15 |
 | Feature | F-11 Entrega y soberanía |
 | Agente | Gemini/Neon/medio (alterno: OpenAI/Tierra/medio) |
-| Estado | listo para iniciar |
+| Estado | esperando orquestador |
 | Rama | main |
 | Último tag | compuerta-c |
 
@@ -50,7 +50,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | F-09 Tablero Streamlit | Gemini/Hidrogen/alto | integrada |
 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | integrada |
 | Compuerta C | Claude/Opus/alto | integrada |
-| F-11 Entrega y soberanía | Gemini/Neon/medio | pendiente |
+| F-11 Entrega y soberanía | Gemini/Neon/medio | en revisión |
 | F-12 Guion del video y evidencias | Gemini/Carbon/medio | pendiente |
 | F-13 Ajuste del guion al desarrollo terminado | Claude/Duet | pendiente |
 | F-14 Script de grabación y narración | OpenAI/Sol/alto | pendiente |
@@ -87,6 +87,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | T13 | 2026-12-12 | F-10 Pruebas y benchmark | OpenAI/Sol/alto | En revisión. 4B: 14/14 apps, 12/14 líneas exactas, 108,0 s p50, 1,78 tok/s. 1.7B: 6/14 apps, 3/14 líneas exactas, 64,2 s p50, 2,90 tok/s. INC-101: 3/3 dictámenes idénticos. Mitigación sobre 14 casos: dictámenes con secretos 13 → 0. `make check` en verde (471 pruebas, 8 deseleccionadas) y 5 verificaciones en vivo o de artefactos de OVMS aprobadas. | b8ee1bf y cierre en git log |
 | ORQ-11 | 2026-12-12 | Integración de F-10 | Claude/Opus/alto (dentro de T14) | Integrada: diff en archivos de la spec, `MEMORY.md` y `Makefile` (objetivo `bench`, autorizado por el dueño); `subprocess` solo en pruebas `ovms` (`docker inspect`, `lsof`); sin secretos ni URLs nuevas. Resolvió los 2 pendientes: cifras del triage completo en `HARDWARE_PLAN.md`; INC-110 queda como límite aceptado (ver G-C). `make check` en verde (471 pruebas, 8 deseleccionadas) | ver git log |
 | T14 | 2026-12-12 | Compuerta C | Claude/Opus/alto | Pasó: cada criterio de aceptación del SDD y cada fila de la trazabilidad tienen evidencia o tarea (ver "Compuerta C"). Clon limpio: `make setup` (35 s), `make datos`, `make check` (471) y `make tablero` en `127.0.0.1:8501`; INC-101 con el 4B: Portal RH, línea 62, Alta, `Requiere humano`, 126,5 s; aprobado desde el tablero con `salidas/INC-101.json`; guardia y auditoría sin secretos. 13 hallazgos, ninguno de seguridad abierto; corrección pequeña en `HARDWARE_PLAN.md` (cifras de F-10). Tag `compuerta-c`; abre T15 (F-11) | ver git log |
+| T15 | 2026-12-12 | F-11 Entrega y soberanía | Gemini/Neon/medio | En revisión: `README.md`, `SOVEREIGNTY.md` (8/12 locales, piloto interno sintético), `RISKS.md` (matriz con mitigación 821 → 0 y 13/14 → 0/14, límites aceptados, 2 aprendizajes y 1 limitación), `sbom/python.cdx.json` (`cyclonedx-py` 9.0.2, 74 componentes), `sbom/ovms.cdx.json` (`syft` 1.57.2, 7.022 componentes sobre `openvino/model_server:2026.5.0`) y `scripts/empaquetar.sh`. Instalación limpia desde ZIP verificado con SHA-256 completada en 57 s (`make setup`, `make datos`, `make check` con 471 pruebas en verde); `git ls-files` limpio y `git grep` sin secretos reales | d6a7c52, 00feb3d y cierre en git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 
@@ -194,8 +195,8 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Pendientes para el orquestador
 
-- G-C (HC-06, para F-11): el SBOM necesita `cyclonedx-py` (paquete `cyclonedx-bom`) y `syft`, que no están instalados. Propuesta: instalar `cyclonedx-bom` en un entorno aparte de herramientas (no en `requirements.txt`, para no meterlo al SBOM del runtime) y correr `syft` como imagen de Docker con versión fija. Las dos son descargas: confirmarlas con el dueño.
-- G-C (HC-07, HC-13, dueño): decidir si se acepta el correo personal como autor en el historial público (no se reescribe) y si se configura un correo `noreply` de GitHub para los commits siguientes; decidir si se corrige el nombre del repositorio antes de que F-11 escriba los enlaces.
+- Resuelto en T15 (F-11, HC-06): `cyclonedx-bom==9.0.2` ya estaba fijado en `requirements.txt` y el dueño instaló `syft 1.57.2` con Homebrew; ambos SBOM (`sbom/python.cdx.json` y `sbom/ovms.cdx.json`) quedaron generados y versionados sin tocar `requirements.txt`.
+- Resuelto en T15 (F-11, HC-13): el dueño confirmó mantener la URL actual (`GestorIA-de-incidenres_AgenteLocal`) y enlaces relativos en `README.md`. Queda pendiente de decisión del dueño solo HC-07 (correo personal en commits previos; no se reescribe historia) y crear el tag/release final en GitHub (por ejemplo `v1.0.0`) ejecutando `scripts/empaquetar.sh v1.0.0` para subir el `.zip` y `.sha256` de `dist/`.
 
 - Resuelto en ORQ-11: `HARDWARE_PLAN.md` > Memoria y latencia tiene las cifras del triage completo de F-10 (4B 108,0 s p50, 3,27 GiB en OVMS, 10,75 GiB libres en el host) junto a las de G-B.
 - Resuelto en ORQ-11: el compactador no se cambia antes de la entrega (cambiaría la evidencia de los 14 casos ya medidos). INC-110 sin cita queda como límite aceptado para `RISKS.md` (F-11); la validación de cita sí rechaza una línea inventada.
@@ -212,11 +213,9 @@ El Wi-Fi no se apagó en G-C: apagarlo corta la sesión del agente evaluador. La
 
 ## Notas para el siguiente turno
 
-- F-11: la lista de lo que falta está en "Compuerta C" > Lista para F-11. Los comandos de `Makefile` bastan para instalar en un clon limpio (probado en G-C); el README solo tiene que explicarlos en orden, con la descarga y conversión del modelo antes.
-- F-11: antes de generar el SBOM, lee el pendiente HC-06 (herramientas no instaladas; son descargas que confirma el dueño). No agregues `cyclonedx-bom` a `requirements.txt`.
-- F-11: en `RISKS.md` usa las cifras reales: mitigación 821 → 0 y 13/14 → 0/14 dictámenes; latencia del 4B 62,9 s (G-B), 108,0 s (F-10) y 126,5 s (G-C) p50 o por corrida, con contenedores ajenos activos (HC-02); INC-110 sin cita (HC-12).
-- F-11: `SOVEREIGNTY.md` debe decir "inferencia local, offline-capable" y nunca "100 % privado"; decisión propuesta: piloto interno solo con datos sintéticos.
-- F-11: el repositorio ya es público; pregunta al dueño por HC-07 y HC-13 antes de fijar enlaces en el README.
+- F-12 (T16): ya están listos `README.md`, `SOVEREIGNTY.md`, `RISKS.md`, `sbom/python.cdx.json` (`cyclonedx-py 9.0.2`), `sbom/ovms.cdx.json` (`syft 1.57.2`) y `scripts/empaquetar.sh` (instalación limpia desde el ZIP verificado medida en 57 s). Usar las cifras reales de `docs/RESULTADOS.md`, `HARDWARE_PLAN.md`, `SOVEREIGNTY.md` y `RISKS.md`.
+- F-12 (T16): `docs/capturas/` aún no tiene imágenes porque las capturas del tablero y la evidencia se generan durante el ensayo/grabación (F-12–F-14); `README.md` ya documenta esa carpeta y enlaza `docs/maqueta/index.html`.
+- F-12 (T16): recuerda las notas de Compuerta C para el guion: no afirmar elección de runbook (HC-09), no usar el porcentaje de `docker stats` como CPU física (HC-11), grabar model card antes de apagar Wi-Fi, y prever limpieza de contenedores/puertos ajenos (HC-02, HC-03, HC-04) y ventana >= 1280 px (HC-10).
 
 Notas acumuladas de turnos anteriores:
 

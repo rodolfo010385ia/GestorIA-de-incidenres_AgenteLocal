@@ -10,7 +10,7 @@
 | Depende de | Compuerta C |
 | Skills | `skills/sbom-empaquetado` |
 | Rúbrica y requisitos | Sección 5 (SBOM, paquete verificado, SOVEREIGNTY, aprendizajes) y entrega del repo |
-| Estado | pendiente |
+| Estado | en revisión |
 
 ## Objetivo
 
@@ -30,19 +30,19 @@ Solo estos. Si necesitas otro, anótalo en `MEMORY.md` > Pendientes para el orqu
 
 ## Tareas
 
-- [ ] README: qué es, requisitos (macOS, Docker Desktop, Python 3.12), descarga y conversión del modelo, instalación paso a paso desde carpeta limpia, arranque, uso, pruebas, estructura y licencias. Capturas en `docs/capturas/`.
-- [ ] SBOM con `cyclonedx-py environment` y `syft openvino/model_server:2026.5.0`.
-- [ ] `empaquetar.sh`: `git archive` del tag en zip, archivo `.sha256`, y verificación con `shasum -a 256 -c`. El zip no incluye modelos, `.env`, llaves ni logs (el script lo comprueba).
-- [ ] `SOVEREIGNTY.md`: qué corre en local (8 de 12 componentes), qué datos salen, quién controla cada pieza, qué está bloqueado y qué es ajustable, decisión de liberación con evidencia.
-- [ ] `RISKS.md`: matriz de riesgos del SDD con el resultado real de la mitigación, 2 aprendizajes y 1 limitación.
+- [x] README: qué es, requisitos (macOS, Docker Desktop, Python 3.12), descarga y conversión del modelo, instalación paso a paso desde carpeta limpia, arranque, uso, pruebas, estructura y licencias. Capturas en `docs/capturas/`.
+- [x] SBOM con `cyclonedx-py environment` y `syft openvino/model_server:2026.5.0`.
+- [x] `empaquetar.sh`: `git archive` del tag en zip, archivo `.sha256`, y verificación con `shasum -a 256 -c`. El zip no incluye modelos, `.env`, llaves ni logs (el script lo comprueba).
+- [x] `SOVEREIGNTY.md`: qué corre en local (8 de 12 componentes), qué datos salen, quién controla cada pieza, qué está bloqueado y qué es ajustable, decisión de liberación con evidencia.
+- [x] `RISKS.md`: matriz de riesgos del SDD con el resultado real de la mitigación, 2 aprendizajes y 1 limitación.
 
 ## Criterios de aceptación
 
-- [ ] Instalar desde el README en una carpeta limpia funciona en menos de 15 minutos con el modelo ya descargado.
-- [ ] `git ls-files` no muestra nada de `.gitignore`.
-- [ ] El zip verifica con su SHA-256.
-- [ ] `make check` en verde.
-- [ ] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
+- [x] Instalar desde el README en una carpeta limpia funciona en menos de 15 minutos con el modelo ya descargado.
+- [x] `git ls-files` no muestra nada de `.gitignore`.
+- [x] El zip verifica con su SHA-256.
+- [x] `make check` en verde.
+- [x] `MEMORY.md` actualizado con la lista de cierre de `AGENTS.md`.
 
 ## Referencias
 
