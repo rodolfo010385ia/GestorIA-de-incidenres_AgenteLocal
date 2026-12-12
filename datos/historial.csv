@@ -1,0 +1,49 @@
+incidente_id,app,resumen,solucion,fecha
+INC-001,Portal RH,Certificado TLS de auth-svc próximo a vencer causó alertas de handshake,Se renovó el certificado interno y se reinició auth-svc en ventana controlada,2026-06-14
+INC-002,Portal RH,Foto de perfil no reflejaba cambio inmediato por caché de 24 horas,Se explicó el TTL de 24h y se purgó la clave del avatar en Nginx,2026-07-02
+INC-003,Portal RH,Error 502 intermitente al iniciar sesión tras despliegue de OAuth2,Se revirtió parámetro de keepalive en upstream de Nginx,2026-08-19
+INC-004,Portal RH,Lentitud en consulta de recibos históricos en quincena,Se agregó índice compuesto en tabla recibos_empleado,2026-09-30
+INC-005,Portal RH,Usuario sin acceso a recibos después de reingreso,Se sincronizó cuenta activa desde Directorio Corporativo,2026-10-18
+INC-006,Facturación,Agotamiento de HikariPool-1 durante cierre mensual de CFDI,Se amplió maximumPoolSize de 15 a 20 y se ajustó timeout de consultas lentas,2026-06-28
+INC-007,Facturación,Nivel de log en DEBUG dejó trazas excesivas en disco de pruebas,Se restauró log_level a INFO y se rotaron credenciales de prueba,2026-07-15
+INC-008,Facturación,Timeout de lectura contra cliente PAC en horario pico,Se configuró reintento con backoff exponencial en pac-client,2026-08-05
+INC-009,Facturación,Error de sellado XML por certificado CSD vencido en sucursal norte,Se cargó nuevo CSD autorizado por Finanzas,2026-09-12
+INC-010,Facturación,Cola de timbrado retenida por bloqueo de tabla folios_cfdi,Se optimizó transacción de reserva de folios,2026-10-25
+INC-011,Intranet,Empleado recién transferido no veía el módulo de vacaciones,Administrador asignó rol vacaciones al perfil del empleado,2026-06-10
+INC-012,Intranet,Buscador no mostraba políticas publicadas el día anterior,Se ejecutó reindexación manual del servicio indexer fuera de horario,2026-07-21
+INC-013,Intranet,Error 403 al abrir sección de beneficios internos,Se actualizó mapeo de grupos en FastAPI,2026-08-14
+INC-014,Intranet,Cola de indexación OpenSearch creció tras reinicio de nodo,Se reinició worker de indexer y se procesó backlog nocturno,2026-09-09
+INC-015,Intranet,Enlaces rotos en directorio de sucursales,Se corrigió ruta base en configuración de estáticos,2026-10-03
+INC-016,CRM Ventas,Exportación a Excel devolvió archivo vacío al filtrar por fecha local,Se aplicó ajuste manual de rango horario y se registró incidencia de zona UTC,2026-06-19
+INC-017,CRM Ventas,Cuenta de ejecutivo bloqueada tras 3 intentos fallidos de contraseña,Se envió enlace estándar de desbloqueo al usuario,2026-07-08
+INC-018,CRM Ventas,Reporte semanal de pipeline tardaba más de 60 segundos,Se materializó vista de oportunidades cerradas,2026-08-22
+INC-019,CRM Ventas,Duplicidad de prospectos al importar CSV de eventos,Se activó validación de clave única por correo corporativo,2026-09-17
+INC-020,CRM Ventas,Bloqueo repetido de cuentas por sincronización móvil con clave vieja,Se pidió al usuario actualizar contraseña en la app de correo,2026-11-04
+INC-021,Portal Proveedores,Caché Varnish sirvió listado de órdenes a otro usuario por cabecera Vary faltante,Se desactivó caché en rutas autenticadas y se notificó a Seguridad,2026-06-25
+INC-022,Portal Proveedores,Error 413 al subir XML de complemento de pago de 2.8 MB,Se ajustó client_max_body_size en Nginx a 5 MB para /complementos,2026-07-30
+INC-023,Portal Proveedores,Proveedor no podía descargar acuse PDF de recepción,Se restauraron permisos de lectura en volumen interno,2026-08-11
+INC-024,Portal Proveedores,Latencia alta en consulta de estatus de facturas,Se creó índice en columna rfc_emisor y fecha_carga,2026-09-24
+INC-025,Portal Proveedores,Rechazo de archivos XML con codificación UTF-8 BOM,Se agregó normalización de BOM en el validador Java,2026-10-29
+INC-026,Nómina,Proceso cierre_quincena se disparó en dos nodos por falta de lock en Quartz,Se anuló el lote duplicado y se habilitó bloqueo en base de datos,2026-07-01
+INC-027,Nómina,Dispersión bancaria retrasada por formato de cuenta CLABE,Se corrigió validación de 18 dígitos antes de generar layout,2026-08-16
+INC-028,Nómina,Recibos PDF no mostraban descuento de comedor,Se actualizó plantilla de conceptos quincenales,2026-09-15
+INC-029,Nómina,Timeout al calcular finiquitos masivos en cierre mensual,Se dividió el lote en bloques de 100 empleados,2026-10-31
+INC-030,App de viajes,Formulario de gastos fallaba en Safari 15 por API moderna de JS,Se agregó polyfill en el bundle de React,2026-07-12
+INC-031,App de viajes,Error al adjuntar comprobante fotográfico mayor a 4 MB,Se habilitó compresión en cliente antes de subir la imagen,2026-08-27
+INC-032,App de viajes,Sesión expiraba antes de completar solicitud de viáticos,Se extendió duración del refresh token a 8 horas,2026-09-20
+INC-033,App de viajes,Cálculo de tipo de cambio desfasado por caché de tabla divisas,Se programó actualización diaria a las 07:00,2026-10-14
+INC-034,Mesa de ayuda,Correos de notificación retenidos al superar cuota diaria de 5000 en smtp-relay,Se vació la cola tras medianoche y se filtraron avisos duplicados,2026-06-22
+INC-035,Mesa de ayuda,Tickets creados por correo perdían archivos adjuntos grandes,Se aumentó límite de adjunto en el parser de Postfix,2026-07-29
+INC-036,Mesa de ayuda,Asignación automática de colas fallaba para categoría Redes,Se corrigió regla de enrutamiento en Django,2026-09-04
+INC-037,Mesa de ayuda,Retraso de 15 minutos en envío de encuestas de cierre,Se incrementaron workers de Celery para notificaciones,2026-10-21
+INC-038,Inventario,Reintento de sync-worker duplicó entradas de almacén por falta de idempotencia,Se ajustaron existencias del SKU afectado y se documentó deuda técnica,2026-07-18
+INC-039,Inventario,Desfase de stock entre Almacén Central y tienda web,Se corrió conciliación nocturna de saldos,2026-08-29
+INC-040,Inventario,Cola RabbitMQ acumulada tras mantenimiento de PostgreSQL,Se reiniciaron consumidores Go y se drenó la cola,2026-09-26
+INC-041,Inventario,Error de bloqueo al actualizar el mismo SKU desde dos muelles,Se cambió transacción a bloqueo optimista por versión,2026-11-02
+INC-042,Control de Accesos,Lector de credenciales sin respuesta tras renovación de certificado LDAP,Se actualizó cadena de confianza en el servicio de autenticación,2026-08-03
+INC-043,Tesorería,Retraso en generación de archivo de pagos a proveedores,Se optimizó consulta Oracle con partición por mes,2026-09-07
+INC-044,Compras,Aprobador no recibía notificación de orden pendiente,Se actualizó correo interno en tabla de aprobadores,2026-09-19
+INC-045,Almacén Central,Impresión de etiquetas de tarima detenida por cola Redis llena,Se incrementó política de expiración de trabajos completados,2026-10-08
+INC-046,Reportes BI,Tablero de cierre diario mostraba datos del día anterior,Se corrigió zona horaria en tarea de extracción DuckDB,2026-10-16
+INC-047,Gestión Documental,Error 413 al cargar contratos escaneados en PDF,Se ajustó límite de tamaño de carga en Nginx a 15 MB,2026-11-09
+INC-048,Monitoreo NOC,Falso positivo de latencia alta durante respaldo nocturno,Se ajustó ventana de mantenimiento en reglas de alerta,2026-11-22

@@ -1,0 +1,51 @@
+id,nombre,dueno,stack,criticidad,runbook
+APP-01,Facturación,Equipo Finanzas,Nginx + Java 17 + Spring Boot + PostgreSQL,Alta,RB-FAC-01
+APP-02,Intranet,Equipo Plataforma,Nginx + Python 3.12 + FastAPI + OpenSearch,Media,RB-INT-01
+APP-03,CRM Ventas,Equipo Comercial,Nginx + Node.js 20 + Express + PostgreSQL,Media,RB-CRM-01
+APP-04,Portal Proveedores,Equipo Compras,Nginx + Varnish + Java 17 + PostgreSQL,Alta,RB-PPR-01
+APP-05,Nómina,Equipo RRHH,Nginx + Java 17 + Quartz + Oracle,Alta,RB-NOM-01
+APP-06,App de viajes,Equipo Movilidad,Nginx + React 18 + Node.js 20 + PostgreSQL,Baja,RB-VIA-01
+APP-07,Portal RH,Equipo Identidad,Nginx + Java 17 + OAuth2 + PostgreSQL,Alta,RB-PRH-03
+APP-08,Mesa de ayuda,Equipo Soporte TI,Nginx + Python 3.12 + Django + Postfix,Media,RB-MES-01
+APP-09,Inventario,Equipo Operaciones,Nginx + Go 1.22 + RabbitMQ + PostgreSQL,Media,RB-INV-01
+APP-10,Control de Accesos,Equipo Seguridad,Nginx + Java 17 + LDAP + PostgreSQL,Alta,
+APP-11,Tesorería,Equipo Finanzas,Nginx + Java 17 + Spring Boot + Oracle,Alta,
+APP-12,Compras,Equipo Compras,Nginx + Python 3.12 + FastAPI + PostgreSQL,Media,
+APP-13,Almacén Central,Equipo Operaciones,Nginx + Go 1.22 + PostgreSQL + Redis,Alta,
+APP-14,Viáticos,Equipo Finanzas,Nginx + Node.js 20 + PostgreSQL,Baja,
+APP-15,Activos Fijos,Equipo Contabilidad,Nginx + Java 17 + PostgreSQL,Baja,
+APP-16,Mesa de Flotilla,Equipo Logística,Nginx + Python 3.12 + Django + PostgreSQL,Media,
+APP-17,Auditoría Interna,Equipo Cumplimiento,Nginx + Python 3.12 + FastAPI + PostgreSQL,Media,
+APP-18,Contabilidad General,Equipo Contabilidad,Nginx + Java 17 + Oracle,Alta,
+APP-19,Reportes BI,Equipo Datos,Nginx + Python 3.12 + DuckDB + PostgreSQL,Media,
+APP-20,Gestión Documental,Equipo Plataforma,Nginx + Java 17 + MinIO + PostgreSQL,Media,
+APP-21,Capacitación LMS,Equipo RRHH,Nginx + PHP 8.2 + MySQL,Baja,
+APP-22,Evaluación de Desempeño,Equipo RRHH,Nginx + Node.js 20 + PostgreSQL,Baja,
+APP-23,Reclutamiento,Equipo RRHH,Nginx + Python 3.12 + FastAPI + PostgreSQL,Baja,
+APP-24,Control de Asistencia,Equipo RRHH,Nginx + Java 17 + PostgreSQL,Media,
+APP-25,Comedor Corporativo,Equipo Servicios,Nginx + Node.js 20 + SQLite,Baja,
+APP-26,Estacionamiento,Equipo Servicios,Nginx + Python 3.12 + FastAPI + PostgreSQL,Baja,
+APP-27,Seguridad Patrimonial,Equipo Seguridad,Nginx + Go 1.22 + PostgreSQL,Media,
+APP-28,Mantenimiento Planta,Equipo Operaciones,Nginx + Java 17 + PostgreSQL,Media,
+APP-29,Calidad ISO,Equipo Cumplimiento,Nginx + Python 3.12 + Django + PostgreSQL,Media,
+APP-30,Logística y Rutas,Equipo Logística,Nginx + Go 1.22 + PostGIS + Redis,Alta,
+APP-31,Embarques,Equipo Logística,Nginx + Java 17 + RabbitMQ + PostgreSQL,Alta,
+APP-32,Devoluciones,Equipo Operaciones,Nginx + Node.js 20 + PostgreSQL,Media,
+APP-33,Garantías,Equipo Soporte TI,Nginx + Python 3.12 + FastAPI + PostgreSQL,Baja,
+APP-34,Catálogo de Productos,Equipo Comercial,Nginx + Node.js 20 + Redis + MongoDB,Media,
+APP-35,Precios y Promociones,Equipo Comercial,Nginx + Go 1.22 + Redis + PostgreSQL,Alta,
+APP-36,Punto de Venta Web,Equipo Comercial,Nginx + Java 17 + Redis + PostgreSQL,Alta,
+APP-37,Portal Clientes,Equipo Comercial,Nginx + React 18 + Node.js 20 + PostgreSQL,Alta,
+APP-38,Cobranza,Equipo Finanzas,Nginx + Java 17 + PostgreSQL,Alta,
+APP-39,Crédito,Equipo Finanzas,Nginx + Python 3.12 + FastAPI + PostgreSQL,Alta,
+APP-40,Conciliación Bancaria,Equipo Finanzas,Nginx + Java 17 + Oracle,Alta,
+APP-41,Presupuestos,Equipo Finanzas,Nginx + Python 3.12 + Django + PostgreSQL,Media,
+APP-42,Proyectos PMO,Equipo Plataforma,Nginx + Node.js 20 + PostgreSQL,Baja,
+APP-43,Contratos Legales,Equipo Cumplimiento,Nginx + Java 17 + MinIO + PostgreSQL,Media,
+APP-44,Cumplimiento Normativo,Equipo Cumplimiento,Nginx + Python 3.12 + FastAPI + PostgreSQL,Media,
+APP-45,Gestión de Riesgos,Equipo Cumplimiento,Nginx + Python 3.12 + PostgreSQL,Media,
+APP-46,Monitoreo NOC,Equipo Plataforma,Nginx + Go 1.22 + Prometheus + PostgreSQL,Alta,
+APP-47,Directorio Corporativo,Equipo Identidad,Nginx + Go 1.22 + LDAP + Redis,Media,
+APP-48,Reservas de Salas,Equipo Servicios,Nginx + Node.js 20 + PostgreSQL,Baja,
+APP-49,Soporte TI Interno,Equipo Soporte TI,Nginx + Python 3.12 + Django + PostgreSQL,Media,
+APP-50,Portal Logístico,Equipo Logística,Nginx + Java 17 + RabbitMQ + PostgreSQL,Media,
