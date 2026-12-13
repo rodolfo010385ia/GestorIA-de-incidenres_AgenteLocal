@@ -136,16 +136,20 @@ pone un rótulo con la duración real y la velocidad. El resto va a velocidad
 normal. Con los tiempos del ensayo, 6:11 de toma quedan en 3:51. Antes de
 entregar, confirma con el profesor que esto cuenta como una sola toma.
 
+En la toma grabada (tiempos-20261212-182122-948167.csv) la primera espera fue de unos
+228 s: con 8x el video daría 8:23, así que se usa `--acelerar 32` (7:54). El montaje
+admite de 1 a 32.
+
 Las voces se graban sobre el video ya acelerado. Exporta primero una vista
 previa muda, que también imprime el segundo en que empieza cada escena:
 
 ```sh
 python video/montar.py --video video/salida/base.mov \
   --tiempos video/salida/tiempos-AAAAmmdd-HHMMSS-ffffff.csv \
-  --vista-previa --acelerar 8
+  --vista-previa --acelerar 32
 ```
 
-Después monta con `--narracion video/narracion/ --acelerar 8`. La vista previa
+Después monta con `--narracion video/narracion/ --acelerar 32`. La vista previa
 queda en `video/salida/vista-previa.mp4`.
 
 El resultado es `video/salida/video-final.mp4` en H.264/AAC. Si un archivo de

@@ -31,7 +31,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | D-08 | 2026-12-11 | Un solo worktree y una rama `main`, por turnos; tag por cada compuerta | Minimiza conflictos entre agentes de proveedores distintos |
 | D-09 | 2026-12-11 | Umbral de confianza 0.70 para revisión humana | Ver SDD, reglas de revisión humana |
 | D-10 | 2026-12-11 | Cada turno tiene un agente alterno de otro proveedor (ver `docs/PLAN.md`) | Seguir trabajando si un plan se queda sin capacidad |
-| D-11 | 2026-12-12 | El montaje acelera solo las esperas del modelo (`montar.py --acelerar 8`), con un rótulo de duración real y velocidad | La toma ensayada dura 6:11 y el video daría 10:11, sobre el máximo de 8:00; lo pidió el dueño. Falta confirmar con el profesor |
+| D-11 | 2026-12-12 | El montaje acelera solo las esperas del modelo (`montar.py --acelerar 32` en la toma final; antes 8), con un rótulo de duración real y velocidad | La toma ensayada dura 6:11 y el video daría 10:11, sobre el máximo de 8:00; lo pidió el dueño. Falta confirmar con el profesor |
 | D-12 | 2026-12-12 | El límite por llamada al modelo (`ClienteLLM.timeout_s`) sube de 120 a 300 s | En la toma, grabando la pantalla, la llamada pasó de 120 s y INC-101 quedó en `Error` (`APITimeoutError`) |
 
 ## Estado de features
@@ -102,6 +102,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-18 | 2026-12-12 | Release v1.0.1 | Claude/Sonnet/medio | A petición del dueño: D-12 (contrato, código y prueba), espera del script a 600 s, nombres del ZIP a v1.0.1; `make check` 494; release publicado | ver git log |
 | ORQ-19 | 2026-12-12 | Comprobación sin red en la toma | Claude/Sonnet/medio | La toma real paró en `repetir_datos`: en macOS `route -n get` termina con 0 aunque no haya ruta. `grabar.py` ahora lee la salida tras apagar el Wi-Fi; `make check` 496. No cambia `app/` ni requiere release | ver git log |
 | ORQ-20 | 2026-12-12 | Navegador legible en la toma | Claude/Sonnet/medio | A petición del dueño: Chromium a pantalla completa con zoom 140 %, puntero dibujado y marca en cada clic; `make check` 496; probado contra un tablero con base aparte | ver git log |
+| ORQ-21 | 2026-12-12 | Toma final grabada y límite de aceleración | Claude/Sonnet/medio | Toma completa en `ok` (CSV 182122, 541,5 s). Con 8x el video daría 8:23; `montar.py` admite hasta 32x y con ese valor queda en 7:54. El cero del CSV cae cerca del segundo 33,3 de la grabación del escritorio | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 

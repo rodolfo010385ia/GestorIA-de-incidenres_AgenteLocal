@@ -236,8 +236,8 @@ def montar(
     factor: Decimal = Decimal(1),
 ) -> Path:
     """Monta el video final; sin narración exporta una vista previa muda."""
-    if not 1 <= factor <= 16:
-        raise ValueError("--acelerar admite valores de 1 a 16.")
+    if not 1 <= factor <= 32:
+        raise ValueError("--acelerar admite valores de 1 a 32.")
     marcas = leer_marcas(tiempos, inicio_toma)
     original = informacion(video, "video")
     esperas = leer_esperas(tiempos, inicio_toma) if factor > 1 else []
