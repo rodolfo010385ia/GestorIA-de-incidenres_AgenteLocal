@@ -261,6 +261,7 @@ def test_reintenta_el_clic_si_streamlit_conserva_el_caso_pendiente(
     toma.tablero = Pagina()
     toma.proyecto = proyecto
     monkeypatch.setattr(toma, "_revision", lambda: Boton())
+    monkeypatch.setattr(toma, "_senalar", lambda _boton: None)
     monkeypatch.setattr(grabar, "esperar", esperar)
     toma._aprobar()
     assert clics == ["Aprobar", "Aprobar"]

@@ -35,7 +35,7 @@ de 18 a 20 puntos. Coloca el Monitor de Actividad en CPU, arriba a la derecha.
 El controlador abre las dos pestañas de trabajo a la izquierda y la ventana de
 `docker stats` abajo a la derecha. Si Terminal no abre la segunda pestaña en
 la ventana inicial, el controlador muestra sus comandos en otra ventana a la izquierda.
-Chromium usa un ancho de 1280 px. Si fijas otra
+Chromium ocupa la pantalla principal con zoom de 140 % y dibuja un puntero amarillo que marca cada clic. Si fijas otra
 resolución, pasa su valor de `system_profiler SPDisplaysDataType` con `--resolucion`
 y comprueba el encuadre antes de grabar.
 

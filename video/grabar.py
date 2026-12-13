@@ -6,6 +6,7 @@ import argparse
 import csv
 import fcntl
 import json
+import math
 import os
 import re
 import shlex
@@ -38,6 +39,38 @@ IMAGEN = "openvino/model_server:2026.5.0"
 TABLERO = "http://127.0.0.1:8501"
 RESOLUCION = "1920 x 1080"
 ESPERA_MODELO_S = 600
+# El navegador ocupa la pantalla con este zoom para que el texto se lea en el video.
+ZOOM = 1.4
+# Playwright no mueve el puntero del sistema: se dibuja uno dentro de la página.
+PUNTERO = """
+(() => {
+  const crear = (id, estilo) => {
+    let nodo = document.getElementById(id);
+    if (!nodo) {
+      nodo = document.createElement('div');
+      nodo.id = id;
+      Object.assign(nodo.style, {position: 'fixed', zIndex: 2147483647,
+        pointerEvents: 'none', borderRadius: '50%'}, estilo);
+      document.documentElement.appendChild(nodo);
+    }
+    return nodo;
+  };
+  document.addEventListener('mousemove', e => {
+    const punto = crear('puntero-demo', {width: '22px', height: '22px',
+      border: '3px solid #111827', background: '#facc15'});
+    punto.style.left = (e.clientX - 14) + 'px';
+    punto.style.top = (e.clientY - 14) + 'px';
+  }, true);
+  document.addEventListener('mousedown', e => {
+    const onda = crear('onda-demo', {width: '90px', height: '90px',
+      border: '6px solid #facc15', background: 'rgba(250, 204, 21, 0.3)'});
+    onda.style.left = (e.clientX - 51) + 'px';
+    onda.style.top = (e.clientY - 51) + 'px';
+    onda.style.display = 'block';
+    setTimeout(() => { onda.style.display = 'none'; }, 900);
+  }, true);
+})();
+"""
 IDS = (
     "listar",
     "instalar",
@@ -470,14 +503,38 @@ def url_local(url: str) -> bool:
     ) and destino.netloc == "127.0.0.1:8501"
 
 
+def tamano_pantalla() -> tuple[int, int]:
+    """Ancho y alto en puntos de la pantalla principal."""
+    salida = comando(
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "-e",
+        "ObjC.import('AppKit'); const f = $.NSScreen.screens.js[0].frame; "
+        "f.size.width + 'x' + f.size.height",
+    ).stdout.strip()
+    ancho, alto = salida.split("x")
+    return int(ancho), int(alto)
+
+
 def abrir_navegador(pila: ExitStack) -> BrowserContext:
     from playwright.sync_api import sync_playwright
 
     chromium = pila.enter_context(sync_playwright()).chromium
-    navegador = chromium.launch(
+    ancho, alto = tamano_pantalla()
+    # El zoom solo se puede fijar en las preferencias de un perfil; este es desechable.
+    perfil = Path(pila.enter_context(tempfile.TemporaryDirectory(prefix="perfil-", dir=SALIDA)))
+    (perfil / "Default").mkdir()
+    (perfil / "Default/Preferences").write_text(
+        json.dumps({"partition": {"default_zoom_level": {"x": math.log(ZOOM) / math.log(1.2)}}})
+    )
+    contexto = chromium.launch_persistent_context(
+        perfil,
         headless=False,
+        no_viewport=True,
+        service_workers="block",
         args=[
-            "--window-size=1280,980",
+            f"--window-size={ancho},{alto - 45}",
             "--window-position=0,45",
             "--disable-background-networking",
             "--no-proxy-server",
@@ -485,17 +542,21 @@ def abrir_navegador(pila: ExitStack) -> BrowserContext:
             "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",
         ],
     )
-    pila.callback(navegador.close)
-    contexto = navegador.new_context(
-        viewport={"width": 1280, "height": 870}, service_workers="block"
-    )
     pila.callback(contexto.close)
+    contexto.navegador_demo = chromium.executable_path
     contexto.set_default_timeout(8000)
+    contexto.add_init_script(PUNTERO)
     contexto.route("**/*", lambda r: r.continue_() if url_local(r.request.url) else r.abort())
     contexto.route_web_socket(
         "**/*", lambda r: r.connect_to_server() if url_local(r.url) else r.close()
     )
     return contexto
+
+
+def traer_navegador(ruta: str) -> None:
+    """Pone el navegador de la demo por encima de las terminales."""
+    aplicacion = ruta.split("/Contents/MacOS/")[0]
+    osascript("on run argv\ntell application (item 1 of argv) to activate\nend run", aplicacion)
 
 
 def abrir_documento(contexto: BrowserContext, ruta: Path) -> Page:
@@ -766,24 +827,55 @@ def verificar(args: argparse.Namespace, wifi: Wifi, *, grabacion: bool) -> bool:
 
 
 class Toma:
+    navegador = ""
+    puntero = (40.0, 40.0)
+
     def __init__(self, term: Terminal, contexto: BrowserContext, wifi: Wifi, carpeta: Path) -> None:
+        self.navegador = contexto.navegador_demo
         self.term = term
         self.wifi = wifi
         self.proyecto = carpeta / PROYECTO
         self.readme = abrir_documento(contexto, RAIZ / "README.md")
         self.resultados = abrir_documento(contexto, RAIZ / "docs/RESULTADOS.md")
         self.tablero = contexto.new_page()
+        # El perfil nuevo abre una pestaña vacía que no forma parte de la demo.
+        for pagina in contexto.pages:
+            if pagina not in (self.readme, self.resultados, self.tablero):
+                pagina.close()
         self.instalacion: Path | None = None
         self.ovms: Path | None = None
 
-    def _destacar(self, pagina: Page, *localizadores: Locator) -> None:
+    def _frente(self, pagina: Page) -> None:
         pagina.bring_to_front()
+        if self.navegador:
+            traer_navegador(self.navegador)
+
+    def _senalar(self, localizador: Locator) -> None:
+        """Lleva el puntero dibujado hasta el elemento, a una velocidad que se pueda seguir."""
+        localizador.scroll_into_view_if_needed()
+        caja = localizador.bounding_box()
+        if caja is None:
+            return
+        pagina = localizador.page
+        x0, y0 = self.puntero
+        x1, y1 = caja["x"] + caja["width"] / 2, caja["y"] + caja["height"] / 2
+        # Playwright no espera entre pasos: se reparte el recorrido para que se vea.
+        for paso in range(1, 26):
+            pagina.mouse.move(x0 + (x1 - x0) * paso / 25, y0 + (y1 - y0) * paso / 25)
+            pagina.wait_for_timeout(25)
+        self.puntero = (x1, y1)
+        pagina.wait_for_timeout(500)
+
+    def _destacar(self, pagina: Page, *localizadores: Locator) -> None:
+        self._frente(pagina)
+        if localizadores:
+            self._senalar(localizadores[0])
         for localizador in localizadores:
             localizador.scroll_into_view_if_needed()
             localizador.evaluate(
                 """elemento => {
-                    elemento.style.outline = '3px solid #38bdf8';
-                    setTimeout(() => elemento.style.removeProperty('outline'), 1800);
+                    elemento.style.outline = '5px solid #facc15';
+                    setTimeout(() => elemento.style.removeProperty('outline'), 3000);
                 }"""
             )
 
@@ -793,7 +885,7 @@ class Toma:
     def _resultado(self) -> None:
         from playwright.sync_api import TimeoutError as TiempoAgotado
 
-        self.tablero.bring_to_front()
+        self._frente(self.tablero)
         try:
             self._texto("Evidencia citada: línea 62 del log").wait_for(
                 timeout=ESPERA_MODELO_S * 1000
@@ -807,9 +899,10 @@ class Toma:
         return self.tablero.locator(".st-key-aprobar_INC-101").get_by_role("button", name="Aprobar")
 
     def _aprobar(self) -> None:
-        self.tablero.bring_to_front()
+        self._frente(self.tablero)
         salida = self.proyecto / "salidas/INC-101.json"
         boton = self._revision()
+        self._senalar(boton)
         boton.click()
         # Streamlit puede reemplazar el botón al completar el último rerun del agente.
         # Reintenta solo si la tarjeta sigue pendiente y la salida todavía no existe.
@@ -909,15 +1002,18 @@ class Toma:
                 ),
             )
         elif clave in {"siguiente", "repetir"}:
-            self.tablero.bring_to_front()
+            self._frente(self.tablero)
             if clave == "repetir":
                 self.tablero.goto(TABLERO)
             # El tablero expone «Siguiente» únicamente en el modo por pasos.
-            self.tablero.get_by_role("button", name="Siguiente", exact=True).click()
+            boton = self.tablero.get_by_role("button", name="Siguiente", exact=True)
+            self._senalar(boton)
+            boton.click()
         elif clave in {"herramientas", "detalle"}:
             self._destacar(self.tablero, self._texto("Detalle del incidente"))
             return "inferencia en paralelo hasta el dictamen"
         elif clave == "cpu":
+            self.term.mostrar(3)
             osascript('tell application "Activity Monitor" to activate')
             return "inferencia en paralelo con Monitor de Actividad y docker stats"
         elif clave == "dictamen":
@@ -947,7 +1043,7 @@ class Toma:
             }
             self._destacar(self.resultados, selectores[clave].first)
         elif clave == "volver":
-            self.tablero.bring_to_front()
+            self._frente(self.tablero)
             return "inferencia en paralelo hasta el dictamen sin red"
         elif clave == "dictamen_offline":
             self._revision().wait_for()
