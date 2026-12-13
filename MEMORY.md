@@ -108,6 +108,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-24 | 2026-12-12 | Escenas 1 a 6 grabadas y unidas | Claude/Sonnet/medio | `video/salida/base.mov` = grabación del escritorio de las 7.25 p.m. desde 12,5 s (150 s) + la de las 6.21 p.m. desde 33,3 s (541,6 s) + 90 s en negro para las escenas 14 a 17. Vista previa de 473,7 s. Faltan 14 a 17 y las voces | ver git log |
 | ORQ-25 | 2026-12-12 | Pantallas de las escenas 14 a 17 | Claude/Sonnet/medio | `video/escenas.py --cierre` (90 s); capturas del navegador revisadas; falta grabarlo y unirlo en lugar del tramo en negro de `base.mov`; `make check` 498 | ver git log |
 | ORQ-26 | 2026-12-12 | Video mudo completo | Claude/Sonnet/medio | Escenas 14 a 17 grabadas (7.55 p.m., cero en 20,5 s) y unidas en `video/salida/base.mov`; `vista-previa.mp4` de 473,8 s con las 17 escenas, sin tramos en negro. Faltan las voces | ver git log |
+| ORQ-27 | 2026-12-12 | Capturas de evidencia y cierre del video | Claude/Sonnet/medio | 18 capturas en `docs/capturas/` recortadas de las grabaciones, enlazadas desde el README; columna de usuario de `lsof` tapada. El profesor permitió acelerar las esperas del modelo. El video final con voz lo montó el dueño (7:54, fuera de git) | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 

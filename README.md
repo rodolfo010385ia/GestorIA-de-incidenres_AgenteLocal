@@ -132,7 +132,36 @@ Abre `http://127.0.0.1:8501` en el navegador (con telemetría de Streamlit desac
 - **Bandeja humana:** cualquier incidente con severidad `Alta`, confianza menor al umbral (0,70), acción bloqueada, JSON inválido o cita de línea inválida pasa a `Requiere humano`. El operador decide **Aprobar**, **Corregir** o **Rechazar**; al aprobar o corregir se escribe el dictamen final en `salidas/INC-xxx.json`.
 - **Ver log:** muestra el log redactado y los pasos de herramientas ejecutados con sus tiempos.
 
-La interfaz de referencia interactiva está en [`docs/maqueta/index.html`](docs/maqueta/index.html). Las capturas de pantalla del tablero y la evidencia irán en `docs/capturas/` (aún no hay).
+La interfaz de referencia interactiva está en [`docs/maqueta/index.html`](docs/maqueta/index.html). Las capturas de pantalla están en [Capturas de evidencia](#capturas-de-evidencia).
+
+---
+
+## Capturas de evidencia
+
+Las capturas que acompañan la rúbrica están en [`docs/capturas/`](docs/capturas/). Son cuadros recortados de las grabaciones del video (12 de diciembre de 2026).
+
+| Sección de la rúbrica | Qué muestra | Captura |
+| --- | --- | --- |
+| 1 · Problema | Situación, brecha, impacto y necesidad | [`01-problema.png`](docs/capturas/01-problema.png) |
+| 1 · Problema | Perfil de la Mac | [`02-perfil-mac.png`](docs/capturas/02-perfil-mac.png) |
+| 2 · Diseño | Diagrama con el recorrido de una solicitud | [`03-diagrama.png`](docs/capturas/03-diagrama.png) |
+| 2 · Diseño | Model card de Qwen3-4B | [`04-model-card.png`](docs/capturas/04-model-card.png) |
+| 2 · Diseño | Memoria y latencia | [`06-hardware-plan.png`](docs/capturas/06-hardware-plan.png) |
+| 3 · Demo | Paquete verificado | [`07-shasum-ok.png`](docs/capturas/07-shasum-ok.png) |
+| 3 · Demo | Dispositivo declarado en el tablero | [`08-panel-maquina.png`](docs/capturas/08-panel-maquina.png) |
+| 3 · Demo | Tarea principal INC-101 | [`09-inc-101.png`](docs/capturas/09-inc-101.png) |
+| 3 · Demo | Uso de CPU durante la inferencia | [`09-monitor.png`](docs/capturas/09-monitor.png) |
+| 3 · Demo | Aprobación humana y archivo final | [`10-aprobado.png`](docs/capturas/10-aprobado.png) |
+| 4 · Evidencia | Wi-Fi apagado y `ping` fallido | [`11-sin-red.png`](docs/capturas/11-sin-red.png) |
+| 4 · Evidencia | Puertos en escucha (columna de usuario tapada) | [`12-lsof.png`](docs/capturas/12-lsof.png) |
+| 4 · Evidencia | Salida bloqueada y log de auditoría | [`12-auditoria.png`](docs/capturas/12-auditoria.png) |
+| 4 · Evidencia | Misma tarea sin red | [`13-dictamen-sin-red.png`](docs/capturas/13-dictamen-sin-red.png) |
+| 5 · Riesgos | Matriz de riesgos | [`14-matriz.png`](docs/capturas/14-matriz.png) |
+| 5 · Riesgos | Mitigación de secretos, antes y después | [`14-antes-despues.png`](docs/capturas/14-antes-despues.png) |
+| 5 · Riesgos | Política bloqueada y ajustable | [`15-politicas.png`](docs/capturas/15-politicas.png) |
+| 5 · Riesgos | Decisión de liberación | [`16-soberania.png`](docs/capturas/16-soberania.png) |
+
+En `12-lsof.png` el gestor escucha solo en `127.0.0.1:8000` y `127.0.0.1:8501`; los demás puertos son de otros programas de la Mac.
 
 ---
 

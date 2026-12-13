@@ -2,7 +2,7 @@
 
 Versión de F-12 (turno T16), actualizada en F-13 (turno T17, 12 de diciembre de 2026) al guion final. Lista de lo que debe verse en pantalla, con la escena de [`docs/GUION_VIDEO.md`](GUION_VIDEO.md) donde aparece, de dónde sale y cuándo se captura. Las casillas se marcan en el ensayo de F-14 y al grabar.
 
-`docs/capturas/` todavía no existe. Cada captura se toma en el ensayo de F-14 con el nombre que dice la columna «Captura» y se guarda ahí, sin datos reales, llaves ni rutas personales a la vista.
+Las capturas están en [`docs/capturas/`](capturas/) con el nombre que se indica en cada punto; son cuadros recortados de las grabaciones del video, sin datos reales ni llaves, con la columna de usuario de `lsof` tapada.
 
 Momentos de captura:
 
