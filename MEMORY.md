@@ -105,6 +105,7 @@ Estados: `pendiente`, `en curso`, `en revisión`, `integrada`, `bloqueada`.
 | ORQ-21 | 2026-12-12 | Toma final grabada y límite de aceleración | Claude/Sonnet/medio | Toma completa en `ok` (CSV 182122, 541,5 s). Con 8x el video daría 8:23; `montar.py` admite hasta 32x y con ese valor queda en 7:54. El cero del CSV cae cerca del segundo 33,3 de la grabación del escritorio | ver git log |
 | ORQ-23 | 2026-12-12 | Pantallas de las escenas 1 a 6 | Claude/Sonnet/medio | `video/escenas.py` recorre las pantallas con los tiempos del guion; capturas del navegador revisadas; la parte de Terminal y Monitor de Actividad no se ha ejecutado. `docs/GUION_VOZ.md` (ORQ-22) tiene el guion de voz ajustado a la toma | ver git log |
 | ORQ-24 | 2026-12-12 | Escenas 1 a 6 grabadas y unidas | Claude/Sonnet/medio | `video/salida/base.mov` = grabación del escritorio de las 7.25 p.m. desde 12,5 s (150 s) + la de las 6.21 p.m. desde 33,3 s (541,6 s) + 90 s en negro para las escenas 14 a 17. Vista previa de 473,7 s. Faltan 14 a 17 y las voces | ver git log |
+| ORQ-25 | 2026-12-12 | Pantallas de las escenas 14 a 17 | Claude/Sonnet/medio | `video/escenas.py --cierre` (90 s); capturas del navegador revisadas; falta grabarlo y unirlo en lugar del tramo en negro de `base.mov`; `make check` 498 | ver git log |
 
 ## Hallazgos de la Compuerta A (T07, 2026-12-12)
 

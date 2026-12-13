@@ -369,3 +369,10 @@ def test_las_escenas_1_a_6_siguen_los_tiempos_del_montaje() -> None:
     assert set(montar.INICIO_INTRO) <= set(segundos)
     for titulo in ("Problema", "Arquitectura"):
         assert escenas.seccion((grabar.RAIZ / "docs/SDD.md").read_text(), titulo)
+
+
+def test_las_escenas_14_a_17_siguen_los_tiempos_del_montaje() -> None:
+    segundos = [segundo for segundo, _ in escenas.PASOS_CIERRE]
+    assert segundos == sorted(segundos) and segundos[-1] < escenas.FIN_CIERRE
+    assert set(montar.INICIO_CIERRE) <= set(segundos)
+    assert "7022 componentes" in escenas.pagina_sbom()

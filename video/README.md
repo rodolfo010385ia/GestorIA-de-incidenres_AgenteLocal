@@ -100,6 +100,11 @@ grabarla con QuickTime; pide Enter cuando ya esté grabando. El diagrama (GitHub
 model card (Hugging Face) se cargan antes de grabar y necesitan internet. No necesita
 OVMS. `--capturas RUTA` guarda una captura de cada pantalla sin grabar.
 
+## Escenas 14 a 17
+
+`python video/escenas.py --cierre` muestra las pantallas de cierre (90 s) igual que las
+escenas 1 a 6. Usa el ZIP de `~/demo-limpia` para verificar el SHA-256 en Terminal.
+
 ## Narración y montaje
 
 Graba una pista por escena con el texto del apartado **Narración por escena**
