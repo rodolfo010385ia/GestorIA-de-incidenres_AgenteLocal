@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from video import grabar, montar
+from video import escenas, grabar, montar
 
 
 class Reloj:
@@ -361,3 +361,11 @@ def test_ruta_ipv4_se_lee_de_la_salida(
         grabar, "comando", lambda *args, **_: subprocess.CompletedProcess(args, 0, salida)
     )
     assert grabar.hay_ruta_ipv4() is hay
+
+
+def test_las_escenas_1_a_6_siguen_los_tiempos_del_montaje() -> None:
+    segundos = [segundo for segundo, _ in escenas.PASOS]
+    assert segundos == sorted(segundos) and segundos[-1] < escenas.FIN
+    assert set(montar.INICIO_INTRO) <= set(segundos)
+    for titulo in ("Problema", "Arquitectura"):
+        assert escenas.seccion((grabar.RAIZ / "docs/SDD.md").read_text(), titulo)

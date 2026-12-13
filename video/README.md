@@ -93,6 +93,13 @@ de Wi-Fi o ejecuta `networksetup -setairportpower en0 on` si la interfaz es
 `lsof -nP -iTCP:8000 -iTCP:8501 -sTCP:LISTEN` y detén el proceso de demo.
 Tras resolver el fallo, vuelve a ensayar desde una carpeta limpia.
 
+## Escenas 1 a 6
+
+`python video/escenas.py` muestra cada pantalla en el segundo del guion (150 s) para
+grabarla con QuickTime; pide Enter cuando ya esté grabando. El diagrama (GitHub) y la
+model card (Hugging Face) se cargan antes de grabar y necesitan internet. No necesita
+OVMS. `--capturas RUTA` guarda una captura de cada pantalla sin grabar.
+
 ## Narración y montaje
 
 Graba una pista por escena con el texto del apartado **Narración por escena**
