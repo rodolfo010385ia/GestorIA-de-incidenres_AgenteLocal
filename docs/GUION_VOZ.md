@@ -9,7 +9,7 @@ Ajustado a la toma del 12 de diciembre de 2026 (`tiempos-20261212-182122-948167.
 - En las escenas 7 a 13, graba mirando `video/salida/vista-previa.mp4`: empieza a grabar cuando el video llegue al minuto de la escena.
 - Empieza a hablar sin silencio inicial. Ningún audio puede durar más que su escena.
 
-## Escenas antes de la toma (falta grabar la pantalla)
+## Escenas antes de la toma
 
 ### Escena 1 · video 0:00 · dura 25 s
 Pantalla: tablero con los 14 incidentes en `Nuevo` y la tabla del problema de `docs/SDD.md`.
@@ -80,7 +80,7 @@ Pantalla: `HARDWARE_PLAN.md` > Memoria y latencia.
 - **27 s** · Ocho de doce componentes son locales; el resto, descargas y telemetría. No probé logs reales ni carga en paralelo.
 - **41 s** · Y sin red: Portal RH, línea 62, igual que con red.
 
-## Escenas después de la toma (falta grabar la pantalla)
+## Escenas después de la toma
 
 ### Escena 14 · video 6:24 · dura 25 s
 Pantalla: `RISKS.md` > matriz y `docs/RESULTADOS.md` > Mitigación de secretos.
