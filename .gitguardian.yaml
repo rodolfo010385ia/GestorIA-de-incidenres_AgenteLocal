@@ -1,0 +1,10 @@
+# Configuración de GitGuardian (ggshield) para este repositorio.
+# Los logs de datos/logs/ son sintéticos y traen secretos inventados a propósito
+# (llaves con prefijo demo_, tokens Bearer falsos, IPs privadas) para probar la
+# redacción de app/redaccion.py. No son credenciales reales.
+# Solo se excluyen esos logs: el código, la configuración y las pruebas se siguen revisando.
+version: 2
+
+secret:
+  ignored_paths:
+    - 'datos/logs/**/*'

@@ -33,6 +33,7 @@ Solo el orquestador agrega o cambia decisiones. Si una feature necesita otra dec
 | D-10 | 2026-12-11 | Cada turno tiene un agente alterno de otro proveedor (ver `docs/PLAN.md`) | Seguir trabajando si un plan se queda sin capacidad |
 | D-11 | 2026-12-12 | El montaje acelera solo las esperas del modelo (`montar.py --acelerar 32` en la toma final; antes 8), con un rótulo de duración real y velocidad | La toma ensayada dura 6:11 y el video daría 10:11, sobre el máximo de 8:00; lo pidió el dueño. Falta confirmar con el profesor |
 | D-12 | 2026-12-12 | El límite por llamada al modelo (`ClienteLLM.timeout_s`) sube de 120 a 300 s | En la toma, grabando la pantalla, la llamada pasó de 120 s y INC-101 quedó en `Error` (`APITimeoutError`) |
+| D-13 | 2026-12-13 | `.gitguardian.yaml` excluye solo `datos/logs/` del escaneo de secretos | GitGuardian avisó el 12 dic por la llave falsa de `INC-111.log`; esos logs traen secretos inventados a propósito para la redacción. No mover secretos de prueba a otras rutas ni ampliar la exclusión a código o configuración |
 
 ## Estado de features
 
